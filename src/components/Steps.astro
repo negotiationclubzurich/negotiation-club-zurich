@@ -1,0 +1,26 @@
+---
+export interface StepItem {
+  label: string;
+  text: string;
+}
+
+interface Props {
+  items: StepItem[];
+  /** Prefix labels with "1.", "2.", … */
+  numbered?: boolean;
+}
+
+const { items, numbered = false } = Astro.props;
+---
+
+<ul>
+  {items.map(({ label, text }, i) => (
+    <li class="border-ink flex flex-wrap justify-between gap-x-5 gap-y-1 border-b-2 py-[18px]">
+      <strong class="text-brand">
+        {numbered && `${i + 1}. `}
+        {label}
+      </strong>
+      <span>{text}</span>
+    </li>
+  ))}
+</ul>

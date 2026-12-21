@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import { CONTACT_LINK, NAV_LINKS, SITE } from "../consts";
+
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const isCurrent = (href: string) => path === href;
+---
+
+<header class="bg-page border-brand sticky top-0 z-10 flex items-center justify-between border-b-4 px-[5vw] py-2.5 max-[900px]:flex-wrap max-[900px]:gap-2.5">
+  <a
+    href="/"
+    aria-label={`${SITE.name} home`}
+    class="text-ink flex items-center gap-3 text-[1.05rem] leading-[1.1] font-extrabold no-underline"
+  >
+    <Image
+      src={logo}
+      alt=""
+      width={44}
+      height={44}
+      densities={[1, 2]}
+      loading="eager"
+      class="size-11 object-contain"
+    />
+    <span class="max-[520px]:hidden">
+      Negotiation
+      <br />
+      Club Zurich
+    </span>
+  </a>
+
+  <nav
+    aria-label="Main navigation"
+    class="font-narrow flex flex-wrap items-center justify-end gap-[5px] font-semibold max-[900px]:w-full max-[900px]:justify-start max-[520px]:gap-[3px]"
+  >
+    {NAV_LINKS.map(({ href, label }) => (
+      <a
+        href={href}
+        aria-current={isCurrent(href) ? "page" : undefined}
+        class="text-ink hover:bg-soft hover:text-brand focus-visible:bg-soft focus-visible:text-brand aria-[current=page]:bg-soft aria-[current=page]:text-brand inline-block px-3.5 py-2.5 no-underline transition-colors max-[520px]:px-2.5 max-[520px]:py-2 max-[520px]:text-[.95rem]"
+      >
+        {label}
+      </a>
+    ))}
+    <a
+      href={CONTACT_LINK.href}
+      aria-current={isCurrent(CONTACT_LINK.href) ? "page" : undefined}
+      class="bg-brand hover:bg-brand-hover clip-slant inline-block px-5 py-[11px] text-white no-underline transition-colors [--slant:12px] max-[520px]:px-[13px] max-[520px]:py-2 max-[520px]:text-[.95rem]"
+    >
+      {CONTACT_LINK.label}
+    </a>
+  </nav>
+</header>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  items: { term: string; detail: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="bg-soft clip-notch p-7">
+  {items.map(({ term, detail }) => (
+    <>
+      <dt class="text-brand font-extrabold">{term}</dt>
+      <dd class="mb-3.5 last:mb-0">{detail}</dd>
+    </>
+  ))}
+</dl>

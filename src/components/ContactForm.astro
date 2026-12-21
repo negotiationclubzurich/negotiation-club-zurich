@@ -1,0 +1,74 @@
+---
+import { CONTACT_SUBJECTS, FORMSPREE_ENDPOINT } from "../consts";
+
+const fieldLabel = "text-ink mb-1 block font-semibold";
+---
+
+<form action={FORMSPREE_ENDPOINT} method="POST" class="grid max-w-[650px] gap-4">
+  <input type="hidden" name="_subject" value="Website enquiry - Negotiation Club Zurich" />
+
+  <!-- Spam protection honeypot -->
+  <input
+    type="text"
+    name="_gotcha"
+    class="hidden"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+
+  <div>
+    <label for="name" class={fieldLabel}>
+      Name
+    </label>
+    <input id="name" type="text" name="name" autocomplete="name" required />
+  </div>
+
+  <div>
+    <label for="email" class={fieldLabel}>
+      Email address
+    </label>
+    <input id="email" type="email" name="email" autocomplete="email" required />
+  </div>
+
+  <div>
+    <label for="subject" class={fieldLabel}>
+      What would you like to discuss?
+    </label>
+    <select id="subject" name="subject" required>
+      <option value="">Please select</option>
+      {CONTACT_SUBJECTS.map((subject) => (
+        <option>{subject}</option>
+      ))}
+    </select>
+  </div>
+
+  <div>
+    <label for="message" class={fieldLabel}>
+      Your message
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      placeholder="Tell us a little about your enquiry..."
+      required
+      class="min-h-40 resize-y"
+    ></textarea>
+  </div>
+
+  <button
+    type="submit"
+    class="font-narrow clip-slant cursor-pointer justify-self-start bg-ink text-page px-7 py-3.5 text-[1.05rem] font-semibold transition-opacity hover:opacity-85"
+  >
+    Send message
+  </button>
+</form>
+
+<script>
+  // Preselect the subject when arriving from a link like /contact/?subject=University%20partnership
+  const subject = new URLSearchParams(location.search).get("subject");
+  const select = document.querySelector<HTMLSelectElement>("#subject");
+  if (subject && select && [...select.options].some((o) => o.value === subject)) {
+    select.value = subject;
+  }
+</script>

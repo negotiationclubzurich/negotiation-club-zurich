@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { SITE } from "../consts";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Falls back to `title` / `description`. */
+  ogTitle?: string;
+  ogDescription?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
+  keywords?: string;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  ogTitle = title,
+  ogDescription = description,
+  twitterTitle = ogTitle,
+  twitterDescription = ogDescription,
+  keywords,
+  jsonLd = [],
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content={SITE.themeColor} />
+    <meta name="google-site-verification" content={SITE.googleSiteVerification} />
+
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/Logo_6.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={SITE.logo} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={twitterTitle} />
+    <meta name="twitter:description" content={twitterDescription} />
+
+    {jsonLd.map((data) => (
+      <JsonLd data={data} />
+    ))}
+  </head>
+
+  <body class="font-sans">
+    <a
+      href="#main-content"
+      class="bg-ink text-page absolute top-2.5 -left-[9999px] z-20 p-3 focus:left-2.5"
+    >
+      Skip to main content
+    </a>
+
+    <Header />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
