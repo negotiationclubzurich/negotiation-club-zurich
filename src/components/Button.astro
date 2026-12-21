@@ -1,22 +1,10 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-
-type Props = HTMLAttributes<"a"> & {
-  variant?: "dark" | "blue";
-};
-
-const { variant = "dark", class: className, ...rest } = Astro.props;
+import Arrow from "./Arrow.astro";
+const { class: className, ...rest } = Astro.props as HTMLAttributes<"a">;
 ---
 
-<a
-  class:list={[
-    "font-narrow clip-slant inline-block px-7 py-3.5 text-[1.05rem] font-semibold no-underline transition-opacity",
-    variant === "blue"
-      ? "bg-brand hover:bg-brand-hover text-white"
-      : "bg-ink text-page hover:opacity-85",
-    className,
-  ]}
-  {...rest}
->
+<a class:list={["club-button", className]} {...rest}>
   <slot />
+  <Arrow class="text-gilt" />
 </a>

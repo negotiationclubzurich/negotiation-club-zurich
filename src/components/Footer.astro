@@ -1,25 +1,71 @@
 ---
-import { CONTACT_LINK, NAV_LINKS, SITE } from "../consts";
-
-const links = [...NAV_LINKS, CONTACT_LINK];
+import { Image } from "astro:assets";
+import lake from "../assets/prints/lake.webp";
+import { CONTACT_LINK, SITE, UNIVERSITY_LINK, COMPANY_LINK, contactHref } from "../consts";
 const year = new Date().getFullYear();
+const groups = [
+  {
+    title: "The club",
+    links: [
+      { label: "About us", href: "/#about" },
+      { label: "Workshops", href: "/workshops/" },
+      { label: "Common questions", href: "/#faq" },
+    ],
+  },
+  { title: "Partnerships", links: [UNIVERSITY_LINK, COMPANY_LINK] },
+  {
+    title: "Get involved",
+    links: [
+      { label: "Join the club", href: contactHref("Becoming a member") },
+      { label: "Upcoming sessions", href: contactHref("Upcoming events") },
+      CONTACT_LINK,
+    ],
+  },
+];
 ---
 
-<footer class="bg-ink text-page border-brand mt-10 border-t-8 px-[5vw] py-7 text-center text-sm">
-  <p>
-    &copy; {year} {SITE.name} · Zurich, Switzerland
+<footer class="isolate bg-[linear-gradient(#0a2140,#050f1f_75%)] text-center text-white">
+  <div class="club-width grid max-w-4xl gap-10 pt-14 pb-12 sm:grid-cols-3 sm:gap-6 lg:pt-20 lg:pb-16">
+    {groups.map(({ title, links }) => (
+      <nav aria-label={`Footer · ${title}`}>
+        <h2 class="mb-5 text-xs font-semibold tracking-[.16em] text-[#b38945] uppercase">
+          {title}
+        </h2>
+        <ul class="flex flex-col gap-3 text-[.95rem]">
+          {links.map(({ href, label }) => (
+            <li>
+              <a
+                class="text-[#c3cedb] no-underline transition-colors duration-200 hover:text-white"
+                href={href}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+  </div>
+  <!-- Re-tone the print like the hero engravings: ink-dark shadows, gold-leaf highlights. -->
+  <svg aria-hidden="true" class="absolute size-0">
+    <filter id="footer-gilt" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.012 0.03 0.15 0.52 0.8 0.92" />
+        <feFuncG type="table" tableValues="0.05 0.075 0.17 0.41 0.64 0.83" />
+        <feFuncB type="table" tableValues="0.11 0.15 0.22 0.26 0.36 0.6" />
+      </feComponentTransfer>
+    </filter>
+  </svg>
+  <Image
+    src={lake}
+    widths={[768, 1280, 1680, lake.width]}
+    sizes="(max-width: 640px) 640px, 100vw"
+    class="relative -z-10 -mt-[7vw] min-h-64 w-full mask-t-from-70% mask-b-from-80% object-cover object-center sm:min-h-53 sm:object-left [filter:url(#footer-gilt)]"
+    alt=""
+    loading="lazy"
+  />
+  <p class="bg-[#050f1f] pt-1 pb-8 text-[.8rem] text-[#74859a]">
+    &copy; {year} {SITE.name}
   </p>
-  <p class="mt-1.5">An English-speaking community for practical negotiation learning.</p>
-  <nav aria-label="Footer navigation" class="mt-2">
-    <ul class="flex flex-wrap justify-center gap-x-1">
-      {links.map(({ href, label }, i) => (
-        <li>
-          <a href={href} class="text-page">
-            {label}
-          </a>
-          {i < links.length - 1 && <span aria-hidden="true"> ·</span>}
-        </li>
-      ))}
-    </ul>
-  </nav>
 </footer>

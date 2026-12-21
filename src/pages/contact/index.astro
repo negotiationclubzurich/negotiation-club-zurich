@@ -1,54 +1,36 @@
 ---
+import { Image } from "astro:assets";
+import zurich from "../../assets/prints/zurich.webp";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import BrassLines from "../../components/BrassLines.astro";
 import ContactForm from "../../components/ContactForm.astro";
-import Heading from "../../components/Heading.astro";
-import Hero from "../../components/Hero.astro";
 ---
 
 <BaseLayout
   title="Contact Negotiation Club Zurich | Membership & Partnerships"
   description="Contact Negotiation Club Zurich about membership, events, university collaborations and corporate negotiation workshops."
 >
-  <Hero title="Let's get in touch." decorated={false}>
-    <p>
-      Interested in joining the club, attending an event or exploring a collaboration? We would be
-      happy to hear from you.
-    </p>
-  </Hero>
-
-  <section
-    aria-labelledby="form-heading"
-    class="mx-auto grid max-w-[1100px] grid-cols-[1.2fr_1fr] gap-11 px-[5vw] py-16 max-[900px]:grid-cols-1"
-  >
-    <div>
-      <Heading id="form-heading">Send us a message</Heading>
-      <p class="mb-6">
-        Choose the subject that best describes your enquiry. We look forward to hearing from you.
-      </p>
+  <section class="masthead" aria-labelledby="contact-heading">
+    <div class="club-width relative z-1 grid items-start gap-10 py-12 md:grid-cols-[.86fr_1.14fr] md:gap-[8%] md:py-[clamp(4rem,6vw,7rem)]">
+      <div class="max-md:text-center">
+        <h1 id="contact-heading" class="club-headline text-[clamp(3.5rem,6.35vw,7rem)]">
+          Get in <em>touch</em>
+        </h1>
+        <p class="club-copy max-w-[37ch] text-pretty max-md:mx-auto max-md:text-balance">
+          Ask about membership or an upcoming session in Zurich. If you are planning a workshop,
+          tell us about your group and what you would like to practise.
+        </p>
+      </div>
       <ContactForm />
     </div>
-
-    <aside class="bg-soft border-brand self-start border-l-[7px] p-7">
-      <h3 class="text-ink mb-3 text-[1.2rem] font-bold">Negotiation Club Zurich</h3>
-      <p>
-        We are an English-speaking community in Zurich for students, young professionals and people
-        interested in developing practical negotiation skills.
-      </p>
-      <p>
-        <strong>Membership enquiries</strong>
-        <br />
-        Ask us about joining the community and upcoming sessions.
-      </p>
-      <p>
-        <strong>University collaborations</strong>
-        <br />
-        We welcome enquiries from universities and student organisations.
-      </p>
-      <p>
-        <strong>Corporate collaborations</strong>
-        <br />
-        Companies and organisations can contact us to explore potential workshops and partnerships.
-      </p>
-    </aside>
+    <BrassLines side="left" class="absolute inset-0 -z-10 mix-blend-multiply max-md:hidden">
+      <Image
+        src={zurich}
+        widths={[960, 1440, zurich.width]}
+        sizes="100vw"
+        alt=""
+        class="absolute bottom-0 left-0 w-full max-w-6xl [clip-path:polygon(0_0,25%_0,45%_100%,0_100%)]"
+      />
+    </BrassLines>
   </section>
 </BaseLayout>

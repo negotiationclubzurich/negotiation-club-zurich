@@ -1,0 +1,63 @@
+---
+interface Props {
+  side: "left" | "right";
+  class: string;
+}
+
+const { side } = Astro.props;
+const lines = Array.from({ length: 24 }, (_, i) => {
+  const t = i / 23;
+  return `M0 ${424 + t * 42}
+    C370 ${520 - t * 120} 530 ${260 + t * 250} 755 ${389 - t * 58}
+    S1120 ${137 + t * 180} 1440 ${160 + t * 70}`;
+}).join(" ");
+---
+
+<div class={Astro.props.class} aria-hidden="true">
+  <svg
+    viewBox="0 0 1440 480"
+    preserveAspectRatio="none"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-[min(66vw,25rem)] w-full md:h-[min(33vw,29rem)]"
+    fill="none"
+    stroke="#b48a40"
+    stroke-opacity=".72"
+  >
+    <defs>
+      <!-- Reveal the lines only through white sky. Close small gaps so glass and window highlights stay opaque. -->
+      <filter id="print-silhouette" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   0 0 -36 36 0" />
+        <feMorphology operator="dilate" radius="3" />
+        <feMorphology operator="erode" radius="3" result="silhouette" />
+        <feComposite in="SourceGraphic" in2="silhouette" operator="in" />
+      </filter>
+    </defs>
+    <path
+      id="brass-lines"
+      d={lines}
+      transform={side === "left" ? "translate(1440) scale(-1 1)" : undefined}
+    />
+  </svg>
+  <div class="relative flex h-full items-center [filter:url(#print-silhouette)]">
+    <slot />
+  </div>
+</div>
+
+<style>
+  svg {
+    stroke-width: 0.87;
+  }
+
+  /* The phone crops leave open sky to the left of the buildings. */
+  @media (width < 48rem) {
+    svg {
+      bottom: min(14vw, 5rem);
+      transform: scaleX(-1);
+    }
+  }
+
+  @media (width < 40rem) {
+    svg {
+      stroke-width: 1.15;
+    }
+  }
+</style>

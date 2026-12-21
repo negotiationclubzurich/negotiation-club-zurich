@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-250 -250 500 500" id="reverse" fill="#08274b" color="#08274b">
+  <title>Negotiation Club Zurich — Laurel</title>
+  <style>
+    #reverse:target { fill: #fff; color: #fff; }
+    @media (max-width: 96px) {
+      #lettering { display: none; }
+      #emblem { transform: scale(1.36); }
+      #rim { stroke-width: 7; }
+    }
+  </style>
+  <defs>
+    <path d="M339 486V578H1026V486ZM1365 91 1516 38V0H891V38L1063 89L607 1155L657 1164L237 90L406 37V0H-21V37L132 91L657 1392H798Z" id="A"/>
+    <path d="M335 1287 390 1380H764Q920 1380 1017 1338Q1114 1297 1159 1224Q1204 1152 1204 1060Q1204 925 1109 840Q1014 754 858 739L872 755Q1070 742 1183 644Q1295 547 1295 396Q1295 283 1239 193Q1184 103 1064 52Q944 0 749 0H391L344 93H685Q787 93 861 125Q935 158 974 225Q1014 293 1014 398Q1014 483 981 549Q948 614 879 651Q810 687 701 687H343L335 781H693Q804 781 870 846Q935 910 935 1040Q935 1114 904 1170Q874 1225 810 1256Q746 1287 646 1287ZM67 0V38L226 90V1291L67 1342V1380H508V0Z" id="B"/>
+    <path d="M909 63Q978 63 1042 80Q1105 97 1173 136L1120 92L1304 396H1348L1289 42Q1196 9 1091 -7Q987 -24 865 -24Q689 -24 545 22Q401 69 297 159Q193 250 138 383Q82 516 82 689Q82 903 180 1064Q278 1225 457 1314Q636 1404 879 1404Q952 1404 1019 1396Q1087 1387 1174 1367L1102 1350L1233 1445H1256L1337 944L1292 935L1085 1275L1150 1204Q1065 1266 992 1290Q919 1313 839 1313Q733 1313 648 1280Q562 1248 502 1180Q441 1112 408 1006Q376 901 376 755Q376 587 416 458Q457 329 530 241Q603 153 700 108Q797 63 909 63Z" id="C"/>
+    <path d="M957 1005 938 722 957 440H896L830 671L379 682V763L830 775L896 1005ZM1247 980 1204 969 992 1321 1102 1285H347V1380H1022L1150 1443H1170ZM1022 60 1256 425 1297 414 1201 -67H1179L1050 0H347V95H1120ZM68 0V38L225 88V1292L68 1342V1380H508V0Z" id="E"/>
+    <path d="M1359 148 1427 95V77Q1335 43 1242 21Q1148 -2 1055 -13Q961 -24 868 -24Q690 -24 545 23Q400 70 296 161Q193 252 137 385Q82 518 82 689Q82 903 181 1064Q280 1225 462 1314Q643 1404 890 1404Q977 1404 1052 1393Q1126 1383 1208 1361L1112 1345L1246 1445H1269L1350 944L1305 935L1084 1297L1207 1170Q1124 1242 1038 1278Q953 1313 851 1313Q742 1313 654 1281Q567 1248 504 1179Q442 1111 409 1005Q375 899 375 751Q375 527 444 374Q514 221 631 142Q749 64 893 64Q947 64 997 73Q1048 82 1091 100Q1134 118 1164 142L1084 34V524L904 579V617H1489V579L1359 529Z" id="G"/>
+    <path d="M508 88 664 38V0H68V38L225 88V1292L68 1342V1380H664V1342L508 1292ZM1442 88 1598 38V0H1002V38L1159 88V1292L1002 1342V1380H1598V1342L1442 1292ZM349 661V757H1316V661Z" id="H"/>
+    <path d="M664 38V0H68V38L225 88V1292L68 1342V1380H664V1342L508 1292V88Z" id="I"/>
+    <path d="M1140 -69H1115L978 0H347V95H1082L950 60L1200 439L1242 428ZM508 1292V0H68V38L225 88V1292L68 1342V1380H664V1342Z" id="L"/>
+    <path d="M230 88V1272L52 1345V1380H525L1293 312L1231 215V1292L1059 1342V1380H1484V1342L1325 1292V-12H1189L286 1251L322 1282V88L494 38V0H72V38Z" id="N"/>
+    <path d="M801 1404Q955 1404 1083 1353Q1212 1302 1305 1208Q1399 1114 1451 984Q1502 854 1502 697Q1502 538 1449 406Q1396 274 1299 178Q1203 81 1071 29Q940 -24 783 -24Q629 -24 501 27Q372 78 278 172Q185 266 133 396Q82 526 82 684Q82 842 135 974Q188 1106 284 1203Q381 1299 513 1351Q644 1404 801 1404ZM803 69Q925 69 1016 133Q1108 198 1158 325Q1209 452 1209 640Q1209 858 1155 1007Q1101 1157 1005 1234Q909 1312 781 1312Q659 1312 568 1247Q476 1183 425 1056Q374 928 374 740Q374 523 428 373Q482 224 579 146Q675 69 803 69Z" id="O"/>
+    <path d="M674 749Q801 749 877 818Q952 888 952 1021Q952 1106 919 1165Q887 1225 814 1256Q741 1287 621 1287H280L322 1380H738Q920 1380 1029 1335Q1137 1290 1186 1213Q1234 1136 1234 1041Q1234 951 1189 878Q1144 804 1055 757Q966 711 834 700V704Q926 701 983 677Q1040 652 1076 604Q1112 557 1140 481L1241 212Q1268 142 1292 109Q1316 77 1347 68Q1379 60 1427 60V-1Q1295 -11 1213 -9Q1131 -6 1083 13Q1035 32 1007 72Q980 112 957 177L849 477Q824 550 799 588Q775 627 743 641Q712 656 662 656H315L272 749ZM508 1380V90L667 38V0H67V38L226 90V1291L67 1342V1380Z" id="R"/>
+    <path d="M566 1330H849V90L1007 38V0H407V38L566 90ZM1255 1285H151L268 1312L81 956L36 965L88 1453H112L283 1359L175 1380H1231L1135 1359L1306 1453H1330L1382 965L1337 956L1150 1312Z" id="T"/>
+    <path d="M1277 542V1292L1110 1342V1380H1527V1342L1371 1292V542Q1371 357 1304 231Q1237 104 1109 40Q981 -24 799 -24Q602 -24 466 41Q331 106 261 236Q192 367 192 561V1292L35 1342V1380H631V1342L475 1292V553Q475 413 519 321Q564 229 652 185Q740 140 873 140Q1002 140 1092 184Q1182 228 1229 317Q1277 406 1277 542Z" id="U"/>
+    <path d="M1214 1380V1347L398 47L289 95H1040L1238 404L1278 395L1205 -61H1181L1044 0H89V32L904 1335L1075 1285H305L95 967L57 977L143 1447H165L302 1380Z" id="Z"/>
+    <g id="tower">
+      <path d="M-17 -42V-82H17V-42ZM-5 -50H5V-68Q5 -73 0 -76Q-5 -73 -5 -68Z" fill-rule="evenodd"/>
+      <path d="M-19 -87V-93H19V-87ZM-15 -98V-110Q-15 -124 0 -133Q15 -124 15 -110V-98ZM-5 -98H5V-109Q5 -115 0 -118Q-5 -115 -5 -109Z" fill-rule="evenodd"/>
+      <path d="M0 -131V-146M-6 -141H6" stroke="currentColor" stroke-width="3"/>
+    </g>
+    <g id="sleeve">
+      <path d="M-151 -54L-93 -32L-118 35L-160 19A161 161 0 0 1 -151 -54Z"/>
+      <path d="M-86 -29L-78 -26L-101 36L-109 33Z" fill="#b38945"/>
+      <circle cx="-130" cy="14" r="5.5" fill="#b38945"/>
+    </g>
+    <g id="leaves">
+      <path d="M0 139Q-23 138 -33 114Q-10 116 0 139ZM0 139Q-17 158 -41 149Q-24 133 0 139Z"/>
+    </g>
+    <g id="sprig" fill="#b38945">
+      <path d="M15 145Q2 139 -12.1 138.5A139 139 0 0 1 -122.7 65.26" stroke="#b38945" stroke-width="3" fill="none"/>
+      <use xlink:href="#leaves" transform="rotate(5)"/>
+      <use xlink:href="#leaves" transform="rotate(19)"/>
+      <use xlink:href="#leaves" transform="rotate(33)"/>
+      <use xlink:href="#leaves" transform="rotate(47)"/>
+      <path d="M-121 68Q-148 59 -150 39Q-129 40 -121 68Z"/>
+    </g>
+    <g id="divider" fill="#b38945">
+      <path d="M210 4A210 210 0 0 1 197 73M184 101A210 210 0 0 1 151 146" stroke="#b38945" stroke-width="3" fill="none"/>
+      <circle cx="191" cy="87" r="6.5"/>
+    </g>
+  </defs>
+
+  <g id="lettering">
+    <circle r="245" fill="none" stroke="currentColor" stroke-width="6"/>
+    <g aria-label="Negotiation Club">
+      <use xlink:href="#N" transform="rotate(-82.21) translate(-18.46 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#E" transform="rotate(-70.32) translate(-16.13 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#G" transform="rotate(-58.45) translate(-18.38 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#O" transform="rotate(-45.79) translate(-19.01 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#T" transform="rotate(-33.51) translate(-17.02 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#I" transform="rotate(-24.01) translate(-8.80 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#A" transform="rotate(-14.29) translate(-17.83 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#T" transform="rotate(-2.32) translate(-17.02 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#I" transform="rotate(7.17) translate(-8.80 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#O" transform="rotate(17.21) translate(-19.01 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#N" transform="rotate(29.89) translate(-18.46 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#C" transform="rotate(47.76) translate(-17.02 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#L" transform="rotate(59.00) translate(-15.18 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#U" transform="rotate(70.71) translate(-18.77 -193.44) scale(0.024 -0.024)"/>
+      <use xlink:href="#B" transform="rotate(82.77) translate(-16.42 -193.44) scale(0.024 -0.024)"/>
+    </g>
+    <g aria-label="Zurich">
+      <use xlink:href="#Z" transform="rotate(33.39) translate(-16.48 227.25) scale(0.025 -0.025)"/>
+      <use xlink:href="#U" transform="rotate(19.47) translate(-19.55 227.25) scale(0.025 -0.025)"/>
+      <use xlink:href="#R" transform="rotate(5.24) translate(-17.60 227.25) scale(0.025 -0.025)"/>
+      <use xlink:href="#I" transform="rotate(-6.16) translate(-9.16 227.25) scale(0.025 -0.025)"/>
+      <use xlink:href="#C" transform="rotate(-17.58) translate(-17.73 227.25) scale(0.025 -0.025)"/>
+      <use xlink:href="#H" transform="rotate(-32.20) translate(-20.84 227.25) scale(0.025 -0.025)"/>
+    </g>
+    <use xlink:href="#divider"/>
+    <use xlink:href="#divider" transform="scale(-1 1)"/>
+  </g>
+
+  <g id="emblem">
+    <circle id="rim" r="178" fill="none" stroke="#b38945" stroke-width="3"/>
+    <use xlink:href="#tower" x="-60"/>
+    <use xlink:href="#tower" x="60"/>
+    <path fill="#b38945" d="M-8.4 -118H8.4V-98.4H28V-81.6H8.4V-62H-8.4V-81.6H-28V-98.4H-8.4Z"/>
+
+    <g id="handshake">
+      <use xlink:href="#sleeve"/>
+      <use xlink:href="#sleeve" transform="scale(-1 1)"/>
+      <path d="M72 -23L92 30L76 39L21 -4L6 -2L-13 12C-22 19 -37 15 -39 5L-10 -22Q1 -34 18 -32C40 -30 50 -16 72 -23Z"/>
+      <path d="M-72 -23C-52 -15 -38 -34 -13 -29L-47 2C-45 24 -23 29 -8 18L9 5L18 4L67 42C78 51 66 65 55 57L29 37Q25 34 23 37Q21 40 25 43L49 62C60 71 48 84 37 76L12 57Q8 54 6 57Q4 60 8 63L28 78C39 87 27 99 16 91L6 84Q8 66 -11 63Q-13 49 -28 48Q-31 33 -45 34Q-57 14 -74 32L-81 41L-92 30Z"/>
+      <g transform="translate(-62 40) rotate(36.87)">
+        <rect x="-8" y="-9" width="16" height="25" rx="8"/>
+        <rect x="14" y="-12" width="16" height="35" rx="8"/>
+        <rect x="36" y="-12" width="16" height="34" rx="8"/>
+        <rect x="58" y="-10" width="16" height="26" rx="8"/>
+      </g>
+    </g>
+
+    <use xlink:href="#sprig"/>
+    <use xlink:href="#sprig" transform="scale(-1 1)"/>
+  </g>
+</svg>

@@ -1,16 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Button from "../../components/Button.astro";
-import CardGrid from "../../components/CardGrid.astro";
 import Cta from "../../components/Cta.astro";
-import Facts from "../../components/Facts.astro";
-import Faq from "../../components/Faq.astro";
-import Heading from "../../components/Heading.astro";
 import Hero from "../../components/Hero.astro";
-import Highlight from "../../components/Highlight.astro";
-import IntroGrid from "../../components/IntroGrid.astro";
-import Section from "../../components/Section.astro";
+import CaseStudy from "../../components/CaseStudy.astro";
 import Steps from "../../components/Steps.astro";
+import Section from "../../components/Section.astro";
+import Faq from "../../components/Faq.astro";
+import Arrow from "../../components/Arrow.astro";
+import Lectern from "../../assets/icons/lectern.svg";
+import Briefcase from "../../assets/icons/briefcase.svg";
+import Group from "../../assets/icons/group.svg";
 import { ORGANIZATION, SITE, contactHref } from "../../consts";
 
 const webPage = {
@@ -34,231 +33,101 @@ const contact = contactHref("University partnership");
   ogDescription="Bring practical negotiation learning to your university through interactive workshops, simulations and student collaborations."
   jsonLd={[webPage]}
 >
-  <Hero title="Bring negotiation skills to your university.">
-    <p>
-      Practical negotiation learning for students. Interactive workshops, realistic simulations and
-      opportunities to connect with people who want to become better negotiators.
-    </p>
-    <Button slot="actions" href="#collaborate">
-      Explore collaboration
-    </Button>
-  </Hero>
-
-  <Section id="intro">
-    <IntroGrid>
-      <Heading id="intro-heading">Negotiation education beyond the classroom</Heading>
-      <p>
-        Negotiation is a fundamental skill in academic life and in almost every professional
-        environment. Students negotiate in group projects, internships, job interviews, salary
-        discussions and future business relationships.
-      </p>
-      <p>
-        Negotiation Club Zurich creates opportunities to practise these skills in a structured,
-        supportive and interactive environment. Participants work through realistic scenarios,
-        experiment with different approaches and learn from feedback.
-      </p>
-      <p>
-        We welcome conversations with universities, academic departments and student organisations
-        interested in making practical negotiation learning more accessible.
-      </p>
-
-      <Facts
-        slot="aside"
-        items={[
-          { term: "Location", detail: "Zurich, Switzerland" },
-          { term: "Working language", detail: "English" },
-          { term: "Target audience", detail: "University students and student communities" },
-          {
-            term: "Learning format",
-            detail: "Interactive workshops, role-play simulations and group exercises",
-          },
-          {
-            term: "Collaboration",
-            detail: "Universities, academic departments and student organisations",
-          },
-        ]}
-      />
-    </IntroGrid>
-  </Section>
-
-  <Section
-    id="why"
-    title="Why negotiation skills matter for students"
-    lead="Academic knowledge is important, but students also benefit from learning how to communicate interests, manage disagreement and reach constructive agreements."
-    band
+  <Hero
+    title={["Negotiation", "on campus"]}
+    scene="campus"
+    action={{ label: "Plan a campus session", href: contact }}
   >
-    <CardGrid
-      items={[
-        {
-          title: "Professional preparation",
-          text: "Develop confidence for job interviews, salary conversations, internships and future workplace discussions.",
-        },
-        {
-          title: "Communication and collaboration",
-          text: "Practise listening, asking effective questions, understanding different perspectives and managing conflicting interests.",
-        },
-        {
-          title: "Practical problem-solving",
-          text: "Learn to identify interests, generate options and work towards agreements that create value for different parties.",
-        },
-      ]}
-    />
-  </Section>
+    Bring a live negotiation into a seminar, a student society meeting or a careers event in Zurich.
+  </Hero>
 
   <Section
     id="formats"
-    title="Possible university workshop formats"
-    lead="We are open to discussing different formats depending on the objectives, audience and available time of your institution."
+    title="Campus workshops"
+    lead="Choose a format that fits your group, from an introductory session to a cross-faculty negotiation challenge."
   >
-    <CardGrid
-      items={[
-        {
-          title: "Introduction to negotiation",
-          text: "An accessible introduction to negotiation principles, preparation and communication. Suitable for students with little or no previous experience.",
-        },
-        {
-          title: "Interactive negotiation simulations",
-          text: "Participants take on different roles in realistic negotiation cases and practise applying concepts in small groups.",
-        },
-        {
-          title: "Focused skills workshops",
-          text: "Sessions exploring topics such as BATNA, anchoring, interests, creating value, persuasion and reaching agreements.",
-        },
-        {
-          title: "Student community events",
-          text: "Joint events and activities that bring together students interested in negotiation, communication and professional development.",
-        },
-      ]}
-    />
-  </Section>
-
-  <Section
-    id="topics"
-    title="Topics students can practise"
-    lead="Depending on the workshop objectives, exercises can explore a range of practical negotiation concepts."
-    band
-  >
+    <a slot="actions" id="topics" class="text-link" href="/workshops/#workshop-topics">
+      Browse workshop topics <Arrow />
+    </a>
     <Steps
       items={[
         {
-          label: "Preparation and strategy",
-          text: "Clarifying objectives, priorities and alternatives before a negotiation",
+          icon: Lectern,
+          label: "A guest seminar",
+          text: "Students prepare a short case, negotiate in pairs and compare outcomes. Suited to groups new to negotiation.",
         },
         {
-          label: "BATNA and ZOPA",
-          text: "Understanding alternatives and possible agreement zones",
-        },
-        { label: "Anchoring and offers", text: "Making and responding to proposals effectively" },
-        {
-          label: "Interests and value creation",
-          text: "Moving beyond positions to explore mutual gains",
+          icon: Briefcase,
+          label: "A careers workshop",
+          text: "Students work with a sample job offer and practise negotiating salary, working hours and a start date before they face a real one.",
         },
         {
-          label: "Communication and active listening",
-          text: "Asking questions, understanding perspectives and building trust",
-        },
-        {
-          label: "Closing agreements",
-          text: "Evaluating options and reaching clear, workable outcomes",
+          icon: Group,
+          label: "A student society event",
+          text: "Students from different disciplines pair up for a team challenge. Each team receives its own priorities and decides what to offer.",
         },
       ]}
     />
   </Section>
-
-  <Section
+  <CaseStudy
+    firstPhoto="group"
     id="how-it-works"
-    title="How a workshop can work"
-    lead="Our practical learning approach combines short theoretical inputs with active participation and structured reflection."
+    title="An internship offer"
+    roles={[
+      {
+        name: "Student",
+        brief:
+          "You want the internship, but your final exam falls in the first week. You could work part-time until the exam is over.",
+      },
+      {
+        name: "Hiring manager",
+        brief:
+          "The team needs someone by July. The only reason for the earlier start is a group training day, which you could arrange separately.",
+      },
+    ]}
+    question="What question could open up a different start date?"
   >
-    <Steps
-      numbered
-      items={[
-        { label: "Introduction", text: "Introduce the negotiation topic and key concepts." },
-        {
-          label: "Preparation",
-          text: "Participants receive a case and prepare their negotiation strategy.",
-        },
-        { label: "Simulation", text: "Participants negotiate in pairs or small groups." },
-        { label: "Debrief", text: "Discuss approaches, outcomes and lessons learned." },
-        {
-          label: "Reflection",
-          text: "Identify techniques participants can apply in everyday situations.",
-        },
-      ]}
-    />
+    A student and a hiring manager agree on pay but not on the start date. Read both briefs for this
+    sample case.
+  </CaseStudy>
+  <Section id="why" title="What students learn">
+    <p class="text-xl leading-relaxed">
+      Students learn to separate positions from interests: what someone asks for, and why it matters
+      to them. In the debrief, they compare opening offers, the questions that shifted the
+      discussion and the alternatives available to each side.
+    </p>
+    <p class="club-copy">
+      The same approach applies to dividing work on a group project, negotiating a first salary or
+      resolving a disagreement with a colleague.
+    </p>
   </Section>
-
-  <Section
-    id="collaborate"
-    title="Let's explore a university collaboration"
-    lead="We are interested in connecting with universities and student organisations in Zurich that want to explore practical negotiation education and extracurricular learning opportunities."
-    band
-  >
-    <CardGrid
-      items={[
-        {
-          title: "Universities and faculties",
-          text: "Explore possible workshops, guest sessions and complementary learning activities for students.",
-        },
-        {
-          title: "Student associations",
-          text: "Discuss joint events, negotiation challenges and interactive activities for your members.",
-        },
-        {
-          title: "Career and development initiatives",
-          text: "Explore practical learning opportunities that complement students' professional development.",
-        },
-      ]}
-    />
-
-    <Highlight title="Have an idea for a collaboration?" class="mt-7">
-      <p>
-        Tell us about your institution, your students and the kind of negotiation activity you would
-        like to explore. We would be happy to discuss possible formats.
-      </p>
-      <Button slot="actions" variant="blue" href={contact}>
-        Get in touch about a partnership
-      </Button>
-    </Highlight>
-  </Section>
-
   <Faq
     items={[
       {
-        question: "Who are university negotiation workshops for?",
+        question: "Do students need previous experience?",
         answer:
-          "They can be designed for university students, student associations and academic communities interested in developing practical negotiation and communication skills. Previous experience is not required for introductory activities.",
+          "No. An introductory session starts with a brief introduction to the concept and a guided exercise. Experienced groups can focus on a specific skill such as making a first offer.",
       },
       {
-        question: "Do participants need previous negotiation experience?",
+        question: "Who can organise a session?",
         answer:
-          "No. Introductory formats can be designed for beginners. More focused sessions can also explore specific negotiation techniques and frameworks.",
+          "We welcome enquiries from lecturers, departments, careers teams and student associations, including groups planning a joint event.",
       },
       {
-        question: "Can workshops be adapted to our university?",
+        question: "Can we use a topic from our course?",
         answer:
-          "We are open to discussing the learning objectives, target audience and format with each interested institution.",
+          "Tell us what you are teaching and how much time you have. We can discuss a case or exercise that fits your course.",
       },
       {
-        question: "Can student organisations organise joint events?",
-        answer:
-          "Yes. We welcome enquiries from student associations and initiatives interested in exploring joint events and negotiation-related activities.",
-      },
-      {
-        question: "Are the activities conducted in English?",
-        answer: "English is the working language of Negotiation Club Zurich.",
-      },
-      {
-        question: "How can our institution get in touch?",
-        answer:
-          "Use the contact button on this page to send us an enquiry. Please include your institution and the type of collaboration you would like to explore.",
+        question: "What language do you use?",
+        answer: "English is the working language for all exercises and debriefs.",
       },
     ]}
   />
-
   <Cta
-    title="Let's make negotiation a practical skill."
-    text="Interested in bringing negotiation workshops, simulations or joint learning activities to your university community? We would be glad to hear from you."
-    button={{ href: contact, label: "Contact Negotiation Club Zurich" }}
+    id="collaborate"
+    title="Invite the club"
+    text="Tell us about your institution, your students and the time you have in mind."
+    button={{ href: contact, label: "Discuss a university partnership" }}
   />
 </BaseLayout>

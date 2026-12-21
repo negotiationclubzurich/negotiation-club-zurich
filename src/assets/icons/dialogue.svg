@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="currentColor">
+  <path fill="var(--color-gilt)" d="M14 16h15a9 9 0 0 1 6 15.7V38l-8-4H14z"/>
+  <path d="M12 4h7a11 11 0 0 1 0 22h-5l-9 5v-7.5A11 11 0 0 1 12 4Z"/>
+  <g fill="white">
+    <circle cx="9" cy="15" r="1.6"/>
+    <circle cx="15.5" cy="15" r="1.6"/>
+    <circle cx="22" cy="15" r="1.6"/>
+  </g>
+</svg>

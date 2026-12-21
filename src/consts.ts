@@ -1,17 +1,22 @@
+export const LOGO_PATH = "/crests/laurel.svg";
+
 export const SITE = {
   name: "Negotiation Club Zurich",
   url: "https://negotiationclubzurich.ch",
-  logo: "https://negotiationclubzurich.ch/Logo_6.png",
-  themeColor: "#1565C0",
+  logo: `https://negotiationclubzurich.ch${LOGO_PATH}`,
+  themeColor: "#08274b",
   googleSiteVerification: "5R4KOsqJTBlId9h5zFzoo8ND9vYx8_zgcZgYb7NBeJQ",
 } as const;
 
 export const FORMSPREE_ENDPOINT = "https://formspree.io/f/mjygnaog";
 
+export const UNIVERSITY_LINK = { href: "/universities/", label: "Universities" } as const;
+export const COMPANY_LINK = { href: "/companies/", label: "Companies" } as const;
+
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/universities/", label: "Universities" },
-  { href: "/companies/", label: "Companies" },
+  UNIVERSITY_LINK,
+  COMPANY_LINK,
   { href: "/workshops/", label: "Workshops" },
 ] as const;
 

@@ -1,40 +1,21 @@
 ---
-import Heading from "./Heading.astro";
-
 interface Props {
-  id?: string;
-  title?: string;
-  /** Intro paragraph shown under the title. */
+  id: string;
+  title: string;
   lead?: string;
-  /** Render on the soft, angled background band. */
-  band?: boolean;
-  class?: string;
 }
-
-const { id, title, lead, band = false, class: className } = Astro.props;
-const headingId = id ? `${id}-heading` : undefined;
+const { id, title, lead } = Astro.props;
 ---
 
-{band ? (
-  <div class="bg-soft clip-band py-[70px] max-md:[clip-path:none]">
-    <section
-      id={id}
-      aria-labelledby={headingId}
-      class:list={["mx-auto max-w-[1100px] px-[5vw] py-6", className]}
-    >
-      {title && <Heading id={headingId}>{title}</Heading>}
-      {lead && <p class="mb-7 max-w-[760px]">{lead}</p>}
-      <slot />
-    </section>
+<section id={id} aria-labelledby={`${id}-heading`} class="club-width club-split">
+  <div>
+    <h2 id={`${id}-heading`} class="club-title text-balance">
+      {title}
+    </h2>
+    {lead && <p class="club-copy max-w-[36ch]">{lead}</p>}
+    <slot name="actions" />
   </div>
-) : (
-  <section
-    id={id}
-    aria-labelledby={headingId}
-    class:list={["mx-auto max-w-[1100px] px-[5vw] py-16", className]}
-  >
-    {title && <Heading id={headingId}>{title}</Heading>}
-    {lead && <p class="mb-7 max-w-[760px]">{lead}</p>}
+  <div>
     <slot />
-  </section>
-)}
+  </div>
+</section>

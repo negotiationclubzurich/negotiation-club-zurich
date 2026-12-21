@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Negotiation Club Zurich · Hero studies</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--foreground, CanvasText);
+        font: 14px/1.4 var(--font-sans, system-ui, sans-serif);
+      }
+      main {
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+      header,
+      .modes,
+      .caption {
+        display: flex;
+        align-items: center;
+      }
+      header {
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 11px;
+      }
+      .caption {
+        gap: 9px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      #number {
+        font: 12px var(--font-mono, monospace);
+        color: var(--muted-foreground, GrayText);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+        border: 0;
+        padding: 0;
+        border-radius: 6px;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--ring, Highlight);
+        outline-offset: 2px;
+      }
+      .modes {
+        border: 1px solid var(--border, #ddd);
+        border-radius: 8px;
+        padding: 2px;
+        font-size: 12px;
+      }
+      .modes button {
+        padding: 5px 10px;
+        color: var(--muted-foreground, GrayText);
+      }
+      .modes button[aria-pressed="true"] {
+        background: var(--secondary, #ececef);
+        color: var(--foreground, CanvasText);
+        font-weight: 550;
+      }
+      .stage {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        align-items: center;
+        aspect-ratio: 1440/768;
+        overflow: hidden;
+      }
+      .stage img {
+        min-width: 0;
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      #desktop {
+        width: 100%;
+      }
+      #phone {
+        height: 100%;
+      }
+      .stage[data-mode="desktop"] #phone,
+      .stage[data-mode="phone"] #desktop {
+        display: none;
+      }
+      .stage[data-mode="pair"] #desktop {
+        width: calc((100% - 8px) * 0.7675);
+      }
+      .stage[data-mode="pair"] #phone {
+        width: calc((100% - 8px) * 0.2325);
+        height: auto;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .choices button {
+        min-width: 0;
+        text-align: left;
+        font-size: 12px;
+        color: var(--muted-foreground, GrayText);
+        font-weight: 500;
+      }
+      .choices img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1440/768;
+        margin-bottom: 7px;
+        border-radius: 4px;
+      }
+      .choices span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .choices span::before {
+        content: attr(data-n);
+        font: 11px var(--font-mono, monospace);
+        opacity: 0.8;
+      }
+      .choices [aria-pressed="true"],
+      .choices button:hover {
+        color: var(--foreground, CanvasText);
+      }
+      .choices [aria-pressed="true"] {
+        font-weight: 600;
+      }
+      .choices [aria-pressed="true"] img {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+      .choices button:hover img {
+        outline: 1px solid;
+        outline-offset: 2px;
+      }
+      @media (max-width: 620px) {
+        .choices span {
+          font-size: 0;
+          justify-content: center;
+          gap: 0;
+        }
+        .choices {
+          gap: 8px;
+        }
+        .caption {
+          font-size: 13px;
+          gap: 5px;
+        }
+        .modes button {
+          padding: 5px 7px;
+        }
+        .stage[data-mode="phone"] {
+          height: 390px;
+          aspect-ratio: auto;
+        }
+      }
+      @media (max-width: 365px) {
+        #number {
+          display: none;
+        }
+        .modes button {
+          padding-inline: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="caption" aria-live="polite">
+          <span id="number">01</span><span id="title">Gilded roofs</span>
+        </div>
+        <div class="modes" role="group" aria-label="Screen size">
+          <button data-mode="desktop" aria-pressed="true">Desktop</button>
+          <button data-mode="phone" aria-pressed="false">Phone</button>
+          <button data-mode="pair" aria-pressed="false">Both</button>
+        </div>
+      </header>
+      <div class="stage" data-mode="desktop">
+        <img id="desktop" alt="Desktop hero" />
+        <img id="phone" alt="Phone hero" />
+      </div>
+      <div class="choices" role="group" aria-label="Choose a hero design">
+        <button aria-pressed="true" aria-label="1. Gilded roofs">
+          <img src="./01-gilded-desktop.png" alt="" />
+          <span data-n="01">Gilded roofs</span>
+        </button>
+        <button aria-pressed="false" aria-label="2. Alpine sunrise">
+          <img src="./02-sunrise-desktop.png" alt="" />
+          <span data-n="02">Alpine sunrise</span>
+        </button>
+        <button aria-pressed="false" aria-label="3. Gold circles">
+          <img src="./03-collage-desktop.png" alt="" />
+          <span data-n="03">Gold circles</span>
+        </button>
+        <button aria-pressed="false" aria-label="4. Gilt and lines">
+          <img src="./04-gilded-lines-desktop.png" alt="" />
+          <span data-n="04">Gilt and lines</span>
+        </button>
+        <button aria-pressed="false" aria-label="5. Current design">
+          <img src="./05-lines-desktop.png" alt="" />
+          <span data-n="05">Current design</span>
+        </button>
+      </div>
+      <div hidden id="phones">
+        <img src="./01-gilded-mobile.png" alt="" />
+        <img src="./02-sunrise-mobile.png" alt="" />
+        <img src="./03-collage-mobile.png" alt="" />
+        <img src="./04-gilded-lines-mobile.png" alt="" />
+        <img src="./05-lines-mobile.png" alt="" />
+      </div>
+    </main>
+    <script>
+      const choices = Array.from(document.querySelectorAll(".choices button"));
+      const phones = document.querySelectorAll("#phones img");
+      const modes = document.querySelectorAll(".modes button");
+      const stage = document.querySelector(".stage");
+      let current = 0;
+      function show(index) {
+        current = (index + choices.length) % choices.length;
+        const active = choices[current];
+        const label = active.querySelector("span");
+        document.querySelector("#number").textContent = label.dataset.n;
+        document.querySelector("#title").textContent = label.textContent;
+        const desktop = document.querySelector("#desktop");
+        const phone = document.querySelector("#phone");
+        desktop.src = active.querySelector("img").src;
+        phone.src = phones[current].src;
+        desktop.alt = label.textContent + " on desktop";
+        phone.alt = label.textContent + " on a phone";
+        choices.forEach((button) => button.setAttribute("aria-pressed", button === active));
+      }
+      choices.forEach((button, i) => button.addEventListener("click", () => show(i)));
+      modes.forEach((button) =>
+        button.addEventListener("click", () => {
+          stage.dataset.mode = button.dataset.mode;
+          modes.forEach((other) => other.setAttribute("aria-pressed", other === button));
+        }),
+      );
+      document.addEventListener("keydown", (event) => {
+        if (event.altKey || event.metaKey || event.ctrlKey) return;
+        if (event.key === "ArrowLeft") show(current - 1);
+        else if (event.key === "ArrowRight") show(current + 1);
+        else if (/^[1-5]$/.test(event.key)) show(Number(event.key) - 1);
+        else return;
+        event.preventDefault();
+        if (document.activeElement.closest(".choices")) choices[current].focus();
+      });
+      show(0);
+    </script>
+  </body>
+</html>

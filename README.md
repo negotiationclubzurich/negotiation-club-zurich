@@ -9,7 +9,7 @@ Requires Node 22.23+ (see `.nvmrc`).
 
 ```sh
 npm install
-npm run dev        # http://localhost:4321
+npm run dev -- --background
 ```
 
 | Script            | What it does                                   |
@@ -21,14 +21,22 @@ npm run dev        # http://localhost:4321
 | `npm run format`  | Format everything with Prettier                |
 | `npm run ci`      | Format check + type-check + build (same as CI) |
 
+## Brand and imagery
+
+The header and favicon use the Laurel crest in `public/crests/laurel.svg`. The footer uses the same SVG with the `#reverse` fragment for the navy background.
+
+The heroes and footer use AI-generated prints in `src/assets/prints/`. The homepage switches from the wide Zurich panorama to a closer river view on small screens.
+
+The workshop gallery uses four AI-generated scenes of fictional Zurich sessions. The university and company panels use Unsplash photographs. All six images live in `src/assets/photos/` with descriptions in `src/photos.ts`.
+
 ## Structure
 
 ```
-public/            Copied as-is: CNAME, robots.txt, Logo_6.png (favicon / og:image)
+public/            Static files including CNAME, robots.txt and crests/laurel.svg
 src/
   consts.ts        Site info, navigation, contact subjects, Formspree endpoint
   layouts/         BaseLayout: <head>, SEO meta, header, footer
-  components/      Hero, Section, CardGrid, Steps, Faq, Cta, ContactForm, …
+  components/      Hero, Partners, SessionGallery, CaseStudy, Faq, Footer, …
   pages/           One file per URL (/, /universities/, /companies/, /workshops/, /contact/)
   pages/sitemap.xml.ts  Generates /sitemap.xml from the pages folder
   styles/global.css     Tailwind setup, colour tokens (light + dark), angled-shape utilities

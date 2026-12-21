@@ -1,9 +1,18 @@
 @import "tailwindcss";
+@import "@fontsource-variable/newsreader/standard.css";
+@import "@fontsource-variable/cormorant-garamond/wght.css";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 @import "@fontsource-variable/archivo/wght.css";
 @import "@fontsource/archivo-narrow/600.css";
 
 /* ---------- Colour tokens (light + dark) ---------- */
 :root {
+  --nav-height: 4.75rem;
+
+  @media (width >= 64rem) {
+    --nav-height: 6rem;
+  }
+
   --bg: #fff;
   --ink: #000;
   --soft: #eaf1fa;
@@ -74,7 +83,7 @@
 /* ---------- Base ---------- */
 @layer base {
   html {
-    scroll-padding-top: 100px;
+    scroll-padding-top: var(--nav-height);
   }
 
   body {
@@ -85,12 +94,16 @@
   }
 
   a {
-    color: var(--color-brand);
+    color: inherit;
     text-decoration-line: underline;
+    text-decoration-color: #c49a55;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
   }
 
-  a:hover {
-    text-decoration: none;
+  ::selection {
+    background: rgb(235 199 132 / 45%);
+    color: var(--color-navy);
   }
 
   p + p {
@@ -98,7 +111,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 2px solid #af833c;
     outline-offset: 3px;
   }
 
@@ -107,10 +120,31 @@
   select {
     width: 100%;
     padding: 0.8rem;
-    border: 3px solid var(--ink);
-    background: var(--bg);
-    color: var(--text);
-    border-radius: 0;
+    border: 1px solid #b7c9d5;
+    background: #fff;
+    color: var(--color-navy);
+    border-radius: 3px;
+    transition:
+      border-color 200ms,
+      box-shadow 200ms;
+  }
+
+  input:hover,
+  textarea:hover,
+  select:hover {
+    border-color: #8ea7ba;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--color-navy);
+    box-shadow: 0 0 0 3px rgb(197 154 85 / 28%);
+  }
+
+  ::placeholder {
+    color: #7b91a4;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -120,5 +154,84 @@
       animation: none !important;
       transition: none !important;
     }
+  }
+}
+
+@theme {
+  --font-title: "Cormorant Garamond Variable", Georgia, serif;
+  --font-display: "Newsreader Variable", Georgia, serif;
+  --color-navy: #08274b;
+  --color-gilt: #ebc784;
+  --color-brass: #90692c;
+  --color-mist: #f1f1f1;
+  --color-navy-hover: #12386a;
+  --ease-club: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility club-width {
+  width: min(86%, 1300px);
+  margin-inline: auto;
+
+  @media (width < 48rem) {
+    width: 89%;
+  }
+}
+
+@utility club-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.65rem, 4.05vw, 4.6rem);
+  line-height: 1.02;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+
+@theme {
+  --color-skyline: #f3f7f8;
+}
+
+@utility club-split {
+  @apply grid gap-7 py-15 md:grid-cols-[.8fr_1.2fr] md:gap-[6%] md:py-[clamp(4rem,6vw,7rem)];
+}
+@utility club-copy {
+  @apply mt-4 text-[clamp(1rem,1.25vw,1.23rem)] leading-[1.65] text-[#344e66];
+}
+@utility club-button {
+  @apply inline-flex items-center gap-7 rounded-[4px] bg-navy px-6 py-3.5 font-medium text-white no-underline transition-[background-color,translate] duration-200 ease-club hover:bg-navy-hover active:translate-y-px;
+
+  & svg {
+    @apply transition-transform duration-300 ease-club;
+  }
+  &:hover svg {
+    @apply translate-x-1;
+  }
+}
+@utility text-link {
+  @apply mt-6 inline-flex items-center gap-4 border-b border-[#c49a55] pb-1 font-medium text-navy no-underline transition-colors duration-200 hover:border-navy;
+
+  & svg {
+    @apply text-brass transition-transform duration-300 ease-club;
+  }
+  &:hover svg {
+    @apply translate-x-1;
+  }
+}
+@utility masthead {
+  @apply relative isolate overflow-hidden bg-mist;
+  padding-top: var(--nav-height);
+
+  & img {
+    @apply contrast-[1.05] grayscale;
+  }
+
+  @media (width < 64rem) and (scripting: none) {
+    padding-top: 0;
+  }
+}
+
+@utility club-headline {
+  @apply font-title leading-[0.97] font-[550] tracking-[-.045em] text-balance;
+
+  & em {
+    @apply text-[1.06em] font-medium tracking-[-.04em];
   }
 }

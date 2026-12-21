@@ -1,0 +1,27 @@
+---
+import { LOGO_PATH, SITE } from "../consts";
+
+interface Props {
+  reverse?: boolean;
+}
+---
+
+<a
+  href="/"
+  aria-label={`${SITE.name} home`}
+  class="flex shrink-0 items-center gap-3 text-inherit no-underline"
+>
+  <img
+    src={Astro.props.reverse ? `${LOGO_PATH}#reverse` : LOGO_PATH}
+    width="64"
+    height="64"
+    class="size-13 md:size-16"
+    alt=""
+  />
+  <span class="mt-1.5 font-display text-[1.21rem] leading-none font-semibold tracking-[-.015em] md:text-[1.48rem]">
+    Negotiation Club
+    <span class="mt-1 flex items-center justify-center gap-2.5 font-sans text-[.53em] font-semibold tracking-[.37em] uppercase before:h-px before:grow before:bg-[#bc9250] after:h-px after:grow after:bg-[#bc9250]">
+      Zurich
+    </span>
+  </span>
+</a>
