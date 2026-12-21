@@ -1,0 +1,29 @@
+---
+export interface CardItem {
+  title: string;
+  text: string;
+  link?: { href: string; label: string };
+}
+
+interface Props {
+  items: CardItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="grid grid-cols-[repeat(auto-fit,minmax(230px,1fr))] gap-[22px]">
+  {items.map(({ title, text, link }) => (
+    <article class="border-ink bg-page nth-2:border-brand nth-2:bg-brand nth-3:bg-ink nth-3:text-page before:bg-brand before:clip-corner nth-2:before:bg-white relative border-3 p-6 nth-2:text-white before:absolute before:-top-[3px] before:-right-[3px] before:size-[26px] before:content-['']">
+      <h3 class="mb-2.5 text-[1.2rem] leading-[1.35] font-bold">{title}</h3>
+      <p>{text}</p>
+      {link && (
+        <p class="mt-4">
+          <a href={link.href} class="font-semibold text-current underline underline-offset-2">
+            {link.label} →
+          </a>
+        </p>
+      )}
+    </article>
+  ))}
+</div>

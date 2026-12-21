@@ -1,0 +1,40 @@
+---
+import Heading from "./Heading.astro";
+
+interface Props {
+  id?: string;
+  title?: string;
+  /** Intro paragraph shown under the title. */
+  lead?: string;
+  /** Render on the soft, angled background band. */
+  band?: boolean;
+  class?: string;
+}
+
+const { id, title, lead, band = false, class: className } = Astro.props;
+const headingId = id ? `${id}-heading` : undefined;
+---
+
+{band ? (
+  <div class="bg-soft clip-band py-[70px] max-md:[clip-path:none]">
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      class:list={["mx-auto max-w-[1100px] px-[5vw] py-6", className]}
+    >
+      {title && <Heading id={headingId}>{title}</Heading>}
+      {lead && <p class="mb-7 max-w-[760px]">{lead}</p>}
+      <slot />
+    </section>
+  </div>
+) : (
+  <section
+    id={id}
+    aria-labelledby={headingId}
+    class:list={["mx-auto max-w-[1100px] px-[5vw] py-16", className]}
+  >
+    {title && <Heading id={headingId}>{title}</Heading>}
+    {lead && <p class="mb-7 max-w-[760px]">{lead}</p>}
+    <slot />
+  </section>
+)}

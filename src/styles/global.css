@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wght.css";
+@import "@fontsource/archivo-narrow/600.css";
+
+/* ---------- Colour tokens (light + dark) ---------- */
+:root {
+  --bg: #fff;
+  --ink: #000;
+  --soft: #eaf1fa;
+  --text: #1a1a1a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0a0a;
+    --ink: #fff;
+    --soft: #10233d;
+    --text: #e8e8e8;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --ink: #fff;
+  --soft: #10233d;
+  --text: #e8e8e8;
+}
+
+@theme inline {
+  --color-page: var(--bg);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-text: var(--text);
+}
+
+@theme {
+  --color-brand: #1565c0;
+  --color-brand-hover: #0d4d96;
+
+  --font-sans: "Archivo Variable", Arial, sans-serif;
+  --font-narrow: "Archivo Narrow", Arial, sans-serif;
+
+  --animate-slide-in: slide-in 0.8s ease-out both;
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(-30px);
+      opacity: 0;
+    }
+  }
+}
+
+/* ---------- Signature angled shapes ---------- */
+@utility clip-slant {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant, 14px)) 100%, 0 100%);
+}
+
+@utility clip-hero {
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+}
+
+@utility clip-band {
+  clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+}
+
+@utility clip-notch {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+}
+
+@utility clip-corner {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  a {
+    color: var(--color-brand);
+    text-decoration-line: underline;
+  }
+
+  a:hover {
+    text-decoration: none;
+  }
+
+  p + p {
+    margin-top: 0.875rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 3px solid var(--ink);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

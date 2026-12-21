@@ -1,0 +1,20 @@
+---
+import Button from "./Button.astro";
+import Heading from "./Heading.astro";
+
+interface Props {
+  title: string;
+  text: string;
+  button: { href: string; label: string };
+}
+
+const { title, text, button } = Astro.props;
+---
+
+<section class="mx-auto max-w-[1100px] px-[5vw] py-16">
+  <div class="bg-brand p-12 text-white max-md:px-6 max-md:py-8">
+    <Heading inverted>{title}</Heading>
+    <p class="mb-6 max-w-[60ch]">{text}</p>
+    <Button href={button.href}>{button.label}</Button>
+  </div>
+</section>

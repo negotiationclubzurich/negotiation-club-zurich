@@ -1,0 +1,246 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import CardGrid from "../components/CardGrid.astro";
+import Facts from "../components/Facts.astro";
+import Faq from "../components/Faq.astro";
+import Heading from "../components/Heading.astro";
+import Hero from "../components/Hero.astro";
+import Highlight from "../components/Highlight.astro";
+import IntroGrid from "../components/IntroGrid.astro";
+import Section from "../components/Section.astro";
+import Steps from "../components/Steps.astro";
+import { SITE, contactHref } from "../consts";
+
+const organization = {
+  "@type": "Organization",
+  name: SITE.name,
+  url: `${SITE.url}/`,
+  logo: SITE.logo,
+  description:
+    "An English-speaking negotiation community in Zurich offering practical negotiation sessions, role-play simulations and workshops for students and professionals.",
+  areaServed: { "@type": "City", name: "Zurich" },
+  address: { "@type": "PostalAddress", addressLocality: "Zurich", addressCountry: "CH" },
+  knowsAbout: [
+    "Negotiation",
+    "Conflict resolution",
+    "Communication",
+    "Negotiation training",
+    "Business negotiation",
+    "Negotiation workshops",
+  ],
+};
+---
+
+<BaseLayout
+  title="Negotiation Club Zurich | Negotiation Workshops & Community"
+  description="Negotiation Club Zurich is an English-speaking community in Zurich for students and professionals. Practise negotiation through role-plays, interactive workshops and partnerships with universities and companies."
+  ogTitle="Negotiation Club Zurich | Negotiate with Confidence"
+  ogDescription="An English-speaking Zurich community helping students and professionals develop practical negotiation skills through workshops, role-plays and collaboration."
+  twitterTitle="Negotiation Club Zurich"
+  twitterDescription="Practise negotiation. Build confidence. Reach better agreements."
+  jsonLd={[organization]}
+>
+  <Hero title="Negotiate with confidence.">
+    <p>
+      A Zurich community for students and professionals who want to master the art of reaching
+      better agreements.
+    </p>
+    <Button slot="actions" href={contactHref()}>
+      Get in touch
+    </Button>
+  </Hero>
+
+  <Section id="about">
+    <IntroGrid>
+      <Heading id="about-heading">About the club</Heading>
+      <p>
+        Negotiation Club Zurich brings together people who want to practise negotiation in a safe,
+        structured and friendly setting. Whether you are preparing for a salary talk, a business
+        deal or a difficult conversation, you will find a place to try, fail and improve.
+      </p>
+      <p>
+        Our sessions combine short inputs on proven frameworks with live role-plays and honest peer
+        feedback. Every member leaves with tools they can use the next day.
+      </p>
+
+      <Facts
+        slot="aside"
+        items={[
+          { term: "Where", detail: "Zurich, Switzerland" },
+          { term: "Language", detail: "English" },
+          {
+            term: "Who can join",
+            detail: "Students, young professionals and anyone curious about negotiation",
+          },
+          { term: "Format", detail: "In-person sessions and workshops" },
+        ]}
+      />
+    </IntroGrid>
+  </Section>
+
+  <Section id="activities" title="What we do" band>
+    <CardGrid
+      items={[
+        {
+          title: "Role-play simulations",
+          text: "Negotiate realistic cases in pairs and teams, then debrief what worked and what could be improved.",
+        },
+        {
+          title: "Skills workshops",
+          text: "Learn practical approaches to preparation, anchoring, BATNA, creating value and closing an agreement.",
+          link: { href: "/workshops/", label: "Explore workshop topics" },
+        },
+        {
+          title: "Networking",
+          text: "Meet motivated people from different universities, companies and industries who share an interest in negotiation.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section id="session" title="How a session works">
+    <Steps
+      items={[
+        { label: "Warm-up", text: "Short introduction to the topic and a key concept" },
+        { label: "Negotiate", text: "Live case in small groups with assigned roles" },
+        { label: "Debrief", text: "Feedback, lessons learned and open discussion" },
+        { label: "Connect", text: "Informal exchange after the session" },
+      ]}
+    />
+  </Section>
+
+  <Section id="university" title="For universities and student organisations" band>
+    <div class="mb-7 max-w-[760px]">
+      <p>
+        Negotiation is a valuable skill across academic disciplines and professional careers.
+        Negotiation Club Zurich welcomes conversations with universities, student associations and
+        academic organisations interested in practical negotiation education.
+      </p>
+      <p>
+        We aim to create opportunities for students to move beyond theory and practise
+        communication, problem-solving and reaching agreements in realistic situations.
+      </p>
+    </div>
+
+    <CardGrid
+      items={[
+        {
+          title: "Campus workshops",
+          text: "Interactive sessions introducing negotiation concepts through practical exercises and role-play simulations.",
+        },
+        {
+          title: "Student organisation collaborations",
+          text: "Joint events, negotiation challenges and activities that bring students from different disciplines together.",
+        },
+        {
+          title: "Academic collaboration",
+          text: "Opportunities to explore guest sessions, extracurricular learning formats and interdisciplinary events.",
+        },
+      ]}
+    />
+
+    <Highlight class="mt-7">
+      <p>
+        <strong>Interested in collaborating?</strong> We would be happy to discuss a format that
+        fits your students, programme or organisation.
+      </p>
+      <Fragment slot="actions">
+        <Button href={contactHref("University partnership")}>
+          Discuss a university partnership
+        </Button>
+        <a href="/universities/" class="ml-4 font-semibold">
+          Learn more
+        </a>
+      </Fragment>
+    </Highlight>
+  </Section>
+
+  <Section id="corporate" title="For companies and organisations">
+    <div class="mb-7 max-w-[760px]">
+      <p>
+        Effective negotiation is essential in business: from managing client relationships and
+        commercial discussions to resolving internal challenges and building stronger teams.
+      </p>
+      <p>
+        Negotiation Club Zurich is interested in connecting with companies that want to support
+        practical negotiation learning and explore interactive workshop opportunities.
+      </p>
+    </div>
+
+    <CardGrid
+      items={[
+        {
+          title: "Team workshops",
+          text: "Interactive exercises that allow teams to practise negotiation, communication and collaborative problem-solving.",
+        },
+        {
+          title: "Customised simulations",
+          text: "Explore realistic negotiation scenarios inspired by business situations, commercial relationships and workplace conversations.",
+        },
+        {
+          title: "Community partnerships",
+          text: "Support events and learning opportunities that connect students, young professionals and experienced practitioners.",
+        },
+      ]}
+    />
+
+    <Highlight class="mt-7">
+      <p>
+        <strong>Looking to explore a partnership?</strong> Tell us about your organisation and what
+        you have in mind. We can discuss possible formats and areas of mutual interest.
+      </p>
+      <Fragment slot="actions">
+        <Button variant="blue" href={contactHref("Corporate partnership")}>
+          Discuss a corporate partnership
+        </Button>
+        <a href="/companies/" class="ml-4 font-semibold">
+          Learn more
+        </a>
+      </Fragment>
+    </Highlight>
+  </Section>
+
+  <Faq
+    band
+    items={[
+      {
+        question: "What is Negotiation Club Zurich?",
+        answer:
+          "Negotiation Club Zurich is an English-speaking community in Zurich where students and professionals can develop practical negotiation skills through interactive sessions, role-play simulations and peer feedback.",
+      },
+      {
+        question: "Who can participate?",
+        answer:
+          "Students, young professionals and anyone interested in improving their negotiation skills are welcome. You do not need previous negotiation experience.",
+      },
+      {
+        question: "Are the sessions held in English?",
+        answer: "Yes. English is the working language of the club.",
+      },
+      {
+        question: "Can a university or company collaborate with the club?",
+        answer:
+          "Yes. We welcome enquiries from universities, student organisations, companies and other organisations interested in negotiation workshops, joint events or other forms of collaboration.",
+      },
+      {
+        question: "How can I get involved?",
+        answer:
+          "Use the contact form to ask about membership, upcoming sessions or partnership opportunities.",
+      },
+    ]}
+  />
+
+  <Section id="join" title="Join us">
+    <p class="mb-6 max-w-[60ch]">
+      New members are welcome at any time. Send us a message to hear about upcoming events and
+      opportunities to get involved.
+    </p>
+    <Button href={contactHref("Becoming a member")}>Contact the club</Button>
+  </Section>
+
+  <script is:inline>
+    // The old single-page site linked to /#contact — forward those visitors.
+    if (location.hash === "#contact") location.replace("/contact/");
+  </script>
+</BaseLayout>

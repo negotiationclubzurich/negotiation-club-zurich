@@ -1,0 +1,25 @@
+---
+import { CONTACT_LINK, NAV_LINKS, SITE } from "../consts";
+
+const links = [...NAV_LINKS, CONTACT_LINK];
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-ink text-page border-brand mt-10 border-t-8 px-[5vw] py-7 text-center text-sm">
+  <p>
+    &copy; {year} {SITE.name} · Zurich, Switzerland
+  </p>
+  <p class="mt-1.5">An English-speaking community for practical negotiation learning.</p>
+  <nav aria-label="Footer navigation" class="mt-2">
+    <ul class="flex flex-wrap justify-center gap-x-1">
+      {links.map(({ href, label }, i) => (
+        <li>
+          <a href={href} class="text-page">
+            {label}
+          </a>
+          {i < links.length - 1 && <span aria-hidden="true"> ·</span>}
+        </li>
+      ))}
+    </ul>
+  </nav>
+</footer>
