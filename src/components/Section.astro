@@ -3,17 +3,31 @@ interface Props {
   id: string;
   title: string;
   lead?: string;
+  /** Draw a rule above the section; use when it directly follows another white section. */
+  rule?: boolean;
+  class?: string;
 }
-const { id, title, lead } = Astro.props;
+const { id, title, lead, rule = false, class: className } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-heading`} class="club-width club-split">
-  <div>
-    <h2 id={`${id}-heading`} class="club-title text-balance">
-      {title}
-    </h2>
-    {lead && <p class="club-copy max-w-[36ch]">{lead}</p>}
-    <slot name="actions" />
+<section
+  id={id}
+  aria-labelledby={`${id}-heading`}
+  class:list={["club-width club-split", rule && "border-t border-navy/15", className]}
+>
+  <!-- On phones the actions follow the content they refer to; from md up they sit under the heading. -->
+  <div class="max-md:contents">
+    <div>
+      <h2 id={`${id}-heading`} class="club-title text-balance">
+        {title}
+      </h2>
+      {lead && <p class="club-copy max-w-[36ch]">{lead}</p>}
+    </div>
+    {Astro.slots.has("actions") && (
+      <div class="max-md:order-last max-md:-mt-1">
+        <slot name="actions" />
+      </div>
+    )}
   </div>
   <div>
     <slot />

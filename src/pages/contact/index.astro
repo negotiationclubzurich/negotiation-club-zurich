@@ -4,21 +4,26 @@ import zurich from "../../assets/prints/zurich.webp";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BrassLines from "../../components/BrassLines.astro";
 import ContactForm from "../../components/ContactForm.astro";
+import { JOIN_LINK } from "../../consts";
 ---
 
 <BaseLayout
   title="Contact Negotiation Club Zurich | Membership & Partnerships"
-  description="Contact Negotiation Club Zurich about membership, events, university collaborations and corporate negotiation workshops."
+  description="Contact Negotiation Club Zurich about the club, university collaborations and corporate negotiation workshops."
 >
   <section class="masthead" aria-labelledby="contact-heading">
     <div class="club-width relative z-1 grid items-start gap-10 py-12 md:grid-cols-[.86fr_1.14fr] md:gap-[8%] md:py-[clamp(4rem,6vw,7rem)]">
-      <div class="max-md:text-center">
+      <div>
         <h1 id="contact-heading" class="club-headline text-[clamp(3.5rem,6.35vw,7rem)]">
           Get in <em>touch</em>
         </h1>
-        <p class="club-copy max-w-[37ch] text-pretty max-md:mx-auto max-md:text-balance">
-          Ask about membership or an upcoming session in Zurich. If you are planning a workshop,
-          tell us about your group and what you would like to practise.
+        <p class="club-copy max-w-[37ch] text-pretty">
+          Questions about the club, a workshop or a partnership? If you are planning a session for
+          your group, tell us what you would like to practise.
+        </p>
+        <p class="club-copy max-w-[37ch] text-pretty">
+          To become a member<span data-events="some"> or register for an event</span>, use the{" "}
+          <a href={JOIN_LINK.href}>membership form</a>.
         </p>
       </div>
       <ContactForm />
@@ -29,7 +34,7 @@ import ContactForm from "../../components/ContactForm.astro";
         widths={[960, 1440, zurich.width]}
         sizes="100vw"
         alt=""
-        class="absolute bottom-0 left-0 w-full max-w-6xl [clip-path:polygon(0_0,25%_0,45%_100%,0_100%)]"
+        class="absolute bottom-0 left-0 w-full max-w-6xl [mask-image:linear-gradient(to_right,#000_22%,transparent_48%)]"
       />
     </BrassLines>
   </section>

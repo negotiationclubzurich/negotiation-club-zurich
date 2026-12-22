@@ -1,0 +1,27 @@
+---
+import club from "../lib/club";
+
+interface Props {
+  /** Heading of the thank-you message shown after a successful submission. */
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+---
+
+<!-- Filled by src/scripts/formspree.ts. Place next to the form, inside the same wrapper. -->
+<div data-form-done aria-live="polite"></div>
+
+<template data-form-success>
+  <div class="p-6 md:p-9 lg:p-10">
+    <h2 class="font-title text-[2.2rem] leading-tight font-[550] tracking-[-.03em] text-navy outline-none">
+      {title}
+    </h2>
+    <p class="club-copy max-w-[42ch]">{text}</p>
+  </div>
+</template>
+
+<template data-form-failure>
+  Sending failed. Please try again in a moment, or write to us at{" "}
+  <a href={`mailto:${club.email}`}>{club.email}</a>.
+</template>

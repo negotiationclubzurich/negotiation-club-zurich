@@ -10,6 +10,8 @@ import Arrow from "../../components/Arrow.astro";
 import Target from "../../assets/icons/target.svg";
 import Contract from "../../assets/icons/contract.svg";
 import Scales from "../../assets/icons/scales.svg";
+import FactList from "../../components/FactList.astro";
+import club, { formatFacts } from "../../lib/club";
 import { ORGANIZATION, SITE, contactHref } from "../../consts";
 
 const webPage = {
@@ -32,6 +34,28 @@ const webPage = {
 };
 
 const contact = contactHref("Corporate partnership");
+
+const { team } = club.partnerFormats;
+const facts = formatFacts(team);
+
+const tailoring = [
+  {
+    label: "A case from your industry",
+    text: "We adapt the case to the negotiations your team actually has: supplier terms, client renewals or internal budgets. The scenario stays fictional, so nobody argues against a colleague’s real position.",
+  },
+  {
+    label: "Internal examples stay internal",
+    text: "What you share to help us prepare, and what is said in the room, stays confidential. We never reuse your examples in other workshops.",
+  },
+  {
+    label: "Working in English",
+    text: "Workshops run in English, which suits international teams. Briefs are written in plain English, and participants can prepare in the language they think in.",
+  },
+  {
+    label: "Agreed with you beforehand",
+    text: "A short call to agree on the group, the skills to focus on and what participants should take away.",
+  },
+];
 ---
 
 <BaseLayout
@@ -49,10 +73,33 @@ const contact = contactHref("Corporate partnership");
     Rehearse a client meeting, a supplier negotiation or a difficult internal decision with your
     team in Zurich.
   </Hero>
+
+  <CaseStudy
+    firstPhoto="discussion"
+    id="approach"
+    title="A delivery deadline"
+    roles={[
+      {
+        name: "Client",
+        brief:
+          "You need ten units for a launch event on Friday. The rest of the order can wait until next month, but you haven’t mentioned that yet.",
+      },
+      {
+        name: "Supplier",
+        brief:
+          "You can ship fifteen units today. Delivering the full order by Friday would mean paying for overnight freight and cancelling another job.",
+      },
+    ]}
+    question="What would you ask before discussing a rush fee?"
+  >
+    A client asks for an entire order two weeks early. In a negotiation round like this, each side
+    starts with different information.
+  </CaseStudy>
+
   <Section
     id="formats"
-    title="Team workshops"
-    lead="Each workshop starts from a situation your team faces. We then agree on the roles, the skills to practise and the time available."
+    title="Choose a focus"
+    lead="Start from the situation your team faces most often. We then agree on the roles and the skills to practise."
   >
     <a slot="actions" id="topics" href="/workshops/#workshop-topics" class="text-link">
       Browse workshop topics <Arrow />
@@ -77,37 +124,23 @@ const contact = contactHref("Corporate partnership");
       ]}
     />
   </Section>
-  <CaseStudy
-    firstPhoto="audience"
-    id="approach"
-    title="A delivery deadline"
-    roles={[
-      {
-        name: "Client",
-        brief:
-          "You need ten units for a launch event on Friday. The rest of the order can wait until next month, but you haven’t mentioned that yet.",
-      },
-      {
-        name: "Supplier",
-        brief:
-          "You can ship fifteen units today. Delivering the full order by Friday would mean paying for overnight freight and cancelling another job.",
-      },
-    ]}
-    question="What would you ask before discussing a rush fee?"
-  >
-    A client asks for an entire order two weeks early. In this sample exercise, each side starts
-    with different information.
-  </CaseStudy>
-  <Section id="why" title="After the exercise">
-    <p class="text-xl leading-relaxed">
-      Once both briefs are disclosed, colleagues see which assumptions stood in the way. They
-      compare the agreements each pair reached and the questions that led to them.
-    </p>
-    <p class="club-copy">
-      The team then decides what to carry into its next meeting: a sharper opening question, or a
-      clearer way to confirm commitments.
-    </p>
+
+  <Section id="tailored" rule title="Tailored to your team">
+    <div class="grid gap-x-[8%] gap-y-10 lg:grid-cols-2 lg:gap-y-12">
+      {tailoring.map(({ label, text }) => (
+        <div>
+          <h3 class="text-[clamp(1.25rem,1.6vw,1.65rem)] leading-tight font-medium tracking-tight text-balance">
+            {label}
+          </h3>
+          <p class="mt-3 max-w-[52ch] text-[clamp(1rem,1.15vw,1.16rem)] leading-relaxed text-[#344e66]">
+            {text}
+          </p>
+        </div>
+      ))}
+    </div>
+    {facts.length > 0 && <FactList items={facts} columns={2} class="mt-12 md:mt-14" />}
   </Section>
+
   <Faq
     items={[
       {
@@ -118,28 +151,27 @@ const contact = contactHref("Corporate partnership");
       {
         question: "Does everyone need negotiation experience?",
         answer:
-          "No. We can discuss an introductory session for a mixed group or a focused exercise for experienced negotiators.",
+          "No. A mixed group can start with an introductory case; experienced negotiators can work on a harder, multi-issue one.",
       },
       {
-        question: "Can the case reflect our industry?",
-        answer:
-          "Yes. Share the type of decision your team faces and the skills you want to practise. We can discuss a fictional scenario based on those themes.",
+        question: "What does a workshop cost?",
+        answer: `${team.price ? `${team.price}. ` : ""}Tell us what you have in mind and we will agree on the details together.`,
+      },
+      {
+        question: "How far ahead should we get in touch?",
+        answer: "As early as you can, so there is time to agree on the focus and adapt the case.",
       },
       {
         question: "Can we organise a joint event?",
         answer:
           "Yes. We welcome proposals for events and longer-term collaborations with companies and professional communities.",
       },
-      {
-        question: "Are workshops held in English?",
-        answer: "Yes. English is the working language for all exercises and debriefs.",
-      },
     ]}
   />
   <Cta
     id="collaborate"
     title="Plan a team session"
-    text="Tell us who would take part and which situation your team wants to rehearse."
-    button={{ href: contact, label: "Discuss a corporate partnership" }}
+    text="We are a new club and are arranging our first company workshops. Tell us who would take part and which situation your team wants to rehearse."
+    button={{ href: contact, label: "Discuss a team workshop" }}
   />
 </BaseLayout>

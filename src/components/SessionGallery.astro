@@ -14,83 +14,95 @@ const ordered = [...scenes.slice(start), ...scenes.slice(0, start)].map((key) =>
   data-gallery
   aria-label="Workshop photos"
   aria-roledescription="carousel"
-  class="group relative min-w-0 bg-[#dfebf0]"
+  class="relative min-w-0"
 >
-  <div
-    data-slides
-    tabindex="0"
-    role="group"
-    aria-label="Use the arrow keys to browse photos"
-    class="flex aspect-[3/2] w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-  >
-    {ordered.map(({ src, alt }, i) => (
-      <div
-        role="group"
-        aria-roledescription="slide"
-        aria-label={`${i + 1} of ${ordered.length}`}
-        class="h-full w-full shrink-0 snap-start"
+  <div class="relative">
+    <div
+      data-slides
+      tabindex="0"
+      role="group"
+      aria-label="Use the arrow keys to browse photos"
+      class="flex aspect-[3/2] w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain bg-[#dfebf0] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {ordered.map(({ src, alt }, i) => (
+        <div
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${ordered.length}`}
+          class="h-full w-full shrink-0 snap-start"
+        >
+          <Image
+            src={src}
+            alt={alt}
+            widths={[480, 800, src.width]}
+            sizes="(min-width: 1500px) 620px, (min-width: 768px) 41vw, 89vw"
+            class="photo-grade size-full object-cover"
+          />
+        </div>
+      ))}
+    </div>
+    <!-- Solid navy squares keep the chevrons legible on any photo. -->
+    <div
+      data-controls
+      hidden
+      class="pointer-events-none absolute inset-0 flex items-center justify-between"
+    >
+      <button
+        type="button"
+        data-step="-1"
+        aria-label="Previous photo"
+        class="group/step pointer-events-auto mx-3 grid size-11 cursor-pointer place-items-center rounded-[4px] bg-navy/75 text-white transition-colors duration-200 hover:bg-navy"
       >
-        <Image
-          src={src}
-          alt={alt}
-          widths={[480, 800, src.width]}
-          sizes="(min-width: 1500px) 620px, (min-width: 768px) 41vw, 89vw"
-          class="size-full object-cover"
-        />
-      </div>
-    ))}
+        <svg
+          aria-hidden="true"
+          class="size-5 transition-transform duration-300 ease-club group-hover/step:-translate-x-0.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m15 5-7 7 7 7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        data-step="1"
+        aria-label="Next photo"
+        class="group/step pointer-events-auto mx-3 grid size-11 cursor-pointer place-items-center rounded-[4px] bg-navy/75 text-white transition-colors duration-200 hover:bg-navy"
+      >
+        <svg
+          aria-hidden="true"
+          class="size-5 transition-transform duration-300 ease-club group-hover/step:translate-x-0.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 5 7 7-7 7" />
+        </svg>
+      </button>
+    </div>
   </div>
-  <div
-    data-controls
+  <p
+    data-position
     hidden
-    class="pointer-events-none absolute inset-0 flex items-center justify-between"
+    aria-hidden="true"
+    class="mt-2 text-right text-sm text-[#5b7086] tabular-nums"
   >
-    <button
-      type="button"
-      data-step="-1"
-      aria-label="Previous photo"
-      class="pointer-events-auto grid h-full w-14 cursor-pointer place-items-center text-white/80 opacity-100 transition-opacity duration-200 hover:text-white sm:w-16 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"
-    >
-      <svg
-        aria-hidden="true"
-        class="size-7 drop-shadow-[0_1px_3px_rgb(0_0_0/0.5)]"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="m15 5-7 7 7 7" />
-      </svg>
-    </button>
-    <button
-      type="button"
-      data-step="1"
-      aria-label="Next photo"
-      class="pointer-events-auto grid h-full w-14 cursor-pointer place-items-center text-white/80 opacity-100 transition-opacity duration-200 hover:text-white sm:w-16 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"
-    >
-      <svg
-        aria-hidden="true"
-        class="size-7 drop-shadow-[0_1px_3px_rgb(0_0_0/0.5)]"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="m9 5 7 7-7 7" />
-      </svg>
-    </button>
-    <span class="sr-only" aria-live="polite" data-announcement></span>
-  </div>
+    1 / {ordered.length}
+  </p>
+  <span class="sr-only" aria-live="polite" data-announcement></span>
 </section>
 <script>
   for (const gallery of document.querySelectorAll<HTMLElement>("[data-gallery]")) {
     const strip = gallery.querySelector<HTMLElement>("[data-slides]")!;
     const announcement = gallery.querySelector<HTMLElement>("[data-announcement]")!;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const position = gallery.querySelector<HTMLElement>("[data-position]")!;
     const length = strip.children.length;
     let current = 0;
     function show(index: number) {
@@ -108,6 +120,7 @@ const ordered = [...scenes.slice(start), ...scenes.slice(0, start)].map((key) =>
           0,
           Math.min(length - 1, Math.round(strip.scrollLeft / strip.clientWidth)),
         );
+        position.textContent = `${index + 1} / ${length}`;
         window.clearTimeout(settle);
         settle = window.setTimeout(() => {
           current = index;
@@ -128,5 +141,6 @@ const ordered = [...scenes.slice(start), ...scenes.slice(0, start)].map((key) =>
       show(current + (event.key === "ArrowRight" ? 1 : -1));
     });
     gallery.querySelector<HTMLElement>("[data-controls]")!.hidden = false;
+    position.hidden = false;
   }
 </script>

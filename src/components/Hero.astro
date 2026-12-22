@@ -3,10 +3,11 @@ import { Image } from "astro:assets";
 import campus from "../assets/prints/campus.webp";
 import west from "../assets/prints/west.webp";
 import workshop from "../assets/prints/workshop.webp";
+import table from "../assets/prints/table.webp";
 import BrassLines from "./BrassLines.astro";
 import Button from "./Button.astro";
 
-const scenes = { campus, west, workshop };
+const scenes = { campus, west, workshop, table };
 interface Props {
   title: [string, string];
   scene: keyof typeof scenes;
@@ -40,7 +41,7 @@ const atTable = scene === "workshop";
         class={
           atTable
             ? "mx-auto mb-6 w-full max-w-xl md:mx-0 md:w-1/2 md:max-w-none"
-            : "max-md:-mx-[5.5vw] max-md:mt-6 max-md:w-screen max-md:max-w-none md:absolute md:right-0 md:bottom-0 md:max-h-[calc(100%-3rem)] md:w-auto md:max-w-[min(52vw,55rem)] md:[clip-path:polygon(0_100%,40%_0,100%_0,100%_100%)]"
+            : "max-md:-mx-[5.5vw] max-md:mt-6 max-md:w-screen max-md:max-w-none md:absolute md:right-0 md:bottom-0 md:max-h-[calc(100%-3rem)] md:w-auto md:max-w-[min(52vw,55rem)] md:[mask-image:linear-gradient(to_right,transparent,#000_30%)]"
         }
         src={print}
         widths={[480, 800, 1120, print.width]}

@@ -1,5 +1,5 @@
 ---
-import { CONTACT_LINK, NAV_LINKS } from "../consts";
+import { EVENTS_LINK, JOIN_LINK, NAV_LINKS } from "../consts";
 import ClubBrand from "./ClubBrand.astro";
 import Arrow from "./Arrow.astro";
 const path = Astro.url.pathname.replace(/\/?$/, "/");
@@ -13,7 +13,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
       type="button"
       aria-controls="navigation"
       aria-expanded="false"
-      class="group cursor-pointer p-2 lg:hidden"
+      class="group -mr-2.5 cursor-pointer p-2.5 lg:hidden"
       aria-label="Menu"
     >
       <svg
@@ -31,20 +31,26 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     <nav
       id="navigation"
       aria-label="Main navigation"
-      class="flex font-medium max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:flex-col max-lg:items-start max-lg:gap-5 max-lg:bg-white max-lg:px-[6%] max-lg:py-7 max-lg:shadow-[0_18px_28px_-16px_rgb(8_39_75/0.22)] lg:items-center lg:gap-[clamp(1.75rem,3.1vw,3.4rem)] lg:text-[.97rem]"
+      class="flex font-medium max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:flex-col max-lg:items-start max-lg:gap-5 max-lg:bg-white max-lg:px-[6%] max-lg:py-7 max-lg:shadow-[0_18px_28px_-16px_rgb(8_39_75/0.22)] lg:items-center lg:gap-[clamp(1.4rem,2.6vw,3.2rem)] lg:text-[.97rem]"
     >
       {NAV_LINKS.map(({ href, label }) => (
-        <a href={href} aria-current={path === href ? "page" : undefined} class="nav-link">
+        <a
+          href={href}
+          data-events={href === EVENTS_LINK.href ? "some" : undefined}
+          aria-current={path === href ? "page" : undefined}
+          class="nav-link"
+        >
           {label}
         </a>
       ))}
       <a
-        href={CONTACT_LINK.href}
-        aria-current={path === CONTACT_LINK.href ? "page" : undefined}
-        class="group flex items-center gap-5 rounded-[4px] bg-navy px-5 py-3 text-white no-underline transition-[background-color,translate] duration-200 ease-club hover:bg-navy-hover active:translate-y-px lg:ml-3"
+        href={JOIN_LINK.href}
+        aria-current={path === JOIN_LINK.href ? "page" : undefined}
+        class="group flex items-center gap-5 rounded-[4px] bg-navy px-5 py-3 whitespace-nowrap text-white no-underline transition-[background-color,translate] duration-200 ease-club hover:bg-navy-hover active:translate-y-px aria-[current=page]:bg-navy-hover aria-[current=page]:ring-1 aria-[current=page]:ring-gilt/60 aria-[current=page]:ring-inset lg:ml-1 xl:ml-3"
       >
-        {CONTACT_LINK.label}
-        <Arrow class="size-[18px] -rotate-45 text-gilt transition-transform duration-300 ease-club group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <span class="hidden lg:max-xl:inline">Join</span>
+        <span class="lg:max-xl:hidden">{JOIN_LINK.label}</span>
+        <Arrow class="size-[18px] text-gilt transition-transform duration-300 ease-club group-hover:translate-x-0.5" />
       </a>
     </nav>
   </div>

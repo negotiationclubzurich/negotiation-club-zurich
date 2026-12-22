@@ -6,7 +6,7 @@ import CaseStudy from "../../components/CaseStudy.astro";
 import Steps from "../../components/Steps.astro";
 import Section from "../../components/Section.astro";
 import Faq from "../../components/Faq.astro";
-import Partners from "../../components/Partners.astro";
+import EventPreview from "../../components/EventPreview.astro";
 import Checklist from "../../assets/icons/checklist.svg";
 import Overlap from "../../assets/icons/overlap.svg";
 import Anchor from "../../assets/icons/anchor.svg";
@@ -14,6 +14,9 @@ import Scales from "../../assets/icons/scales.svg";
 import Dialogue from "../../assets/icons/dialogue.svg";
 import Signature from "../../assets/icons/signature.svg";
 import { ORGANIZATION, SITE, contactHref } from "../../consts";
+import { getUpcomingEvents } from "../../lib/events";
+
+const upcoming = (await getUpcomingEvents()).slice(0, 2);
 
 const webPage = {
   "@type": "WebPage",
@@ -49,7 +52,7 @@ const webPage = {
 >
   <Hero
     title={["Negotiation", "workshops"]}
-    scene="workshop"
+    scene="table"
     action={{ label: "Explore workshop topics", href: "#workshop-topics" }}
   >
     Take a role, test an approach and learn how it was received. Workshops are held in English in
@@ -117,7 +120,7 @@ const webPage = {
     consider what you would offer.
   </CaseStudy>
   <Section id="how-it-works" title="Inside a workshop">
-    <p id="why" class="text-xl leading-relaxed">
+    <p id="why" class="text-[clamp(1.2rem,1.6vw,1.55rem)] leading-[1.5] tracking-[-.015em]">
       Each workshop opens with a concept, and every participant receives a confidential brief. After
       preparation, you negotiate in pairs or small groups.
     </p>
@@ -126,15 +129,17 @@ const webPage = {
       Your counterpart tells you which questions helped and where they felt misunderstood.
     </p>
   </Section>
-  <div class="bg-skyline">
-    <Partners />
-  </div>
+  <EventPreview id="upcoming" events={upcoming}>
+    Club sessions are open to anyone in Zurich who wants to practise. Choose a date and register.
+  </EventPreview>
+  <!-- The events band separates the questions; without events they need a rule. -->
   <Faq
+    rule="no-events"
     items={[
       {
         question: "Can I take part on my own?",
         answer:
-          "Yes. Students, professionals and anyone interested in practising negotiation can contact us about joining an upcoming session.",
+          "Yes. Students, professionals and anyone interested in practising negotiation can register for an upcoming session on their own. You will be paired with another participant on the day.",
       },
       {
         question: "Do I need previous experience?",
@@ -143,8 +148,7 @@ const webPage = {
       },
       {
         question: "Where are sessions held?",
-        answer:
-          "We meet in person in Zurich, Switzerland. Contact the club for the venue and date of the next workshop.",
+        answer: `We meet in person in Zurich, Switzerland. ${upcoming.length > 0 ? "The venue is listed with each date on the events page. " : ""}We email the room a few days before each session.`,
       },
       {
         question: "Can we host a workshop?",

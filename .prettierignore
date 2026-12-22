@@ -2,3 +2,6 @@ dist/
 .astro/
 node_modules/
 package-lock.json
+# Written by Pages CMS, which does not run Prettier
+src/content/
+src/data/

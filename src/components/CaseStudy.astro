@@ -2,7 +2,7 @@
 import SessionGallery from "./SessionGallery.astro";
 interface Props {
   id: string;
-  firstPhoto: "group" | "audience" | "seminar";
+  firstPhoto: "discussion" | "group" | "audience" | "seminar";
   title: string;
   roles: { name: string; brief: string }[];
   question: string;
@@ -20,18 +20,20 @@ const { id, title, roles, question } = Astro.props;
       </p>
       <fieldset class="mt-6">
         <legend class="sr-only">Choose a perspective for this example</legend>
-        <div class="flex flex-wrap items-baseline gap-x-6">
+        <!-- Tabs sit on a shared hairline track; the briefs follow below it. -->
+        <div class="flex flex-wrap gap-x-7">
           {roles.map(({ name, brief }, i) => (
             <Fragment>
-              <label class="role relative cursor-pointer py-2 font-medium has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#af833c]">
+              <label class="role relative inline-flex min-h-11 cursor-pointer items-center font-medium has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#af833c]">
                 <input type="radio" name={`role-${id}`} class="sr-only" checked={i === 0} />
                 {name}
               </label>
-              <p class="brief order-last mt-4 w-full text-[clamp(1.05rem,1.32vw,1.4rem)] leading-relaxed">
+              <p class="brief order-last mt-5 w-full text-[clamp(1.05rem,1.32vw,1.4rem)] leading-relaxed">
                 {brief}
               </p>
             </Fragment>
           ))}
+          <span aria-hidden="true" class="order-1 w-full border-t border-navy/15" />
         </div>
       </fieldset>
       <p class="mt-5 text-[#344e66]">{question}</p>
@@ -43,18 +45,18 @@ const { id, title, roles, question } = Astro.props;
     display: none;
   }
 
-  /* Matches the main navigation: muted until chosen, with a fine gold rule. */
+  /* Like the main navigation: muted until chosen, with a fine gold rule on the track. */
   .role {
-    color: color-mix(in srgb, var(--color-navy) 62%, transparent);
+    color: #4a6178;
     transition: color 200ms;
   }
   .role::after {
     content: "";
     position: absolute;
     inset-inline: 0;
-    bottom: 0;
-    height: 1.5px;
-    background: #b58b46;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-brass);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 380ms var(--ease-club);

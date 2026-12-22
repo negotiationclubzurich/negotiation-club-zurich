@@ -1,0 +1,59 @@
+---
+import ProsePage from "../../components/ProsePage.astro";
+import { PRIVACY_LINK } from "../../consts";
+import club from "../../lib/club";
+
+const { legal } = club;
+const year = new Date().getFullYear();
+---
+
+<ProsePage
+  title="Legal notice | Negotiation Club Zurich"
+  description="Legal notice (Impressum) for the website of Negotiation Club Zurich: publisher, address and contact."
+  heading="Legal notice"
+>
+  <h2>Publisher</h2>
+  <address>
+    {legal.name}
+    <br />
+    {legal.form}
+    <br />
+    {legal.street}
+    <br />
+    {legal.city}
+    <br />
+    {legal.country}
+  </address>
+
+  <h2>Contact</h2>
+  <p>
+    Email: <a href={`mailto:${legal.email}`}>{legal.email}</a>
+  </p>
+  <p>Responsible for the content of this website: {legal.responsible}</p>
+
+  <h2>Liability</h2>
+  <p>
+    We take care to keep the information on this website accurate and up to date, but we cannot
+    guarantee that it is complete or correct at all times. Session dates, venues and formats may
+    change; the details sent with your registration apply.
+  </p>
+  <p>
+    This website links to other websites. We have no influence over their content and accept no
+    responsibility for it; the respective provider is responsible. If you notice a link that leads
+    to unlawful content, please let us know and we will remove it.
+  </p>
+
+  <h2>Copyright</h2>
+  <p>
+    The texts, images and other content on this website belong to {legal.name} or are used with
+    permission. Reproducing them requires our prior written consent.
+  </p>
+  <p>
+    &copy; {year} {legal.name}
+  </p>
+
+  <h2>Data protection</h2>
+  <p>
+    How we handle personal data is explained in our <a href={PRIVACY_LINK.href}>privacy notice</a>.
+  </p>
+</ProsePage>

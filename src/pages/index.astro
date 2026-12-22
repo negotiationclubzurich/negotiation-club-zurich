@@ -8,7 +8,27 @@ import SessionGallery from "../components/SessionGallery.astro";
 import Partners from "../components/Partners.astro";
 import Arrow from "../components/Arrow.astro";
 import Faq from "../components/Faq.astro";
-import { SITE, contactHref } from "../consts";
+import EventPreview from "../components/EventPreview.astro";
+import NextEvent from "../components/NextEvent.astro";
+import TeamGrid from "../components/TeamGrid.astro";
+import FactList from "../components/FactList.astro";
+import club, { free, regularSessions } from "../lib/club";
+import { getUpcomingEvents } from "../lib/events";
+import { getTeam } from "../lib/team";
+import { ABOUT_LINK, EVENTS_LINK, JOIN_LINK, SITE, WORKSHOPS_LINK } from "../consts";
+
+const upcoming = await getUpcomingEvents();
+const team = await getTeam();
+const { schedule } = club;
+
+const facts = [
+  { label: "When", value: schedule.cadence },
+  { label: "Time", value: schedule.time && `Usually ${schedule.time}` },
+  { label: "Where", value: schedule.venue },
+  { label: "Cost", value: schedule.price },
+  { label: "Language", value: schedule.language },
+  { label: "Group size", value: schedule.groupSize },
+].filter((fact) => fact.value);
 
 const mobileView = await getImage({ src: sunriseMobile, widths: [480, 800, 1200], quality: 85 });
 
@@ -17,6 +37,8 @@ const organization = {
   name: SITE.name,
   url: `${SITE.url}/`,
   logo: SITE.logo,
+  email: club.email,
+  foundingDate: club.founded,
   description:
     "An English-speaking negotiation community in Zurich offering practical negotiation sessions, role-play simulations and workshops for students and professionals.",
   areaServed: { "@type": "City", name: "Zurich" },
@@ -56,9 +78,14 @@ const organization = {
           Join students and professionals in Zurich for hands‑on negotiation practice. Sessions are
           held in English.
         </p>
-        <Button class="mt-8" href={contactHref("Becoming a member")}>
+        <Button class="mt-8" href={JOIN_LINK.href}>
           Join the club
         </Button>
+        {upcoming[0] && (
+          <div data-events="some" class="mt-7 pb-6 sm:pb-0">
+            <NextEvent event={upcoming[0]} />
+          </div>
+        )}
       </div>
       <div class="relative -z-10 bg-mist sm:absolute sm:inset-x-0 sm:bottom-0">
         <picture class="sunrise relative block w-full mix-blend-multiply">
@@ -86,22 +113,58 @@ const organization = {
       <h2 class="club-title">About the club</h2>
       <div>
         <p class="text-[clamp(1.25rem,1.82vw,1.85rem)] leading-[1.5] tracking-[-.021em]">
-          Negotiation Club Zurich is a place to rehearse difficult conversations before they count.
-          Members test a different opening, ask the question they usually avoid and learn how it was
-          received by their counterpart.
+          Negotiation Club Zurich was founded in {club.founded} by students and young professionals
+          who wanted somewhere to practise negotiating before it counts: a salary talk, a supplier
+          contract, a disagreement in a project team.
         </p>
-        <a href={contactHref("Upcoming events")} class="text-link">
-          Ask about the next session <Arrow />
+        <p class="club-copy max-w-[56ch]">
+          Courses teach the theory, but few places let you try an approach, see how it lands and try
+          again. The club meets to do exactly that, with realistic cases and honest feedback from
+          the person across the table.
+        </p>
+        <a href={ABOUT_LINK.href} class="text-link">
+          More about the club <Arrow />
         </a>
       </div>
     </section>
 
-    <div id="activities" class="bg-[#f3f7f8]">
+    <EventPreview id="events" events={upcoming.slice(0, 3)} />
+
+    {regularSessions && (
+      <section
+        id="how-it-works"
+        aria-labelledby="how-heading"
+        class="club-width club-split border-navy/15 in-data-no-events:border-t"
+      >
+        <div>
+          <h2 id="how-heading" class="club-title">
+            How it works
+          </h2>
+        </div>
+        <div>
+          <p class="text-[clamp(1.2rem,1.6vw,1.55rem)] leading-[1.5] tracking-[-.015em]">
+            Each session opens with a short introduction to one technique. You then negotiate a case
+            in pairs or small teams, each side with its own confidential brief, and the group
+            debriefs what worked and why.
+          </p>
+          <FactList items={facts} columns={2} class="mt-10 md:mt-12" />
+        </div>
+      </section>
+    )}
+
+    <!-- Without "How it works" in between, a rule separates this band from the events band. -->
+    <div
+      id="activities"
+      class:list={[
+        "bg-skyline",
+        !regularSessions && "border-t border-navy/15 in-data-no-events:border-t-0",
+      ]}
+    >
       <section
         id="session"
         class="club-width grid items-center gap-8 py-14 md:grid-cols-2 md:gap-[8%] md:py-22"
       >
-        <SessionGallery />
+        <SessionGallery first="audience" />
         <div>
           <h2 class="club-title">Inside a session</h2>
           <p class="club-copy">
@@ -111,34 +174,65 @@ const organization = {
           <p class="club-copy">
             Afterwards, you debrief together. What did each side assume? What was left unasked?
           </p>
-          <a class="text-link" href="/workshops/">
+          <a class="text-link" data-events="some" href={EVENTS_LINK.href}>
+            See upcoming events <Arrow />
+          </a>
+          <a class="text-link" data-events="none" href={WORKSHOPS_LINK.href}>
             Explore workshops <Arrow />
           </a>
         </div>
       </section>
     </div>
 
-    <Partners />
+    {team.length > 0 && (
+      <section
+        id="team"
+        aria-labelledby="team-heading"
+        class="club-width py-15 md:py-[clamp(4rem,6vw,7rem)]"
+      >
+        <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
+          <div>
+            <h2 id="team-heading" class="club-title">
+              The team
+            </h2>
+            <p class="club-copy max-w-[46ch]">
+              Students and young professionals from Zurich who organise the club alongside their
+              studies and work.
+            </p>
+          </div>
+          <a href={`${ABOUT_LINK.href}#team`} class="text-link">
+            Meet the team <Arrow />
+          </a>
+        </div>
+        <TeamGrid members={team} bios={false} class="mt-10 md:mt-14" />
+      </section>
+    )}
+
+    <div class="bg-skyline">
+      <Partners />
+    </div>
+
+    <!-- The band above already separates the questions, so drop their top rule. -->
     <Faq
+      rule={false}
       items={[
         {
           question: "Who can join?",
-          answer:
-            "The club is open to students, professionals and anyone interested in negotiation. No prior experience is required.",
+          answer: `Anyone interested in negotiation: students, professionals and everyone in between. No prior experience is required${free ? ", and membership is free" : ""}.`,
         },
         {
-          question: "Where do sessions take place?",
-          answer:
-            "We meet in person in Zurich, Switzerland. Contact us for the venue and date of the next session.",
+          question: "When and where do sessions take place?",
+          answer: regularSessions
+            ? `We meet in person ${regularSessions}. We email the room a few days before each session.`
+            : "We meet in person in Zurich, Switzerland. Dates and venues are announced with each event.",
         },
         {
-          question: "Are sessions held in English?",
-          answer: "Yes. Case materials, negotiations and debriefs are in English.",
+          question: "Which language are sessions held in?",
+          answer: `${schedule.language}. Case materials, negotiations and debriefs are all in ${schedule.language}.`,
         },
         {
           question: "How can I attend a session?",
-          answer:
-            "Select “Upcoming events” in the contact form and we will send you the details of the next session.",
+          answer: `${upcoming.length > 0 ? "Choose an event on the events page and register through the join form." : "Join the club through the membership form and we will email you the next date."}${free ? " Sessions are free." : schedule.price ? ` The cost is ${schedule.price}.` : ""}${upcoming.length > 0 ? " We confirm your place by email." : ""}`,
         },
         {
           question: "Can my organisation host a workshop?",

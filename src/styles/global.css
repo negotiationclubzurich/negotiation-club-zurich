@@ -3,10 +3,10 @@
 @import "@fontsource-variable/cormorant-garamond/wght.css";
 @import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 @import "@fontsource-variable/archivo/wght.css";
-@import "@fontsource/archivo-narrow/600.css";
 
-/* ---------- Colour tokens (light + dark) ---------- */
+/* ---------- Page tokens (the site is light-only) ---------- */
 :root {
+  color-scheme: light;
   --nav-height: 4.75rem;
 
   @media (width >= 64rem) {
@@ -14,70 +14,11 @@
   }
 
   --bg: #fff;
-  --ink: #000;
-  --soft: #eaf1fa;
   --text: #1a1a1a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0a0a0a;
-    --ink: #fff;
-    --soft: #10233d;
-    --text: #e8e8e8;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --ink: #fff;
-  --soft: #10233d;
-  --text: #e8e8e8;
-}
-
-@theme inline {
-  --color-page: var(--bg);
-  --color-ink: var(--ink);
-  --color-soft: var(--soft);
-  --color-text: var(--text);
-}
-
 @theme {
-  --color-brand: #1565c0;
-  --color-brand-hover: #0d4d96;
-
   --font-sans: "Archivo Variable", Arial, sans-serif;
-  --font-narrow: "Archivo Narrow", Arial, sans-serif;
-
-  --animate-slide-in: slide-in 0.8s ease-out both;
-
-  @keyframes slide-in {
-    from {
-      transform: translateX(-30px);
-      opacity: 0;
-    }
-  }
-}
-
-/* ---------- Signature angled shapes ---------- */
-@utility clip-slant {
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant, 14px)) 100%, 0 100%);
-}
-
-@utility clip-hero {
-  clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
-}
-
-@utility clip-band {
-  clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
-}
-
-@utility clip-notch {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
-}
-
-@utility clip-corner {
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
 
 /* ---------- Base ---------- */
@@ -120,7 +61,7 @@
   select {
     width: 100%;
     padding: 0.8rem;
-    border: 1px solid #b7c9d5;
+    border: 1px solid #8197aa;
     background: #fff;
     color: var(--color-navy);
     border-radius: 3px;
@@ -132,7 +73,7 @@
   input:hover,
   textarea:hover,
   select:hover {
-    border-color: #8ea7ba;
+    border-color: #5b7086;
   }
 
   input:focus,
@@ -144,7 +85,8 @@
   }
 
   ::placeholder {
-    color: #7b91a4;
+    color: #5b7086;
+    opacity: 1;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -183,6 +125,7 @@
   line-height: 1.02;
   font-weight: 550;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 @theme {
@@ -193,7 +136,7 @@
   @apply grid gap-7 py-15 md:grid-cols-[.8fr_1.2fr] md:gap-[6%] md:py-[clamp(4rem,6vw,7rem)];
 }
 @utility club-copy {
-  @apply mt-4 text-[clamp(1rem,1.25vw,1.23rem)] leading-[1.65] text-[#344e66];
+  @apply mt-4 text-[clamp(1rem,1.25vw,1.23rem)] leading-[1.65] text-pretty text-[#344e66];
 }
 @utility club-button {
   @apply inline-flex items-center gap-7 rounded-[4px] bg-navy px-6 py-3.5 font-medium text-white no-underline transition-[background-color,translate] duration-200 ease-club hover:bg-navy-hover active:translate-y-px;
@@ -204,9 +147,25 @@
   &:hover svg {
     @apply translate-x-1;
   }
+
+  /* A same-page anchor points down and nudges down. */
+  &[href^="#"] svg {
+    rotate: 90deg;
+  }
+  &[href^="#"]:hover svg {
+    translate: 0 0.25rem;
+  }
 }
 @utility text-link {
-  @apply mt-6 inline-flex items-center gap-4 border-b border-[#c49a55] pb-1 font-medium text-navy no-underline transition-colors duration-200 hover:border-navy;
+  @apply relative mt-6 inline-flex items-center gap-4 border-b border-[#c49a55] pb-1 font-medium text-navy no-underline transition-colors duration-200 hover:border-navy;
+
+  /* An invisible hit area at least 44px tall; the underline is a border, so this is free. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block: min(0px, calc((100% - 2.75rem) / 2));
+  }
 
   & svg {
     @apply text-brass transition-transform duration-300 ease-club;
@@ -214,6 +173,10 @@
   &:hover svg {
     @apply translate-x-1;
   }
+}
+/* One grade for all documentary photos so they sit with the engraved prints. */
+@utility photo-grade {
+  filter: saturate(0.72) contrast(1.04) brightness(1.01);
 }
 @utility masthead {
   @apply relative isolate overflow-hidden bg-mist;
@@ -234,4 +197,10 @@
   & em {
     @apply text-[1.06em] font-medium tracking-[-.04em];
   }
+}
+
+/* <html data-no-events> is set when no event is upcoming (see BaseLayout). */
+html[data-no-events] [data-events="some"],
+html:not([data-no-events]) [data-events="none"] {
+  display: none !important;
 }

@@ -39,7 +39,10 @@ src/
   components/      Hero, Partners, SessionGallery, CaseStudy, Faq, Footer, …
   pages/           One file per URL (/, /universities/, /companies/, /workshops/, /contact/)
   pages/sitemap.xml.ts  Generates /sitemap.xml from the pages folder
-  styles/global.css     Tailwind setup, colour tokens (light + dark), angled-shape utilities
+  content/         Events and team members (Markdown), schemas in src/content.config.ts
+  data/club.json   Club facts: email, schedule, socials, legal details, partner formats
+  styles/global.css     Tailwind setup, colour tokens and shared `club-*` utilities
+.pages.yml         Pages CMS configuration (see "Editing content")
 ```
 
 - **Edit text:** open the page in `src/pages/` — card, step and FAQ content is plain data in each file.
@@ -48,6 +51,52 @@ src/
 - **FAQ sections** also emit `FAQPage` structured data for search engines.
 - **Contact links** can preselect the subject: `contactHref("University partnership")` →
   `/contact/?subject=University%20partnership`.
+
+## Editing content
+
+Board members edit events, the team and the club facts in the browser with
+[Pages CMS](https://pagescms.org), without touching code. The editable parts are defined in
+`.pages.yml`:
+
+- **Events** (`src/content/events/`): title, topic, start and end time (Zurich time), venue,
+  address, map link, level, price, an optional external registration link and the description.
+  Past events drop off the upcoming list automatically.
+- **Team** (`src/content/team/`): name, role, short bio, photo, LinkedIn profile and display order.
+  Photos are uploaded to `src/assets/team/`.
+- **Club facts** (`src/data/club.json`): club email, regular session details, social profiles,
+  the legal details used on the legal notice and privacy notice, and the partner formats.
+
+Editors open **negotiationclubzurich.ch/admin/**, which forwards to the editor.
+
+Without upcoming events, everything about them (navigation link, homepage and workshop sections,
+"Next event", the event field in the join form) disappears by itself and returns with the next date.
+The team sections hide the same way when there are no members. A nightly build moves finished
+events to "Past events"; GitHub pauses it after 60 days without repository activity, and it can be
+switched back on in the **Actions** tab.
+
+To set it up, sign in at [app.pagescms.org](https://app.pagescms.org) with a GitHub account that
+has write access to this repository, install the Pages CMS GitHub App for this repository and open it. Collaborators without a GitHub
+account can be invited by email from Pages CMS.
+
+What happens on save: Pages CMS commits the change to the repository, GitHub Actions builds the
+site (see Deployment) and the update is live a few minutes later. If a build fails, for example
+because a required field is empty or a link is not a full URL, the live site stays as it was;
+check the **Actions** tab on GitHub for the error.
+
+## Placeholder content to replace
+
+Sample content is marked so it is easy to find before launch:
+
+- [ ] **Team:** add roles, short bios and photos. Empty fields are hidden.
+- [ ] **Club facts** in `src/data/club.json`: the regular session details
+      (hidden until filled in), the legal address, responsible
+      person, email and the partner formats (durations, group sizes, prices).
+      Set `placeholder` to `false` when done.
+- [ ] **Photos:** the AI-generated scenes in `src/assets/photos/` (see `src/photos.ts`) should be
+      replaced with photos from real club sessions once there are some.
+- [ ] **Legal pages:** the legal notice and privacy notice show only their heading for now. Drafts are
+      in `src/pages/legal-notice/` and `src/pages/privacy/`. Have them reviewed, fill in the legal
+      details, then tick "Publish legal pages" under Club facts. Do this before the site goes live.
 
 ## Deployment
 

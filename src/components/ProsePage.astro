@@ -1,0 +1,114 @@
+---
+// Long-form text pages (privacy notice, legal notice): small masthead, one centred reading column.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import club from "../lib/club";
+
+interface Props {
+  /** Browser title and meta description. */
+  title: string;
+  description: string;
+  /** Visible page heading. */
+  heading: string;
+  /** Short line under the heading, e.g. the last-updated date. */
+  lead?: string;
+}
+// Until the board publishes the legal texts, these pages show their heading only.
+const { published } = club.legal;
+const { title, description, heading, lead } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex={!published}>
+  <section class="masthead" aria-labelledby="page-heading">
+    <div class="club-width pt-10 pb-12 md:pt-[clamp(3.5rem,5vw,5.5rem)] md:pb-[clamp(3.5rem,5vw,5rem)]">
+      <div class="reading-measure">
+        <h1
+          id="page-heading"
+          class="club-headline text-[clamp(3rem,13vw,4.25rem)] md:text-[clamp(4.25rem,6vw,6.25rem)]"
+        >
+          {heading}
+        </h1>
+        {published && lead && <p class="mt-5 text-[.95rem] text-[#4d6479]">{lead}</p>}
+      </div>
+    </div>
+  </section>
+
+  <div class="club-width pt-12 pb-20 md:pt-16 md:pb-28">
+    <article class="prose-text reading-measure">{published && <slot />}</article>
+  </div>
+</BaseLayout>
+
+<style>
+  /* The masthead and the article share one centred measure, sized in body-text ch. */
+  .reading-measure {
+    max-width: 68ch;
+    margin-inline: auto;
+    font-size: clamp(1rem, 1.25vw, 1.23rem);
+  }
+
+  .prose-text {
+    color: #344e66;
+    line-height: 1.7;
+
+    & :global(h2) {
+      margin-top: 3rem;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-title);
+      font-size: clamp(1.85rem, 2.4vw, 2.3rem);
+      font-weight: 550;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--color-navy);
+      text-wrap: balance;
+    }
+
+    & :global(h2:first-child) {
+      margin-top: 0;
+    }
+
+    & :global(h3) {
+      margin-top: 1.75rem;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+      color: var(--color-navy);
+    }
+
+    & :global(p + p),
+    & :global(p + ul),
+    & :global(ul + p),
+    & :global(p + address),
+    & :global(address + p) {
+      margin-top: 0.875rem;
+    }
+
+    & :global(ul) {
+      padding-left: 1.15rem;
+      list-style: disc;
+    }
+
+    & :global(li + li) {
+      margin-top: 0.35rem;
+    }
+
+    & :global(li::marker) {
+      color: var(--color-brass);
+    }
+
+    & :global(address) {
+      font-style: normal;
+    }
+
+    & :global(strong) {
+      font-weight: 600;
+      color: var(--color-navy);
+    }
+
+    & :global(a) {
+      color: var(--color-navy);
+      overflow-wrap: anywhere;
+    }
+
+    & :global(a:hover) {
+      text-decoration-color: currentColor;
+    }
+  }
+</style>

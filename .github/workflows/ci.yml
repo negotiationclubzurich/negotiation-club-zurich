@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Rebuild every night so finished events move to "Past events".
+    - cron: "17 23 * * *"
 
 permissions:
   contents: read

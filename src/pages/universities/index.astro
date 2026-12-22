@@ -7,9 +7,11 @@ import Steps from "../../components/Steps.astro";
 import Section from "../../components/Section.astro";
 import Faq from "../../components/Faq.astro";
 import Arrow from "../../components/Arrow.astro";
+import FactList from "../../components/FactList.astro";
 import Lectern from "../../assets/icons/lectern.svg";
 import Briefcase from "../../assets/icons/briefcase.svg";
 import Group from "../../assets/icons/group.svg";
+import club, { formatFacts } from "../../lib/club";
 import { ORGANIZATION, SITE, contactHref } from "../../consts";
 
 const webPage = {
@@ -23,6 +25,54 @@ const webPage = {
 };
 
 const contact = contactHref("University partnership");
+const { campus } = club.partnerFormats;
+
+const facts = formatFacts(campus);
+
+const weBring = [
+  {
+    label: "Case materials",
+    text: "A case with a confidential brief for each role, adapted to your group’s level.",
+  },
+  {
+    label: "Facilitation",
+    text: "We introduce the concept, keep time and support the pairs during the rounds.",
+  },
+  {
+    label: "The debrief",
+    text: "A guided comparison of outcomes and of the choices that led to them.",
+  },
+];
+
+const youProvide = [
+  {
+    label: "A room",
+    text: "Tables that can be moved for pairs or small groups. A projector helps but is not essential.",
+  },
+  {
+    label: "Participants",
+    text: "Students registered through your course or society, so we can prepare enough briefs.",
+  },
+  {
+    label: "A contact person",
+    text: "Someone who can tell us the group size, the level and any course topic in advance.",
+  },
+];
+
+const semester = [
+  {
+    label: "A single session",
+    text: "One case in a seminar slot or on a society evening. A good way to introduce negotiation, or to try the format before planning more.",
+  },
+  {
+    label: "A short series",
+    text: "Several sessions spread across the semester, each building on the last: preparation, first offers, trade-offs and a final case with several parties.",
+  },
+  {
+    label: "Competition preparation",
+    text: "Timed practice rounds and detailed feedback for students entering a negotiation competition, using cases written in the competition’s style.",
+  },
+];
 ---
 
 <BaseLayout
@@ -69,6 +119,30 @@ const contact = contactHref("University partnership");
       ]}
     />
   </Section>
+
+  <Section id="what-we-bring" rule title="What we bring and what you provide">
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-[8%]">
+      {[
+        { heading: "We bring", items: weBring },
+        { heading: "You provide", items: youProvide },
+      ].map(({ heading, items }) => (
+        <div>
+          <h3 class="text-[clamp(1.25rem,1.6vw,1.65rem)] leading-tight font-medium tracking-tight">
+            {heading}
+          </h3>
+          <ul class="mt-5 space-y-4">
+            {items.map(({ label, text }) => (
+              <li class="max-w-[52ch] text-[clamp(1rem,1.15vw,1.16rem)] leading-relaxed text-[#344e66]">
+                <strong class="font-medium text-navy">{label}.</strong> {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {facts.length > 0 && <FactList items={facts} columns={2} class="mt-12 md:mt-14" />}
+  </Section>
+
   <CaseStudy
     firstPhoto="group"
     id="how-it-works"
@@ -90,44 +164,60 @@ const contact = contactHref("University partnership");
     A student and a hiring manager agree on pay but not on the start date. Read both briefs for this
     sample case.
   </CaseStudy>
-  <Section id="why" title="What students learn">
-    <p class="text-xl leading-relaxed">
-      Students learn to separate positions from interests: what someone asks for, and why it matters
-      to them. In the debrief, they compare opening offers, the questions that shifted the
-      discussion and the alternatives available to each side.
+
+  <section
+    id="semester"
+    aria-labelledby="semester-heading"
+    class="club-width py-15 md:py-[clamp(4rem,6vw,7rem)]"
+  >
+    <h2 id="semester-heading" class="club-title">
+      Across a semester
+    </h2>
+    <p class="club-copy max-w-[52ch]">
+      Start with one session, or plan something that builds from the first weeks of term to the
+      exams.
     </p>
-    <p class="club-copy">
-      The same approach applies to dividing work on a group project, negotiating a first salary or
-      resolving a disagreement with a colleague.
-    </p>
-  </Section>
+    <div class="mt-10 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-[5%]">
+      {semester.map(({ label, text }) => (
+        <div>
+          <h3 class="text-[clamp(1.25rem,1.6vw,1.65rem)] leading-tight font-medium tracking-tight">
+            {label}
+          </h3>
+          <p class="mt-3 text-[clamp(1rem,1.15vw,1.16rem)] leading-relaxed text-[#344e66]">
+            {text}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
   <Faq
     items={[
       {
-        question: "Do students need previous experience?",
-        answer:
-          "No. An introductory session starts with a brief introduction to the concept and a guided exercise. Experienced groups can focus on a specific skill such as making a first offer.",
-      },
-      {
         question: "Who can organise a session?",
         answer:
-          "We welcome enquiries from lecturers, departments, careers teams and student associations, including groups planning a joint event.",
+          "Lecturers, departments, careers teams and student associations, including several groups planning a joint event.",
+      },
+      {
+        question: "Do students need previous experience?",
+        answer:
+          "No. An introductory session starts with a short explanation of the concept and a guided exercise. Experienced groups can focus on a specific skill such as making a first offer.",
       },
       {
         question: "Can we use a topic from our course?",
         answer:
-          "Tell us what you are teaching and how much time you have. We can discuss a case or exercise that fits your course.",
+          "Tell us what you are teaching and how much time you have. We can adapt a case or exercise to fit your course.",
       },
       {
-        question: "What language do you use?",
-        answer: "English is the working language for all exercises and debriefs.",
+        question: "What does a session cost?",
+        answer: `${campus.price ? `${campus.price}. ` : ""}Get in touch and we will agree on the details together.`,
       },
     ]}
   />
   <Cta
     id="collaborate"
-    title="Invite the club"
-    text="Tell us about your institution, your students and the time you have in mind."
+    title="Be one of our first partners"
+    text={`The club was founded in ${club.founded} and is looking for its first university partners. Tell us about your students, your course or society and the dates you have in mind.`}
     button={{ href: contact, label: "Discuss a university partnership" }}
   />
 </BaseLayout>

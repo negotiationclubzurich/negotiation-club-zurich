@@ -1,50 +1,66 @@
 ---
 import { Image } from "astro:assets";
 import lake from "../assets/prints/lake.webp";
-import { CONTACT_LINK, SITE, UNIVERSITY_LINK, COMPANY_LINK, contactHref } from "../consts";
+import {
+  ABOUT_LINK,
+  COMPANY_LINK,
+  CONTACT_LINK,
+  EVENTS_LINK,
+  JOIN_LINK,
+  LEGAL_LINK,
+  LOGO_PATH,
+  PRIVACY_LINK,
+  SITE,
+  UNIVERSITY_LINK,
+  WORKSHOPS_LINK,
+} from "../consts";
+import club from "../lib/club";
+
 const year = new Date().getFullYear();
+const socials = [
+  { label: "LinkedIn", href: club.socials.linkedin },
+  { label: "Instagram", href: club.socials.instagram },
+].filter((link) => link.href);
 const groups = [
-  {
-    title: "The club",
-    links: [
-      { label: "About us", href: "/#about" },
-      { label: "Workshops", href: "/workshops/" },
-      { label: "Common questions", href: "/#faq" },
-    ],
-  },
+  { title: "The club", links: [ABOUT_LINK, EVENTS_LINK, WORKSHOPS_LINK] },
   { title: "Partnerships", links: [UNIVERSITY_LINK, COMPANY_LINK] },
-  {
-    title: "Get involved",
-    links: [
-      { label: "Join the club", href: contactHref("Becoming a member") },
-      { label: "Upcoming sessions", href: contactHref("Upcoming events") },
-      CONTACT_LINK,
-    ],
-  },
+  { title: "Get involved", links: [JOIN_LINK, CONTACT_LINK, ...socials] },
 ];
+// Padded links give each target ~41px of height; the list pulls the padding back in.
+const linkClass =
+  "inline-block py-2.5 leading-snug text-[#c3cedb] no-underline transition-colors duration-200 hover:text-white";
+// Inline-block padding, cancelled by margin, makes a tall target without moving the line.
+const quietLinkClass =
+  "inline-block py-3 -my-3 text-[#a9b7c6] decoration-white/25 underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-white hover:decoration-white";
 ---
 
 <footer class="isolate bg-[linear-gradient(#0a2140,#050f1f_75%)] text-center text-white">
-  <div class="club-width grid max-w-4xl gap-10 pt-14 pb-12 sm:grid-cols-3 sm:gap-6 lg:pt-20 lg:pb-16">
-    {groups.map(({ title, links }) => (
-      <nav aria-label={`Footer · ${title}`}>
-        <h2 class="mb-5 text-xs font-semibold tracking-[.16em] text-[#b38945] uppercase">
-          {title}
-        </h2>
-        <ul class="flex flex-col gap-3 text-[.95rem]">
-          {links.map(({ href, label }) => (
-            <li>
-              <a
-                class="text-[#c3cedb] no-underline transition-colors duration-200 hover:text-white"
-                href={href}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    ))}
+  <!-- The crest in one tone of the background: a quiet mark, as the header carries the full logo. -->
+  <div class="club-width flex items-start justify-between gap-x-10 gap-y-10 pt-14 pb-12 max-sm:flex-col max-sm:items-center lg:pt-18 lg:pb-16">
+    <a
+      href="/"
+      aria-label={`${SITE.name} home`}
+      style={`mask-image: url(${LOGO_PATH})`}
+      class="block size-24 shrink-0 bg-[#34506f] mask-contain mask-center mask-no-repeat transition-colors duration-200 hover:bg-[#4a6888]"
+    />
+    <div class="grid gap-10 sm:grid-cols-[repeat(3,auto)] sm:gap-x-[clamp(2rem,6vw,6rem)] sm:text-left">
+      {groups.map(({ title, links }) => (
+        <nav aria-label={`Footer · ${title}`}>
+          <h2 class="mb-5 text-xs font-semibold tracking-[.16em] text-[#b38945] uppercase">
+            {title}
+          </h2>
+          <ul class="-my-2 flex flex-col text-[.95rem]">
+            {links.map(({ href, label }) => (
+              <li data-events={href === EVENTS_LINK.href ? "some" : undefined}>
+                <a class={linkClass} href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
   </div>
   <!-- Re-tone the print like the hero engravings: ink-dark shadows, gold-leaf highlights. -->
   <svg aria-hidden="true" class="absolute size-0">
@@ -65,7 +81,39 @@ const groups = [
     alt=""
     loading="lazy"
   />
-  <p class="bg-[#050f1f] pt-1 pb-8 text-[.8rem] text-[#74859a]">
-    &copy; {year} {SITE.name}
-  </p>
+  <div class="bg-[#050f1f] pt-1 pb-8 text-[.8rem] text-[#74859a]">
+    <div class="club-width flex flex-wrap justify-between gap-x-6 gap-y-2.5 max-sm:flex-col max-sm:items-center">
+      <p>
+        &copy; {year} {SITE.name}
+        <span aria-hidden="true" class="mx-1.5">
+          ·
+        </span>
+        <a class={quietLinkClass} href={PRIVACY_LINK.href}>
+          {PRIVACY_LINK.label}
+        </a>
+        <span aria-hidden="true" class="mx-1.5">
+          ·
+        </span>
+        <a class={quietLinkClass} href={LEGAL_LINK.href}>
+          {LEGAL_LINK.label}
+        </a>
+      </p>
+      <p class="mt-0">
+        Made with{" "}
+        <svg
+          role="img"
+          aria-label="love"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          class="mx-0.5 inline-block size-3 align-[-.08em] text-[#b38945]"
+        >
+          <path d="M12 21S3 15.2 3 8.8A4.8 4.8 0 0 1 12 6.5a4.8 4.8 0 0 1 9 2.3C21 15.2 12 21 12 21Z" />
+        </svg>{" "}
+        by{" "}
+        <a class={quietLinkClass} href="https://aplis.ch">
+          aplis
+        </a>
+      </p>
+    </div>
+  </div>
 </footer>

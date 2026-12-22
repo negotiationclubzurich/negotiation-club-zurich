@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JoinForm from "../../components/JoinForm.astro";
+import club, { free, regularSessions } from "../../lib/club";
+import { EVENTS_LINK } from "../../consts";
+import { getUpcomingEvents } from "../../lib/events";
+
+const upcoming = await getUpcomingEvents();
+const { schedule } = club;
+
+const socialNames: Record<string, string> = {
+  linkedin: "LinkedIn",
+  instagram: "Instagram",
+  whatsapp: "WhatsApp",
+};
+const socials = Object.entries(club.socials)
+  .filter(([, href]) => href)
+  .map(([key, href]) => ({ label: socialNames[key] ?? key, href }));
+
+const heading = "text-lg font-medium text-navy";
+const body = "mt-2 leading-relaxed text-[#344e66]";
+---
+
+<BaseLayout
+  title="Join Negotiation Club Zurich | Membership"
+  description={`Become a member of Negotiation Club Zurich. ${free ? "Membership is free. " : ""}Practise negotiation in ${schedule.language} with students and professionals, ${regularSessions || "in Zurich"}.`}
+>
+  <section class="masthead" aria-labelledby="join-heading">
+    <div class="club-width grid items-start gap-10 py-12 md:grid-cols-[.86fr_1.14fr] md:grid-rows-[auto_1fr] md:gap-x-[8%] md:gap-y-12 md:py-[clamp(4rem,6vw,7rem)]">
+      <div class="md:col-start-1 md:row-start-1">
+        <h1 id="join-heading" class="club-headline text-[clamp(3.5rem,6.35vw,7rem)]">
+          Join the <em>club</em>
+        </h1>
+        <p class="club-copy max-w-[36ch] text-pretty">
+          {free ? "Membership is free. " : ""}Tell us a little about yourself
+          <span data-events="some"> and which event you would like to attend first</span>, and we
+          will send you the details.
+        </p>
+      </div>
+
+      <div class="md:col-start-2 md:row-span-2 md:row-start-1">
+        <JoinForm events={upcoming} />
+      </div>
+
+      <div class="grid gap-8 md:col-start-1 md:row-start-2">
+        {regularSessions && (
+          <div>
+            <h2 class={heading}>What membership means</h2>
+            <p class={body}>
+              Sessions run {regularSessions}. They are held in {schedule.language}
+              {schedule.groupSize && `, with ${schedule.groupSize}`}. Come to the ones that suit
+              you: each session stands on its own.
+              <span data-events="some">
+                {" "}
+                See the <a href={EVENTS_LINK.href}>upcoming events</a>.
+              </span>
+            </p>
+          </div>
+        )}
+        <div>
+          <h2 class={heading}>Founding members</h2>
+          <p class={body}>
+            The club was founded in {club.founded}. Early members help choose the cases and formats
+            we run, and can take on a role: organising sessions, writing cases or building
+            partnerships with universities and companies.
+          </p>
+        </div>
+        <div>
+          <h2 class={heading}>Staying informed</h2>
+          <p class={body}>
+            Members receive new dates by email, and we email the room a few days before each
+            session.{" "}
+            {socials.length > 0 && (
+              <>
+                You can also follow the club on{" "}
+                {socials.map(({ label, href }, i) => (
+                  <>
+                    {i > 0 && (i === socials.length - 1 ? " and " : ", ")}
+                    <a href={href} rel="noopener">
+                      {label}
+                    </a>
+                  </>
+                ))}
+                .
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

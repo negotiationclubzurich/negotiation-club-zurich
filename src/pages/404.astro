@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import river from "../assets/prints/river.webp";
+import Arrow from "../components/Arrow.astro";
+import Button from "../components/Button.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTACT_LINK, EVENTS_LINK } from "../consts";
+---
+
+<BaseLayout
+  title="Page not found | Negotiation Club Zurich"
+  description="This page could not be found on the Negotiation Club Zurich website."
+  noindex
+>
+  <section class="masthead text-center" aria-labelledby="not-found-heading">
+    <div class="club-width pt-[clamp(3rem,5vw,5.5rem)] pb-10">
+      <h1
+        id="not-found-heading"
+        class="club-headline mx-auto max-w-[12em] text-[clamp(2.8rem,12vw,4.5rem)] max-md:leading-[1.08] md:text-[clamp(4.5rem,6.4vw,7rem)]"
+      >
+        This page took a walk along the <em>Limmat.</em>
+      </h1>
+      <p class="mx-auto mt-6 max-w-[34em] text-[clamp(1.05rem,1.3vw,1.25rem)] leading-[1.55] text-balance text-[#223e56]">
+        The address may be mistyped, or the page has moved. You can pick up from one of these
+        instead.
+      </p>
+      <div class="mt-8 flex flex-col items-center gap-6 sm:flex-row sm:justify-center sm:gap-9">
+        <Button href="/">Back to home</Button>
+        <div class="flex gap-9">
+          <a href={EVENTS_LINK.href} data-events="some" class="text-link mt-0!">
+            {EVENTS_LINK.label}
+            <Arrow />
+          </a>
+          <a href={CONTACT_LINK.href} class="text-link mt-0!">
+            {CONTACT_LINK.label}
+            <Arrow />
+          </a>
+        </div>
+      </div>
+    </div>
+    <Image
+      src={river}
+      widths={[640, 960, 1280, river.width]}
+      sizes="(min-width: 768px) 48rem, 100vw"
+      alt=""
+      class="mx-auto -mb-px w-full max-w-3xl mix-blend-multiply mask-t-from-60% md:mask-x-from-80%"
+    />
+  </section>
+</BaseLayout>
