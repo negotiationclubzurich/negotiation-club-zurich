@@ -3,7 +3,8 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import JsonLd from "../components/JsonLd.astro";
-import { SITE } from "../consts";
+import { LOGO_PATH, SITE } from "../consts";
+import { getUpcomingEvents } from "../lib/events";
 
 interface Props {
   title: string;
@@ -15,6 +16,8 @@ interface Props {
   twitterDescription?: string;
   keywords?: string;
   jsonLd?: Record<string, unknown>[];
+  /** Keep the page out of search results (e.g. the 404 page). */
+  noindex?: boolean;
 }
 
 const {
@@ -26,27 +29,36 @@ const {
   twitterDescription = ogDescription,
   keywords,
   jsonLd = [],
+  noindex = false,
 } = Astro.props;
+
+// Anything marked data-events="some" is hidden once the last of these is over.
+const lastEventEnd = Math.max(0, ...(await getUpcomingEvents()).map((e) => e.data.end.valueOf()));
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-no-events={lastEventEnd === 0 ? "" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- The site is static: also catch the last event ending after the build, before first paint. -->
+    <script is:inline define:vars={{ lastEventEnd }}>
+      if (lastEventEnd < Date.now()) document.documentElement.dataset.noEvents = "";
+    </script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
     {keywords && <meta name="keywords" content={keywords} />}
     <meta name="author" content={SITE.name} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex" : "index, follow"} />
     <meta name="theme-color" content={SITE.themeColor} />
     <meta name="google-site-verification" content={SITE.googleSiteVerification} />
 
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/Logo_6.png" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={LOGO_PATH} />
     <link rel="sitemap" href="/sitemap.xml" />
 
     <meta property="og:type" content="website" />
@@ -54,7 +66,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={SITE.logo} />
+    <meta property="og:image" content={new URL("/zurich-social.png", Astro.site).href} />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={twitterTitle} />
@@ -65,17 +77,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     ))}
   </head>
 
-  <body class="font-sans">
+  <body id="top" class="font-sans">
     <a
       href="#main-content"
-      class="bg-ink text-page absolute top-2.5 -left-[9999px] z-20 p-3 focus:left-2.5"
+      class="absolute top-2.5 -left-[9999px] z-20 rounded-[4px] bg-navy px-4 py-3 text-white no-underline focus:left-2.5"
     >
       Skip to main content
     </a>
 
     <Header />
 
-    <main id="main-content">
+    <main id="main-content" class="bg-white text-navy">
       <slot />
     </main>
 

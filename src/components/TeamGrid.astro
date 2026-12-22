@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import Avatar from "../assets/icons/avatar.svg";
+
+interface Props {
+  members: CollectionEntry<"team">[];
+  /** Show the short bio under each name. */
+  bios?: boolean;
+  class?: string;
+}
+const { members, bios = true, class: className } = Astro.props;
+---
+
+<ul
+  class:list={[
+    "grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-6 xl:gap-x-8",
+    className,
+  ]}
+>
+  {members.map(({ data }) => (
+    <li class="row-span-4 grid min-w-0 grid-rows-subgrid gap-y-0 wrap-anywhere">
+      <div class="aspect-square w-full overflow-hidden bg-[#e9eef1]">
+        {data.photo ? (
+          <Image
+            src={data.photo}
+            alt={`Portrait of ${data.name}`}
+            widths={[180, 320, 480, 640, 880]}
+            sizes="(min-width: 1512px) 301px, (min-width: 1024px) 20vw, 42vw"
+            class="size-full object-cover object-[50%_35%] grayscale"
+          />
+        ) : (
+          <Avatar aria-hidden="true" class="size-full text-[#bdcbd5]" />
+        )}
+      </div>
+      <h3 class="mt-4 font-display text-xl leading-tight font-medium tracking-tight sm:mt-6 sm:text-[clamp(1.5rem,1.85vw,1.75rem)]">
+        {data.name}
+      </h3>
+      {data.role && <p class="mt-1 text-sm leading-snug text-brass sm:text-base">{data.role}</p>}
+      {((bios && data.bio) || data.linkedin) && (
+        <div class="row-start-4 mt-3">
+          {bios && data.bio && (
+            <p class="text-[.95rem] leading-relaxed text-pretty text-[#344e66]">{data.bio}</p>
+          )}
+          {data.linkedin && (
+            <a
+              class:list={["inline-block text-sm", bios && data.bio && "mt-3"]}
+              href={data.linkedin}
+            >
+              LinkedIn
+            </a>
+          )}
+        </div>
+      )}
+    </li>
+  ))}
+</ul>

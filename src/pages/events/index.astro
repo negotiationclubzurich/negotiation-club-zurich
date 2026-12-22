@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BrassLines from "../../components/BrassLines.astro";
+import EventList from "../../components/EventList.astro";
+import Section from "../../components/Section.astro";
+import Cta from "../../components/Cta.astro";
+import club, { free, regularSessions } from "../../lib/club";
+import { JOIN_LINK, ORGANIZATION, SITE } from "../../consts";
+import { formatFullDate, getPastEvents, getUpcomingEvents } from "../../lib/events";
+
+const upcoming = await getUpcomingEvents();
+const past = await getPastEvents();
+const { schedule } = club;
+
+const eventSchema = upcoming.map((e) => {
+  const url = `${SITE.url}/events/#${e.id}`;
+  const isFree = e.data.price?.toLowerCase() === "free";
+  return {
+    "@type": "Event",
+    name: e.data.title,
+    description: e.body?.trim() || e.data.topic,
+    startDate: e.data.start.toISOString(),
+    endDate: e.data.end.toISOString(),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    inLanguage: "en",
+    location: {
+      "@type": "Place",
+      name: e.data.venue,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Zurich",
+        addressCountry: "CH",
+      },
+    },
+    organizer: ORGANIZATION,
+    isAccessibleForFree: isFree,
+    ...(isFree && {
+      offers: {
+        "@type": "Offer",
+        price: 0,
+        priceCurrency: "CHF",
+        availability: "https://schema.org/InStock",
+        url,
+      },
+    }),
+    url,
+  };
+});
+---
+
+<BaseLayout
+  title="Negotiation Events in Zurich | Negotiation Club Zurich"
+  description={`Upcoming negotiation practice sessions in Zurich, held in ${schedule.language}${regularSessions && `, ${regularSessions}`}. ${free ? "Free to attend. " : ""}Role-plays and debriefs for students and professionals of all levels.`}
+  ogTitle="Upcoming Events | Negotiation Club Zurich"
+  ogDescription="Negotiation practice sessions in English in Zurich: realistic cases, role-plays and honest debriefs."
+  jsonLd={eventSchema}
+>
+  <section class="masthead" aria-labelledby="events-heading">
+    <BrassLines
+      side="right"
+      class="absolute inset-0 -z-10 [mask-image:linear-gradient(to_right,transparent_52%,#000_80%)] max-md:hidden"
+    />
+    <div class="club-width py-12 md:py-[clamp(4rem,6vw,7rem)]">
+      <h1 id="events-heading" class="club-headline text-[clamp(3.5rem,6.35vw,7rem)]">
+        Upcoming <em>events</em>
+      </h1>
+      <p class="club-copy max-w-[46ch] text-pretty">
+        Practice sessions {regularSessions || "in Zurich"}. Each one is built around a single case,
+        negotiated in pairs or teams and debriefed together.
+      </p>
+    </div>
+  </section>
+
+  <div class="club-width pt-12 md:pt-[clamp(3.5rem,5vw,6rem)]">
+    <EventList events={upcoming} />
+  </div>
+
+  {past.length > 0 && (
+    <Section id="past" title="Past events">
+      <ul class="border-t border-navy/15">
+        {past.map((e) => (
+          <li class="grid gap-1 border-b border-navy/15 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+            <span class="text-[#5b7086]">{formatFullDate(e.data.start)}</span>
+            <span>
+              <span class="font-medium">{e.data.title}</span>
+              <span class="text-[#5b7086]"> · {e.data.topic}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <!-- The last event row already rules off the list; past events end inside the right column. -->
+  {upcoming.length > 0 && (
+    <div data-events="some">
+      <Section id="registration" title="How to register" rule={past.length > 0}>
+        <p class="text-[clamp(1.2rem,1.6vw,1.55rem)] leading-[1.5] tracking-[-.015em]">
+          {free ? "Every session is free. " : ""}Choose an event and register through the form, and
+          we will confirm your place by email. We email the room a few days before each session.
+        </p>
+        <p class="club-copy">
+          Sessions are held in {schedule.language}
+          {schedule.groupSize && ` with ${schedule.groupSize}`}. No preparation is needed: you
+          receive your confidential brief on the evening.
+        </p>
+      </Section>
+    </div>
+  )}
+
+  <Cta
+    id="join"
+    title="Hear about new dates first"
+    text="Members receive new dates by email and can help choose the cases we run."
+    button={{ href: JOIN_LINK.href, label: JOIN_LINK.label }}
+  />
+</BaseLayout>

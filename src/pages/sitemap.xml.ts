@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 
 // Every page under src/pages becomes a sitemap entry. Kept at /sitemap.xml so the
-// URL already registered with search engines keeps working.
+// URL already registered with search engines keeps working. The 404 and admin pages are left out.
 const pages = import.meta.glob("./**/*.astro");
 
 export const GET: APIRoute = ({ site }) => {
@@ -12,7 +12,9 @@ export const GET: APIRoute = ({ site }) => {
         .replace(/index\.astro$/, "")
         .replace(/\.astro$/, "/"),
     )
-    .filter((path) => !path.includes("/_") && !path.includes("["))
+    .filter(
+      (path) => !path.includes("/_") && !path.includes("[") && !["/404/", "/admin/"].includes(path),
+    )
     .sort()
     .map((path) => `  <url><loc>${new URL(path, site).href}</loc></url>`)
     .join("\n");

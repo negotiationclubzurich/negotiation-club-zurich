@@ -1,0 +1,40 @@
+---
+import Arrow from "./Arrow.astro";
+import EventList from "./EventList.astro";
+import { EVENTS_LINK } from "../consts";
+import type { ClubEvent } from "../lib/events";
+
+interface Props {
+  id: string;
+  events: ClubEvent[];
+}
+const { id, events } = Astro.props;
+---
+
+{events.length > 0 && (
+  <div data-events="some" class="bg-skyline">
+    <section
+      {id}
+      aria-labelledby={`${id}-heading`}
+      class="club-width grid gap-y-7 py-15 sm:grid-cols-[1fr_auto] sm:gap-x-6 md:gap-y-10 md:py-[clamp(4rem,6vw,7rem)]"
+    >
+      <div>
+        <h2 id={`${id}-heading`} class="club-title">
+          Upcoming events
+        </h2>
+        {Astro.slots.has("default") && (
+          <p class="club-copy max-w-[52ch]">
+            <slot />
+          </p>
+        )}
+      </div>
+      <a
+        href={EVENTS_LINK.href}
+        class="text-link mt-0 self-end justify-self-start max-sm:order-last"
+      >
+        All events <Arrow />
+      </a>
+      <EventList {events} details={false} class="col-span-full" />
+    </section>
+  </div>
+)}

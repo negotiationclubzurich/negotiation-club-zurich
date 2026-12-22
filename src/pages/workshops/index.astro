@@ -1,17 +1,22 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Button from "../../components/Button.astro";
-import CardGrid from "../../components/CardGrid.astro";
 import Cta from "../../components/Cta.astro";
-import Facts from "../../components/Facts.astro";
-import Faq from "../../components/Faq.astro";
-import Heading from "../../components/Heading.astro";
 import Hero from "../../components/Hero.astro";
-import Highlight from "../../components/Highlight.astro";
-import IntroGrid from "../../components/IntroGrid.astro";
-import Section from "../../components/Section.astro";
+import CaseStudy from "../../components/CaseStudy.astro";
 import Steps from "../../components/Steps.astro";
+import Section from "../../components/Section.astro";
+import Faq from "../../components/Faq.astro";
+import EventPreview from "../../components/EventPreview.astro";
+import Checklist from "../../assets/icons/checklist.svg";
+import Overlap from "../../assets/icons/overlap.svg";
+import Anchor from "../../assets/icons/anchor.svg";
+import Scales from "../../assets/icons/scales.svg";
+import Dialogue from "../../assets/icons/dialogue.svg";
+import Signature from "../../assets/icons/signature.svg";
 import { ORGANIZATION, SITE, contactHref } from "../../consts";
+import { getUpcomingEvents } from "../../lib/events";
+
+const upcoming = (await getUpcomingEvents()).slice(0, 2);
 
 const webPage = {
   "@type": "WebPage",
@@ -45,291 +50,117 @@ const webPage = {
   twitterDescription="Practical negotiation learning through workshops and interactive simulations in Zurich."
   jsonLd={[webPage]}
 >
-  <Hero title="Learn to negotiate. Practise with confidence.">
-    <p>
-      Develop practical negotiation skills through interactive workshops, realistic role-play
-      simulations and peer learning in Zurich.
-    </p>
-    <Button slot="actions" href="#workshop-topics">
-      Explore workshop topics
-    </Button>
-  </Hero>
-
-  <Section id="intro">
-    <IntroGrid>
-      <Heading id="intro-heading">Practical negotiation workshops in Zurich</Heading>
-      <p>
-        Negotiation is a skill that can be developed through preparation, practice and reflection.
-        Whether you are discussing a salary, working on a business deal, managing a disagreement or
-        collaborating in a team, the ability to negotiate effectively can make a meaningful
-        difference.
-      </p>
-      <p>
-        Negotiation Club Zurich creates opportunities for students, young professionals and anyone
-        interested in negotiation to practise in a structured and supportive environment.
-      </p>
-      <p>
-        Our approach combines short inputs on established negotiation concepts with realistic
-        exercises, role-play simulations and constructive peer feedback.
-      </p>
-
-      <Facts
-        slot="aside"
-        items={[
-          { term: "Location", detail: "Zurich, Switzerland" },
-          { term: "Working language", detail: "English" },
-          {
-            term: "Who can participate",
-            detail: "Students, young professionals and negotiation enthusiasts",
-          },
-          { term: "Learning format", detail: "Interactive workshops and practical simulations" },
-          {
-            term: "Learning approach",
-            detail: "Short inputs, active practice and structured reflection",
-          },
-        ]}
-      />
-    </IntroGrid>
-  </Section>
-
-  <Section
-    id="why"
-    title="Why practise negotiation?"
-    lead="Understanding negotiation theory is valuable. Being able to apply it in a real conversation is what makes the learning practical."
-    band
+  <Hero
+    title={["Negotiation", "workshops"]}
+    scene="table"
+    action={{ label: "Explore workshop topics", href: "#workshop-topics" }}
   >
-    <CardGrid
-      items={[
-        {
-          title: "Build confidence",
-          text: "Practise expressing your interests, making proposals and responding to different negotiation situations.",
-        },
-        {
-          title: "Improve communication",
-          text: "Develop active listening, effective questioning and the ability to understand different perspectives.",
-        },
-        {
-          title: "Think strategically",
-          text: "Learn to prepare, evaluate alternatives and identify opportunities to create value for everyone involved.",
-        },
-      ]}
-    />
-  </Section>
-
+    Take a role, test an approach and learn how it was received. Workshops are held in English in
+    Zurich.
+  </Hero>
   <Section
     id="workshop-topics"
-    title="Negotiation workshop topics"
-    lead="Our practical learning activities can explore different negotiation concepts and techniques. The specific topics depend on the session and its learning objectives."
-  >
-    <CardGrid
-      items={[
-        {
-          title: "Negotiation preparation",
-          text: "Define your objectives, understand your priorities, identify the other party's interests and develop a clear negotiation strategy.",
-        },
-        {
-          title: "BATNA and ZOPA",
-          text: "Understand your Best Alternative to a Negotiated Agreement (BATNA) and explore the Zone of Possible Agreement (ZOPA).",
-        },
-        {
-          title: "Anchoring and first offers",
-          text: "Explore how initial offers influence negotiations, when to make the first offer and how to respond to an anchor.",
-        },
-        {
-          title: "Interests and value creation",
-          text: "Move beyond fixed positions, uncover underlying interests and identify opportunities for mutually beneficial outcomes.",
-        },
-        {
-          title: "Communication and persuasion",
-          text: "Practise active listening, asking effective questions, presenting proposals and communicating persuasively.",
-        },
-        {
-          title: "Closing agreements",
-          text: "Evaluate possible solutions, manage concessions and work towards clear and sustainable agreements.",
-        },
-      ]}
-    />
-  </Section>
-
-  <Section
-    id="simulations"
-    title="Learn through negotiation simulations"
-    lead="A central part of practical negotiation learning is the opportunity to experience a negotiation from different perspectives. Role-play simulations allow participants to test approaches, make decisions and reflect on the results."
-    band
-  >
-    <CardGrid
-      items={[
-        {
-          title: "Salary negotiations",
-          text: "Explore how to prepare for a salary conversation, communicate your value and discuss expectations.",
-        },
-        {
-          title: "Business negotiations",
-          text: "Practise commercial discussions involving pricing, competing interests, proposals and potential agreements.",
-        },
-        {
-          title: "Team negotiations",
-          text: "Work through situations involving different priorities, limited resources and the need to find common ground.",
-        },
-        {
-          title: "Everyday negotiations",
-          text: "Explore practical conversations involving collaboration, expectations, disagreements and personal interests.",
-        },
-      ]}
-    />
-  </Section>
-
-  <Section
-    id="how-it-works"
-    title="How a negotiation workshop works"
-    lead="Our session structure is designed to move from understanding a concept to applying it in practice."
+    title="What you can practise"
+    lead="Each workshop focuses on a few skills and applies them to a realistic case, such as a first salary, a contract or a disagreement at home."
   >
     <Steps
-      numbered
       items={[
         {
-          label: "Introduction",
-          text: "A short introduction to the negotiation topic and the key concepts.",
-        },
-        {
+          icon: Checklist,
           label: "Preparation",
-          text: "Participants review a negotiation case, identify their interests and prepare their approach.",
+          text: "Set priorities, define your limits and plan your questions before making a proposal.",
         },
         {
-          label: "Negotiation",
-          text: "Participants negotiate in pairs or small groups using assigned roles and objectives.",
+          icon: Overlap,
+          label: "Alternatives and agreement ranges",
+          text: "Determine your best alternative to a negotiated agreement (BATNA) and locate the zone of possible agreement (ZOPA), the range in which both sides would accept a deal.",
         },
         {
-          label: "Debrief",
-          text: "Discuss the negotiation process, decisions, outcomes and alternative strategies.",
+          icon: Anchor,
+          label: "Anchoring and first offers",
+          text: "Test how an opening figure shapes the discussion, and practise responding to an offer far outside your range.",
         },
         {
-          label: "Reflection",
-          text: "Identify lessons and techniques that can be applied to future conversations.",
+          icon: Scales,
+          label: "Interests and trade-offs",
+          text: "Identify concessions that are worth more to the other side than they cost you, such as flexibility on timing.",
+        },
+        {
+          icon: Dialogue,
+          label: "Listening and persuasion",
+          text: "Ask follow-up questions, confirm your understanding and frame your proposal around the other side’s interests.",
+        },
+        {
+          icon: Signature,
+          label: "Closing the agreement",
+          text: "Test the final proposal against your alternatives and confirm who will do what, and when.",
         },
       ]}
     />
   </Section>
-
-  <Section
-    id="audiences"
-    title="Who are our workshops for?"
-    lead="Negotiation is relevant across academic, professional and personal contexts. We welcome interest from different communities and organisations."
-    band
+  <CaseStudy
+    firstPhoto="seminar"
+    id="simulations"
+    title="A shared studio"
+    roles={[
+      {
+        name: "Photographer",
+        brief:
+          "You need daylight for portraits. Your clients are usually available on weekday mornings, and you rarely work after 4 pm.",
+      },
+      {
+        name: "Designer",
+        brief:
+          "You work a day job and use the studio most evenings. You need a permanent place for a large drawing table and a lockable cabinet.",
+      },
+    ]}
+    question="How would you divide the space, time and rent?"
   >
-    <CardGrid
-      items={[
-        {
-          title: "University students",
-          text: "Develop skills that can support internships, job interviews, group projects and future careers.",
-          link: { href: "/universities/", label: "Explore university collaborations" },
-        },
-        {
-          title: "Young professionals",
-          text: "Practise negotiation techniques for workplace conversations, career development and collaboration.",
-        },
-        {
-          title: "Companies and organisations",
-          text: "Explore possible workshops and learning activities for teams and professional communities.",
-          link: { href: "/companies/", label: "Explore corporate collaborations" },
-        },
-      ]}
-    />
+    Two people want the same studio in Zurich. Neither can afford it alone. Read the two briefs and
+    consider what you would offer.
+  </CaseStudy>
+  <Section id="how-it-works" title="Inside a workshop">
+    <p id="why" class="text-[clamp(1.2rem,1.6vw,1.55rem)] leading-[1.5] tracking-[-.015em]">
+      Each workshop opens with a concept, and every participant receives a confidential brief. After
+      preparation, you negotiate in pairs or small groups.
+    </p>
+    <p class="club-copy" id="approach">
+      In the debrief, both briefs are disclosed and you compare your outcome with what was possible.
+      Your counterpart tells you which questions helped and where they felt misunderstood.
+    </p>
   </Section>
-
-  <Section id="approach" title="Our approach to negotiation learning">
-    <IntroGrid>
-      <h3 class="text-ink mb-2.5 text-[1.2rem] font-bold">Practice, feedback and reflection</h3>
-      <p>
-        Negotiation is not simply about memorising techniques. It requires the ability to assess a
-        situation, understand different interests and adapt your approach.
-      </p>
-      <p>
-        We aim to create a friendly and structured environment where participants can experiment
-        with different strategies, learn from mistakes and exchange perspectives.
-      </p>
-
-      <Highlight slot="aside" title="What participants can work on">
-        <ul class="list-disc space-y-1 pl-5">
-          <li>Preparing before a negotiation.</li>
-          <li>Understanding interests and alternatives.</li>
-          <li>Communicating proposals effectively.</li>
-          <li>Managing disagreement constructively.</li>
-          <li>Reflecting on decisions and outcomes.</li>
-        </ul>
-      </Highlight>
-    </IntroGrid>
-  </Section>
-
-  <Section
-    id="organise"
-    title="Interested in organising a workshop?"
-    lead="We welcome conversations with universities, companies, student associations and organisations interested in practical negotiation learning."
-    band
-  >
-    <CardGrid
-      items={[
-        {
-          title: "University workshops",
-          text: "Explore interactive negotiation activities for students and academic communities.",
-          link: { href: "/universities/", label: "University partnerships" },
-        },
-        {
-          title: "Corporate workshops",
-          text: "Discuss possible negotiation learning formats for companies, teams and professionals.",
-          link: { href: "/companies/", label: "Corporate partnerships" },
-        },
-        {
-          title: "Joint events",
-          text: "Explore collaborative events and activities with communities interested in negotiation.",
-          link: { href: contactHref("Negotiation workshops"), label: "Discuss an idea" },
-        },
-      ]}
-    />
-  </Section>
-
+  <EventPreview id="upcoming" events={upcoming}>
+    Club sessions are open to anyone in Zurich who wants to practise. Choose a date and register.
+  </EventPreview>
+  <!-- The events band separates the questions; without events they need a rule. -->
   <Faq
+    rule="no-events"
     items={[
       {
-        question: "What happens in a negotiation workshop?",
+        question: "Can I take part on my own?",
         answer:
-          "A workshop can combine short theoretical inputs, practical exercises, role-play simulations and structured reflection. Participants have the opportunity to practise negotiation techniques and learn from different perspectives.",
+          "Yes. Students, professionals and anyone interested in practising negotiation can register for an upcoming session on their own. You will be paired with another participant on the day.",
       },
       {
-        question: "Do I need previous negotiation experience?",
+        question: "Do I need previous experience?",
         answer:
-          "No. Introductory activities can be suitable for beginners. More focused exercises can explore specific negotiation frameworks and techniques.",
+          "No. Beginners are welcome. For a first session, we recommend an introductory exercise on preparation or listening.",
       },
       {
-        question: "Which negotiation skills can I practise?",
-        answer:
-          "Topics can include preparation, BATNA, ZOPA, anchoring, active listening, asking questions, creating value and closing agreements.",
+        question: "Where are sessions held?",
+        answer: `We meet in person in Zurich, Switzerland. ${upcoming.length > 0 ? "The venue is listed with each date on the events page. " : ""}We email the room a few days before each session.`,
       },
       {
-        question: "Who can participate in the workshops?",
+        question: "Can we host a workshop?",
         answer:
-          "Negotiation Club Zurich welcomes students, young professionals and people interested in developing practical negotiation skills. We also welcome enquiries from organisations interested in possible collaborations.",
-      },
-      {
-        question: "Are the workshops conducted in English?",
-        answer: "English is the working language of Negotiation Club Zurich.",
-      },
-      {
-        question: "Where do the workshops take place?",
-        answer:
-          "Negotiation Club Zurich is based in Zurich, Switzerland. Please contact us to discuss upcoming activities and possible workshop formats.",
-      },
-      {
-        question: "How can I find out about upcoming workshops?",
-        answer:
-          "Contact the club to ask about upcoming sessions, participation and possible collaboration opportunities.",
+          "Yes. We welcome proposals from universities, student societies, companies and other groups. Tell us about your audience and the topic you have in mind.",
       },
     ]}
   />
-
   <Cta
-    title="Ready to practise negotiation?"
-    text="Whether you are interested in joining a session, exploring a workshop or discussing a collaboration, we would be happy to hear from you."
-    button={{ href: contactHref("Negotiation workshops"), label: "Get in touch" }}
+    id="organise"
+    title="Join a workshop"
+    text="Ask about the next session or tell us about a workshop you would like to organise."
+    button={{ href: contactHref("Negotiation workshops"), label: "Ask about workshops" }}
   />
 </BaseLayout>

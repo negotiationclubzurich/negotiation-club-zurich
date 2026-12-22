@@ -1,16 +1,17 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Button from "../../components/Button.astro";
-import CardGrid from "../../components/CardGrid.astro";
 import Cta from "../../components/Cta.astro";
-import Facts from "../../components/Facts.astro";
-import Faq from "../../components/Faq.astro";
-import Heading from "../../components/Heading.astro";
 import Hero from "../../components/Hero.astro";
-import Highlight from "../../components/Highlight.astro";
-import IntroGrid from "../../components/IntroGrid.astro";
-import Section from "../../components/Section.astro";
+import CaseStudy from "../../components/CaseStudy.astro";
 import Steps from "../../components/Steps.astro";
+import Section from "../../components/Section.astro";
+import Faq from "../../components/Faq.astro";
+import Arrow from "../../components/Arrow.astro";
+import Target from "../../assets/icons/target.svg";
+import Contract from "../../assets/icons/contract.svg";
+import Scales from "../../assets/icons/scales.svg";
+import FactList from "../../components/FactList.astro";
+import club, { formatFacts } from "../../lib/club";
 import { ORGANIZATION, SITE, contactHref } from "../../consts";
 
 const webPage = {
@@ -33,6 +34,28 @@ const webPage = {
 };
 
 const contact = contactHref("Corporate partnership");
+
+const { team } = club.partnerFormats;
+const facts = formatFacts(team);
+
+const tailoring = [
+  {
+    label: "A case from your industry",
+    text: "We adapt the case to the negotiations your team actually has: supplier terms, client renewals or internal budgets. The scenario stays fictional, so nobody argues against a colleague’s real position.",
+  },
+  {
+    label: "Internal examples stay internal",
+    text: "What you share to help us prepare, and what is said in the room, stays confidential. We never reuse your examples in other workshops.",
+  },
+  {
+    label: "Working in English",
+    text: "Workshops run in English, which suits international teams. Briefs are written in plain English, and participants can prepare in the language they think in.",
+  },
+  {
+    label: "Agreed with you beforehand",
+    text: "A short call to agree on the group, the skills to focus on and what participants should take away.",
+  },
+];
 ---
 
 <BaseLayout
@@ -42,232 +65,113 @@ const contact = contactHref("Corporate partnership");
   ogDescription="Explore practical negotiation workshops, simulations and potential collaborations for companies and organisations in Zurich."
   jsonLd={[webPage]}
 >
-  <Hero title="Better negotiation. Stronger business relationships.">
-    <p>
-      Practical negotiation learning for professionals and organisations. Explore interactive
-      workshops, realistic simulations and opportunities to develop negotiation skills.
-    </p>
-    <Button slot="actions" href="#collaborate">
-      Explore collaboration
-    </Button>
+  <Hero
+    title={["Negotiation", "for teams"]}
+    scene="west"
+    action={{ label: "Discuss a team workshop", href: contact }}
+  >
+    Rehearse a client meeting, a supplier negotiation or a difficult internal decision with your
+    team in Zurich.
   </Hero>
 
-  <Section id="intro">
-    <IntroGrid>
-      <Heading id="intro-heading">Negotiation is a business skill</Heading>
-      <p>
-        Negotiation is part of everyday business. Teams negotiate with clients, suppliers,
-        colleagues and business partners. They navigate competing interests, manage expectations and
-        work towards agreements.
-      </p>
-      <p>
-        Strong negotiation requires more than persuasive communication. It involves preparation,
-        listening, understanding interests, evaluating alternatives and identifying opportunities to
-        create value.
-      </p>
-      <p>
-        Negotiation Club Zurich provides a setting to practise these capabilities through structured
-        exercises, role-play simulations and peer learning.
-      </p>
-
-      <Facts
-        slot="aside"
-        items={[
-          { term: "Location", detail: "Zurich, Switzerland" },
-          { term: "Working language", detail: "English" },
-          { term: "Audience", detail: "Companies, professionals, teams and organisations" },
-          {
-            term: "Learning formats",
-            detail: "Interactive workshops, simulations and practical exercises",
-          },
-          {
-            term: "Collaboration",
-            detail: "Corporate workshops, joint events and learning initiatives",
-          },
-        ]}
-      />
-    </IntroGrid>
-  </Section>
-
-  <Section
-    id="why"
-    title="Why invest in negotiation skills?"
-    lead="Negotiation capabilities can support better communication, more constructive discussions and stronger professional relationships across different business contexts."
-    band
+  <CaseStudy
+    firstPhoto="discussion"
+    id="approach"
+    title="A delivery deadline"
+    roles={[
+      {
+        name: "Client",
+        brief:
+          "You need ten units for a launch event on Friday. The rest of the order can wait until next month, but you haven’t mentioned that yet.",
+      },
+      {
+        name: "Supplier",
+        brief:
+          "You can ship fifteen units today. Delivering the full order by Friday would mean paying for overnight freight and cancelling another job.",
+      },
+    ]}
+    question="What would you ask before discussing a rush fee?"
   >
-    <CardGrid
-      items={[
-        {
-          title: "Commercial discussions",
-          text: "Prepare for conversations about pricing, contracts, supplier relationships and commercial agreements.",
-        },
-        {
-          title: "Internal collaboration",
-          text: "Navigate differing priorities, communicate interests and find constructive solutions across teams.",
-        },
-        {
-          title: "Client relationships",
-          text: "Develop listening, questioning and problem-solving approaches that support productive client discussions.",
-        },
-      ]}
-    />
-  </Section>
+    A client asks for an entire order two weeks early. In a negotiation round like this, each side
+    starts with different information.
+  </CaseStudy>
 
   <Section
     id="formats"
-    title="Possible corporate workshop formats"
-    lead="We welcome conversations with companies interested in practical negotiation learning. Workshop formats can be explored according to your team's objectives, experience and business context."
+    title="Choose a focus"
+    lead="Start from the situation your team faces most often. We then agree on the roles and the skills to practise."
   >
-    <CardGrid
-      items={[
-        {
-          title: "Negotiation fundamentals",
-          text: "Explore preparation, objectives, alternatives, interests and the structure of an effective negotiation.",
-        },
-        {
-          title: "Business negotiation simulations",
-          text: "Practise realistic commercial scenarios involving different roles, interests, proposals and possible outcomes.",
-        },
-        {
-          title: "Communication and influence",
-          text: "Develop active listening, effective questioning, persuasive communication and constructive dialogue.",
-        },
-        {
-          title: "Team learning sessions",
-          text: "Bring colleagues together to practise negotiation approaches, exchange perspectives and reflect on their experiences.",
-        },
-      ]}
-    />
-  </Section>
-
-  <Section
-    id="topics"
-    title="Negotiation topics"
-    lead="Depending on the objectives of a potential workshop, exercises can cover a range of practical negotiation frameworks."
-    band
-  >
+    <a slot="actions" id="topics" href="/workshops/#workshop-topics" class="text-link">
+      Browse workshop topics <Arrow />
+    </a>
     <Steps
       items={[
         {
-          label: "Preparation and objectives",
-          text: "Define priorities, interests and negotiation strategies.",
+          icon: Target,
+          label: "Negotiation fundamentals",
+          text: "Prepare for a meeting as a team: agree on priorities, identify what you can trade and define your alternative if no deal is reached.",
         },
         {
-          label: "BATNA and alternatives",
-          text: "Understand alternatives and assess possible outcomes.",
+          icon: Contract,
+          label: "Commercial simulations",
+          text: "Represent the supplier or the customer in a contract negotiation. Examine how price, volume, delivery and payment terms trade off against one another.",
         },
         {
-          label: "Anchoring and offers",
-          text: "Develop approaches to making and responding to proposals.",
-        },
-        {
-          label: "Value creation",
-          text: "Identify shared interests and opportunities for mutual gains.",
-        },
-        {
-          label: "Managing difficult conversations",
-          text: "Navigate disagreement and competing expectations constructively.",
-        },
-        {
-          label: "Closing agreements",
-          text: "Evaluate options and work towards clear, workable agreements.",
+          icon: Scales,
+          label: "Internal decisions",
+          text: "Work through a staffing or budget disagreement. Establish what each team needs before proposing a solution.",
         },
       ]}
     />
   </Section>
 
-  <Section
-    id="approach"
-    title="Learning through practice"
-    lead="Negotiation skills are developed by applying concepts, reflecting on decisions and practising different approaches. Our session format is built around active participation."
-  >
-    <Steps
-      numbered
-      items={[
-        { label: "Introduce", text: "Explore a negotiation concept or framework." },
-        { label: "Prepare", text: "Review a case, define objectives and plan an approach." },
-        { label: "Practise", text: "Negotiate in pairs or small groups using assigned roles." },
-        { label: "Reflect", text: "Discuss decisions, outcomes and alternative strategies." },
-        {
-          label: "Apply",
-          text: "Identify lessons that can be transferred to professional situations.",
-        },
-      ]}
-    />
-  </Section>
-
-  <Section
-    id="collaborate"
-    title="Explore a corporate partnership"
-    lead="We are interested in connecting with organisations that value practical learning, professional development and stronger negotiation capabilities."
-    band
-  >
-    <CardGrid
-      items={[
-        {
-          title: "Human Resources and L&D",
-          text: "Explore negotiation workshops as part of professional development and employee learning initiatives.",
-        },
-        {
-          title: "Business and commercial teams",
-          text: "Discuss practical exercises related to client conversations, commercial discussions and business relationships.",
-        },
-        {
-          title: "Entrepreneurs and organisations",
-          text: "Explore negotiation learning opportunities for people navigating partnerships, projects and business development.",
-        },
-      ]}
-    />
-
-    <Highlight title="Let's discuss your objectives" class="mt-7">
-      <p>
-        Tell us about your organisation, the people you would like to involve and the negotiation
-        topics that matter to you. We can explore whether a workshop or another form of
-        collaboration would be suitable.
-      </p>
-      <Button slot="actions" variant="blue" href={contact}>
-        Discuss a corporate partnership
-      </Button>
-    </Highlight>
+  <Section id="tailored" rule title="Tailored to your team">
+    <div class="grid gap-x-[8%] gap-y-10 lg:grid-cols-2 lg:gap-y-12">
+      {tailoring.map(({ label, text }) => (
+        <div>
+          <h3 class="text-[clamp(1.25rem,1.6vw,1.65rem)] leading-tight font-medium tracking-tight text-balance">
+            {label}
+          </h3>
+          <p class="mt-3 max-w-[52ch] text-[clamp(1rem,1.15vw,1.16rem)] leading-relaxed text-[#344e66]">
+            {text}
+          </p>
+        </div>
+      ))}
+    </div>
+    {facts.length > 0 && <FactList items={facts} columns={2} class="mt-12 md:mt-14" />}
   </Section>
 
   <Faq
     items={[
       {
-        question: "Who are corporate negotiation workshops for?",
+        question: "Who can take part?",
         answer:
-          "Potential participants include professionals, teams and organisations interested in developing practical negotiation and communication skills.",
+          "Commercial teams, managers, founders and cross-functional groups. We also welcome enquiries from HR and learning and development teams.",
       },
       {
-        question: "Do participants need previous negotiation experience?",
+        question: "Does everyone need negotiation experience?",
         answer:
-          "Not necessarily. Introductory sessions can focus on fundamental concepts, while more specialised formats can explore specific negotiation topics.",
+          "No. A mixed group can start with an introductory case; experienced negotiators can work on a harder, multi-issue one.",
       },
       {
-        question: "Can workshop content be adapted to our organisation?",
-        answer:
-          "We welcome discussions about your organisation's learning objectives, audience and preferred format to explore a suitable approach.",
+        question: "What does a workshop cost?",
+        answer: `${team.price ? `${team.price}. ` : ""}Tell us what you have in mind and we will agree on the details together.`,
       },
       {
-        question: "Can we explore a joint event or community partnership?",
-        answer:
-          "Yes. We are open to enquiries from companies and organisations interested in joint events and other forms of collaboration.",
+        question: "How far ahead should we get in touch?",
+        answer: "As early as you can, so there is time to agree on the focus and adapt the case.",
       },
       {
-        question: "Are sessions conducted in English?",
-        answer: "English is the working language of Negotiation Club Zurich.",
-      },
-      {
-        question: "How can our company get in touch?",
+        question: "Can we organise a joint event?",
         answer:
-          "Use the contact page to tell us about your organisation and the collaboration you would like to explore.",
+          "Yes. We welcome proposals for events and longer-term collaborations with companies and professional communities.",
       },
     ]}
   />
-
   <Cta
-    title="Let's talk about negotiation."
-    text="Interested in practical negotiation workshops, simulations or a potential corporate collaboration? We would be happy to hear from you."
-    button={{ href: contact, label: "Get in touch" }}
+    id="collaborate"
+    title="Plan a team session"
+    text="We are a new club and are arranging our first company workshops. Tell us who would take part and which situation your team wants to rehearse."
+    button={{ href: contact, label: "Discuss a team workshop" }}
   />
 </BaseLayout>

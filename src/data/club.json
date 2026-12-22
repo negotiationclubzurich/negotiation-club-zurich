@@ -1,0 +1,41 @@
+{
+  "_note": "Club facts shown across the site. Values containing 'Muster' or marked placeholder are sample content to replace.",
+  "founded": "2026",
+  "placeholder": true,
+  "email": "hello@negotiationclubzurich.ch",
+  "schedule": {
+    "cadence": "",
+    "time": "",
+    "venue": "",
+    "price": "",
+    "language": "English",
+    "groupSize": ""
+  },
+  "socials": {
+    "linkedin": "",
+    "instagram": "",
+    "whatsapp": ""
+  },
+  "legal": {
+    "published": false,
+    "name": "Negotiation Club Zurich",
+    "form": "",
+    "street": "",
+    "city": "",
+    "country": "Switzerland",
+    "responsible": "",
+    "email": "hello@negotiationclubzurich.ch"
+  },
+  "partnerFormats": {
+    "campus": {
+      "duration": "",
+      "groupSize": "",
+      "price": ""
+    },
+    "team": {
+      "duration": "",
+      "groupSize": "",
+      "price": ""
+    }
+  }
+}

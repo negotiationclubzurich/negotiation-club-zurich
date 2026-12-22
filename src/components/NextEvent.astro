@@ -1,0 +1,57 @@
+---
+import Arrow from "./Arrow.astro";
+import { formatDate, formatTime, type ClubEvent } from "../lib/events";
+
+interface Props {
+  event?: ClubEvent;
+  class?: string;
+}
+const { event, class: className } = Astro.props;
+---
+
+{event && (
+  <a
+    data-next-event
+    data-end={event.data.end.toISOString()}
+    href={`/events/#${event.id}`}
+    class:list={[
+      "group relative inline-block max-w-full text-[.95rem] text-navy no-underline",
+      /* A taller, invisible hit area for touch, with no extra visual height. */
+      "before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-['']",
+      className,
+    ]}
+  >
+    {/* The rule is a background on the inline text, so it runs under the arrow too and follows line wraps. */}
+    <span class="rule">
+      Next event: <span class="font-medium">{formatDate(event.data.start)}</span>,{" "}
+      {formatTime(event.data.start)},{" "}
+      <span class="whitespace-nowrap">
+        {event.data.venue}
+        <Arrow class="ml-1 inline-block size-4 align-[-.15em] text-brass transition-transform duration-300 ease-club group-hover:translate-x-1" />
+      </span>
+    </span>
+  </a>
+)}
+
+<style>
+  .rule {
+    background: linear-gradient(var(--rule-color), var(--rule-color)) left bottom / 100% 1px
+      no-repeat;
+    --rule-color: #c49a55;
+    transition: --rule-color 200ms;
+  }
+  a:hover .rule {
+    --rule-color: var(--color-navy);
+  }
+  @property --rule-color {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #c49a55;
+  }
+</style>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLElement>("[data-next-event]")) {
+    if (new Date(link.dataset.end!).valueOf() < Date.now()) link.hidden = true;
+  }
+</script>

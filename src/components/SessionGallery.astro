@@ -1,0 +1,146 @@
+---
+import { Image } from "astro:assets";
+import { photos } from "../photos";
+
+const scenes = ["discussion", "group", "audience", "seminar"] as const;
+interface Props {
+  first?: (typeof scenes)[number];
+}
+const start = scenes.indexOf(Astro.props.first ?? "discussion");
+const ordered = [...scenes.slice(start), ...scenes.slice(0, start)].map((key) => photos[key]);
+---
+
+<section
+  data-gallery
+  aria-label="Workshop photos"
+  aria-roledescription="carousel"
+  class="relative min-w-0"
+>
+  <div class="relative">
+    <div
+      data-slides
+      tabindex="0"
+      role="group"
+      aria-label="Use the arrow keys to browse photos"
+      class="flex aspect-[3/2] w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain bg-[#dfebf0] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {ordered.map(({ src, alt }, i) => (
+        <div
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${ordered.length}`}
+          class="h-full w-full shrink-0 snap-start"
+        >
+          <Image
+            src={src}
+            alt={alt}
+            widths={[480, 800, src.width]}
+            sizes="(min-width: 1500px) 620px, (min-width: 768px) 41vw, 89vw"
+            class="photo-grade size-full object-cover"
+          />
+        </div>
+      ))}
+    </div>
+    <!-- Solid navy squares keep the chevrons legible on any photo. -->
+    <div
+      data-controls
+      hidden
+      class="pointer-events-none absolute inset-0 flex items-center justify-between"
+    >
+      <button
+        type="button"
+        data-step="-1"
+        aria-label="Previous photo"
+        class="group/step pointer-events-auto mx-3 grid size-11 cursor-pointer place-items-center rounded-[4px] bg-navy/75 text-white transition-colors duration-200 hover:bg-navy"
+      >
+        <svg
+          aria-hidden="true"
+          class="size-5 transition-transform duration-300 ease-club group-hover/step:-translate-x-0.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m15 5-7 7 7 7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        data-step="1"
+        aria-label="Next photo"
+        class="group/step pointer-events-auto mx-3 grid size-11 cursor-pointer place-items-center rounded-[4px] bg-navy/75 text-white transition-colors duration-200 hover:bg-navy"
+      >
+        <svg
+          aria-hidden="true"
+          class="size-5 transition-transform duration-300 ease-club group-hover/step:translate-x-0.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m9 5 7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <p
+    data-position
+    hidden
+    aria-hidden="true"
+    class="mt-2 text-right text-sm text-[#5b7086] tabular-nums"
+  >
+    1 / {ordered.length}
+  </p>
+  <span class="sr-only" aria-live="polite" data-announcement></span>
+</section>
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>("[data-gallery]")) {
+    const strip = gallery.querySelector<HTMLElement>("[data-slides]")!;
+    const announcement = gallery.querySelector<HTMLElement>("[data-announcement]")!;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const position = gallery.querySelector<HTMLElement>("[data-position]")!;
+    const length = strip.children.length;
+    let current = 0;
+    function show(index: number) {
+      current = (index + length) % length;
+      strip.scrollTo({
+        left: current * strip.clientWidth,
+        behavior: reduced.matches ? "instant" : "smooth",
+      });
+    }
+    let settle: number;
+    strip.addEventListener(
+      "scroll",
+      () => {
+        const index = Math.max(
+          0,
+          Math.min(length - 1, Math.round(strip.scrollLeft / strip.clientWidth)),
+        );
+        position.textContent = `${index + 1} / ${length}`;
+        window.clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          current = index;
+          const image = strip.querySelectorAll("img")[index];
+          announcement.textContent = `Photo ${index + 1} of ${length}. ${image.alt}`;
+        }, 100);
+      },
+      { passive: true },
+    );
+    gallery
+      .querySelectorAll<HTMLButtonElement>("[data-step]")
+      .forEach((button) =>
+        button.addEventListener("click", () => show(current + Number(button.dataset.step))),
+      );
+    gallery.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      show(current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+    gallery.querySelector<HTMLElement>("[data-controls]")!.hidden = false;
+    position.hidden = false;
+  }
+</script>

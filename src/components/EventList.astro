@@ -1,0 +1,100 @@
+---
+import { render } from "astro:content";
+import { formatFullDate, formatTimeRange, registerHref, type ClubEvent } from "../lib/events";
+
+interface Props {
+  events: ClubEvent[];
+  /** Show each event's description. */
+  details?: boolean;
+  /** Shown when no upcoming event is left. */
+  emptyText?: string;
+  class?: string;
+}
+const {
+  events,
+  details = true,
+  emptyText = "New dates are being planned. Join the club to hear about the next event first.",
+  class: className,
+} = Astro.props;
+const Heading = details ? "h2" : "h3";
+const rendered = await Promise.all(
+  events.map(async (e) => ({ e, Content: details ? (await render(e)).Content : null })),
+);
+---
+
+<div data-event-list class={className}>
+  <ol class="border-t border-navy/25">
+    {rendered.map(({ e, Content }) => (
+      <li
+        id={e.id}
+        data-end={e.data.end.toISOString()}
+        class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-4 border-b border-navy/15 py-6 leading-snug md:grid-cols-[minmax(8.5rem,1fr)_2fr_1.2fr_auto] md:py-7 lg:gap-x-8"
+      >
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 max-md:col-span-full md:block">
+          <time
+            datetime={e.data.start.toISOString()}
+            class="font-medium max-md:text-[.95rem] max-md:text-brass lg:text-lg"
+          >
+            {formatFullDate(e.data.start)}
+          </time>
+          <span class="text-[.95rem] text-[#486178] tabular-nums md:mt-1 md:block">
+            {formatTimeRange(e)}
+          </span>
+        </div>
+        <div class="max-md:col-span-full">
+          <Heading class="text-[clamp(1.25rem,1.65vw,1.55rem)] leading-tight font-medium tracking-tight">
+            {e.data.title}
+          </Heading>
+          <p class="mt-1 text-[.95rem] text-[#486178] lg:text-base">{e.data.topic}</p>
+        </div>
+        {Content && (
+          <div class="col-span-full max-w-[65ch] leading-relaxed text-pretty text-[#344e66] md:col-span-2 md:col-start-2 md:row-start-2">
+            <Content />
+          </div>
+        )}
+        <div class="text-[.95rem] md:col-start-3 md:row-start-1">
+          <p class="font-medium lg:text-lg">{e.data.venue}</p>
+          <p class="mt-1 text-[#486178]">
+            {e.data.level}
+            {e.data.price && (
+              <>
+                <span aria-hidden="true" class="mx-2">
+                  ·
+                </span>
+                {e.data.price}
+              </>
+            )}
+          </p>
+          {details && e.data.address && (
+            <p class="mt-1 text-[#486178]">
+              {e.data.mapUrl ? <a href={e.data.mapUrl}>{e.data.address}</a> : e.data.address}
+            </p>
+          )}
+        </div>
+        <a
+          class="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-navy/50 px-5 text-[.95rem] font-medium no-underline transition-colors hover:border-navy hover:bg-navy hover:text-white md:col-start-4 md:row-start-1 lg:px-7"
+          href={registerHref(e)}
+          aria-label={`Register for ${e.data.title}`}
+        >
+          Register
+        </a>
+      </li>
+    ))}
+  </ol>
+  <p data-empty hidden={events.length > 0} class="border-b border-navy/15 py-8 text-[#344e66]">
+    {emptyText}
+  </p>
+</div>
+
+<script>
+  // The site is static, so drop events that ended after the last build.
+  for (const list of document.querySelectorAll<HTMLElement>("[data-event-list]")) {
+    const items = [...list.querySelectorAll<HTMLElement>("[data-end]")];
+    for (const item of items) {
+      if (new Date(item.dataset.end!).valueOf() < Date.now()) item.hidden = true;
+    }
+    if (items.every((item) => item.hidden)) {
+      list.querySelector<HTMLElement>("[data-empty]")!.hidden = false;
+    }
+  }
+</script>

@@ -1,0 +1,178 @@
+---
+import Arrow from "./Arrow.astro";
+import FormStatus from "./FormStatus.astro";
+import { FORMSPREE_ENDPOINT, PRIVACY_LINK } from "../consts";
+import { formatDate, type ClubEvent } from "../lib/events";
+
+interface Props {
+  /** Upcoming events offered as a first event, soonest first. */
+  events: ClubEvent[];
+}
+const { events } = Astro.props;
+
+const fieldLabel = "mb-2 block text-sm font-medium text-navy";
+const optional = "font-normal text-[#5b7086]";
+const roles = ["Student", "Professional", "Other"];
+---
+
+<div class="rounded-[4px] border border-navy/12 bg-white">
+  <form
+    id="join-form"
+    data-formspree
+    action={FORMSPREE_ENDPOINT}
+    method="POST"
+    class="grid gap-x-5 gap-y-6 p-6 sm:grid-cols-2 md:p-9 lg:p-10"
+  >
+    <input type="hidden" name="_subject" value="Membership request – Negotiation Club Zurich" />
+
+    <!-- Spam protection honeypot -->
+    <input
+      type="text"
+      name="_gotcha"
+      class="hidden"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+
+    <div>
+      <label for="join-name" class={fieldLabel}>
+        Name
+      </label>
+      <input id="join-name" type="text" name="name" autocomplete="name" required />
+    </div>
+
+    <div>
+      <label for="join-email" class={fieldLabel}>
+        Email
+      </label>
+      <input id="join-email" type="email" name="email" autocomplete="email" required />
+    </div>
+
+    <fieldset class="sm:col-span-2">
+      <legend class={fieldLabel}>I am a…</legend>
+      <div class="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
+        {roles.map((role, i) => (
+          <label class="choice">
+            <input type="radio" name="status" value={role} required={i === 0} class="sr-only" />
+            {role}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="sm:col-span-2">
+      <label for="join-organisation" class={fieldLabel}>
+        University or company <span class={optional}>(optional)</span>
+      </label>
+      <input id="join-organisation" type="text" name="organisation" autocomplete="organization" />
+    </div>
+
+    {events.length > 0 && (
+      <div data-events="some" class="sm:col-span-2">
+        <label for="join-event" class={fieldLabel}>
+          Which event would you like to attend first?
+        </label>
+        <select id="join-event" name="first_event" class="select">
+          <option value="Not sure yet">Not sure yet</option>
+          {events.map((e) => (
+            <option
+              value={`${formatDate(e.data.start)} – ${e.data.title}`}
+              data-id={e.id}
+              data-end={e.data.end.toISOString()}
+            >
+              {formatDate(e.data.start)} – {e.data.title}
+            </option>
+          ))}
+        </select>
+      </div>
+    )}
+
+    <div class="sm:col-span-2">
+      <label for="join-message" class={fieldLabel}>
+        Anything we should know? <span class={optional}>(optional)</span>
+      </label>
+      <textarea
+        id="join-message"
+        name="message"
+        rows="4"
+        placeholder="Your experience with negotiation, or what you would like to practise"
+        class="resize-y"
+      ></textarea>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2 sm:col-span-2">
+      <button
+        type="submit"
+        class="club-button cursor-pointer disabled:cursor-wait disabled:opacity-60"
+      >
+        <span data-label>Send request</span>
+        <Arrow class="text-gilt" />
+      </button>
+      <p data-form-error role="alert" class="w-full text-sm text-[#a23a2c] empty:hidden"></p>
+      <p class="w-full text-sm text-[#5b7086]">
+        We use your details only to organise your membership and send you event information. See our{" "}
+        <a href={PRIVACY_LINK.href}>privacy policy</a>.
+      </p>
+    </div>
+  </form>
+
+  <FormStatus
+    title="Welcome to the club"
+    text="Thank you for your request. We will confirm by email and send you the room a few days before your first session."
+  />
+</div>
+
+<style>
+  @reference "../styles/global.css";
+
+  .select {
+    @apply cursor-pointer appearance-none bg-no-repeat pr-11;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2390692c' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+  }
+
+  .choice {
+    @apply flex cursor-pointer items-center gap-3 rounded-[3px] border border-[#8197aa] px-3.5 py-3 text-[.94rem] leading-snug text-[#344e66] transition-colors duration-200 select-none hover:border-[#5b7086];
+
+    &::before {
+      content: "";
+      @apply size-3.5 shrink-0 rounded-full border border-[#8197aa] transition-[border] duration-200;
+    }
+
+    &:has(:checked) {
+      @apply border-navy bg-[#f6f8fb] text-navy;
+
+      &::before {
+        @apply border-[4.5px] border-navy;
+      }
+    }
+
+    &:has(:focus-visible) {
+      @apply ring-2 ring-[#af833c] ring-offset-2;
+    }
+  }
+</style>
+
+<script>
+  import { enhanceFormspree } from "../scripts/formspree";
+
+  const form = document.querySelector<HTMLFormElement>("#join-form")!;
+  const select = form.querySelector<HTMLSelectElement>("#join-event");
+
+  if (select) {
+    // The site is static: drop events that ended after the last build.
+    for (const option of select.querySelectorAll<HTMLOptionElement>("option[data-end]")) {
+      if (new Date(option.dataset.end!).valueOf() < Date.now()) option.remove();
+    }
+    // Without events the field is hidden, so leave it out of the submission too.
+    select.disabled = !select.querySelector("option[data-end]");
+
+    // Preselect the event when arriving from a Register link like /join/?event=2027-01-12-first-offers
+    const id = new URLSearchParams(location.search).get("event");
+    const option = [...select.options].find((o) => o.dataset.id === id);
+    if (option) option.selected = true;
+  }
+
+  enhanceFormspree(form);
+</script>

@@ -1,26 +1,27 @@
 ---
-export interface StepItem {
-  label: string;
-  text: string;
-}
+import type { SvgComponent } from "astro/types";
 
 interface Props {
-  items: StepItem[];
-  /** Prefix labels with "1.", "2.", … */
-  numbered?: boolean;
+  items: { label: string; text: string; icon?: SvgComponent }[];
 }
-
-const { items, numbered = false } = Astro.props;
+const { items } = Astro.props;
 ---
 
-<ul>
-  {items.map(({ label, text }, i) => (
-    <li class="border-ink flex flex-wrap justify-between gap-x-5 gap-y-1 border-b-2 py-[18px]">
-      <strong class="text-brand">
-        {numbered && `${i + 1}. `}
+<dl class="divide-y divide-navy/15">
+  {items.map(({ label, text, icon: Icon }) => (
+    <div class:list={["py-6 first:pt-1 last:pb-0", Icon && "lg:pl-16"]}>
+      <dt class="relative flex items-center gap-3 text-[clamp(1.25rem,1.6vw,1.65rem)] leading-tight font-medium tracking-tight">
+        {Icon && (
+          <Icon
+            aria-hidden="true"
+            class="size-8 shrink-0 text-navy lg:absolute lg:-top-1.5 lg:-left-16 lg:size-10"
+          />
+        )}
         {label}
-      </strong>
-      <span>{text}</span>
-    </li>
+      </dt>
+      <dd class="mt-2 max-w-[58ch] text-[clamp(1rem,1.15vw,1.16rem)] leading-relaxed text-[#344e66]">
+        {text}
+      </dd>
+    </div>
   ))}
-</ul>
+</dl>

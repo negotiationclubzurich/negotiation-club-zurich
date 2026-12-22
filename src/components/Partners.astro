@@ -1,0 +1,48 @@
+---
+import { COMPANY_LINK, UNIVERSITY_LINK } from "../consts";
+import { Image } from "astro:assets";
+import { photos } from "../photos";
+import Arrow from "./Arrow.astro";
+const partners = [
+  {
+    id: "university",
+    photo: photos.university,
+    link: UNIVERSITY_LINK,
+    description: "Bring a negotiation exercise to a seminar, student society or campus event.",
+  },
+  {
+    id: "corporate",
+    photo: photos.company,
+    link: COMPANY_LINK,
+    description:
+      "Rehearse a client negotiation or an internal disagreement in a facilitated team workshop.",
+  },
+];
+---
+
+<section id="audiences" class="club-width py-16 md:py-[clamp(4.5rem,6vw,7rem)]">
+  <h2 class="club-title">Work with us</h2>
+  <div class="mt-10 grid gap-14 md:grid-cols-2 md:gap-[5%]">
+    {partners.map(({ id, photo, link, description }) => (
+      <article id={id}>
+        <a href={link.href} class="group block text-navy no-underline">
+          <div class="overflow-hidden bg-skyline">
+            <Image
+              src={photo.src}
+              widths={[480, 800, 1280]}
+              sizes="(min-width: 1500px) 620px, (min-width: 768px) 41vw, 89vw"
+              class="photo-grade aspect-[1.8] w-full origin-bottom object-cover object-center transition-transform duration-700 ease-club group-hover:scale-[1.03]"
+              loading="lazy"
+              alt=""
+            />
+          </div>
+          <h3 class="mt-6 flex items-center justify-between gap-2 font-title text-[clamp(2.15rem,3vw,3.35rem)] leading-tight font-semibold tracking-[-.035em]">
+            For {link.label.toLowerCase()}{" "}
+            <Arrow class="size-7 shrink-0 text-brass transition-transform duration-300 ease-club group-hover:translate-x-1" />
+          </h3>
+          <p class="club-copy mt-2! max-w-[48ch]">{description}</p>
+        </a>
+      </article>
+    ))}
+  </div>
+</section>

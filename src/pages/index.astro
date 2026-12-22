@@ -1,22 +1,44 @@
 ---
+import { getImage, Image } from "astro:assets";
+import sunrise from "../assets/prints/sunrise.webp";
+import sunriseMobile from "../assets/prints/sunrise-mobile.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
-import CardGrid from "../components/CardGrid.astro";
-import Facts from "../components/Facts.astro";
+import SessionGallery from "../components/SessionGallery.astro";
+import Partners from "../components/Partners.astro";
+import Arrow from "../components/Arrow.astro";
 import Faq from "../components/Faq.astro";
-import Heading from "../components/Heading.astro";
-import Hero from "../components/Hero.astro";
-import Highlight from "../components/Highlight.astro";
-import IntroGrid from "../components/IntroGrid.astro";
-import Section from "../components/Section.astro";
-import Steps from "../components/Steps.astro";
-import { SITE, contactHref } from "../consts";
+import EventPreview from "../components/EventPreview.astro";
+import NextEvent from "../components/NextEvent.astro";
+import TeamGrid from "../components/TeamGrid.astro";
+import FactList from "../components/FactList.astro";
+import club, { free, regularSessions } from "../lib/club";
+import { getUpcomingEvents } from "../lib/events";
+import { getTeam } from "../lib/team";
+import { ABOUT_LINK, EVENTS_LINK, JOIN_LINK, SITE, WORKSHOPS_LINK } from "../consts";
+
+const upcoming = await getUpcomingEvents();
+const team = await getTeam();
+const { schedule } = club;
+
+const facts = [
+  { label: "When", value: schedule.cadence },
+  { label: "Time", value: schedule.time && `Usually ${schedule.time}` },
+  { label: "Where", value: schedule.venue },
+  { label: "Cost", value: schedule.price },
+  { label: "Language", value: schedule.language },
+  { label: "Group size", value: schedule.groupSize },
+].filter((fact) => fact.value);
+
+const mobileView = await getImage({ src: sunriseMobile, widths: [480, 800, 1200], quality: 85 });
 
 const organization = {
   "@type": "Organization",
   name: SITE.name,
   url: `${SITE.url}/`,
   logo: SITE.logo,
+  email: club.email,
+  foundingDate: club.founded,
   description:
     "An English-speaking negotiation community in Zurich offering practical negotiation sessions, role-play simulations and workshops for students and professionals.",
   areaServed: { "@type": "City", name: "Zurich" },
@@ -41,206 +63,206 @@ const organization = {
   twitterDescription="Practise negotiation. Build confidence. Reach better agreements."
   jsonLd={[organization]}
 >
-  <Hero title="Negotiate with confidence.">
-    <p>
-      A Zurich community for students and professionals who want to master the art of reaching
-      better agreements.
-    </p>
-    <Button slot="actions" href={contactHref()}>
-      Get in touch
-    </Button>
-  </Hero>
+  <div class="bg-white text-navy">
+    <section aria-labelledby="hero-heading" class="masthead text-center" id="join">
+      <div class="club-width pt-[clamp(3rem,4.2vw,5rem)] sm:min-h-[calc(100vw/3+3rem)] sm:pb-[max(11rem,13.5vw+2.25rem)]">
+        <h1
+          id="hero-heading"
+          class="club-headline text-[clamp(2.8rem,14.6vw,4.75rem)] md:text-[clamp(4.75rem,7.3vw,8.25rem)]"
+        >
+          Negotiate with
+          <br />
+          <em>confidence.</em>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[26em] text-[clamp(1.05rem,1.36vw,1.35rem)] leading-[1.55] text-balance text-[#223e56] md:max-w-[min(26em,54vw)]">
+          Join students and professionals in Zurich for hands‑on negotiation practice. Sessions are
+          held in English.
+        </p>
+        <Button class="mt-8" href={JOIN_LINK.href}>
+          Join the club
+        </Button>
+        {upcoming[0] && (
+          <div data-events="some" class="mt-7 pb-6 sm:pb-0">
+            <NextEvent event={upcoming[0]} />
+          </div>
+        )}
+      </div>
+      <div class="relative -z-10 bg-mist sm:absolute sm:inset-x-0 sm:bottom-0">
+        <picture class="sunrise relative block w-full mix-blend-multiply">
+          <source
+            media="(width < 40rem)"
+            srcset={mobileView.srcSet.attribute}
+            sizes="100vw"
+            width={sunriseMobile.width}
+            height={sunriseMobile.height}
+          />
+          <Image
+            class="w-full"
+            src={sunrise}
+            widths={[768, 1024, 1440, 1800, sunrise.width]}
+            sizes="100vw"
+            quality={87}
+            alt=""
+            priority
+          />
+        </picture>
+      </div>
+    </section>
 
-  <Section id="about">
-    <IntroGrid>
-      <Heading id="about-heading">About the club</Heading>
-      <p>
-        Negotiation Club Zurich brings together people who want to practise negotiation in a safe,
-        structured and friendly setting. Whether you are preparing for a salary talk, a business
-        deal or a difficult conversation, you will find a place to try, fail and improve.
-      </p>
-      <p>
-        Our sessions combine short inputs on proven frameworks with live role-plays and honest peer
-        feedback. Every member leaves with tools they can use the next day.
-      </p>
+    <section id="about" class="club-width club-split">
+      <h2 class="club-title">About the club</h2>
+      <div>
+        <p class="text-[clamp(1.25rem,1.82vw,1.85rem)] leading-[1.5] tracking-[-.021em]">
+          Negotiation Club Zurich was founded in {club.founded} by students and young professionals
+          who wanted somewhere to practise negotiating before it counts: a salary talk, a supplier
+          contract, a disagreement in a project team.
+        </p>
+        <p class="club-copy max-w-[56ch]">
+          Courses teach the theory, but few places let you try an approach, see how it lands and try
+          again. The club meets to do exactly that, with realistic cases and honest feedback from
+          the person across the table.
+        </p>
+        <a href={ABOUT_LINK.href} class="text-link">
+          More about the club <Arrow />
+        </a>
+      </div>
+    </section>
 
-      <Facts
-        slot="aside"
-        items={[
-          { term: "Where", detail: "Zurich, Switzerland" },
-          { term: "Language", detail: "English" },
-          {
-            term: "Who can join",
-            detail: "Students, young professionals and anyone curious about negotiation",
-          },
-          { term: "Format", detail: "In-person sessions and workshops" },
-        ]}
-      />
-    </IntroGrid>
-  </Section>
+    <EventPreview id="events" events={upcoming.slice(0, 3)} />
 
-  <Section id="activities" title="What we do" band>
-    <CardGrid
-      items={[
-        {
-          title: "Role-play simulations",
-          text: "Negotiate realistic cases in pairs and teams, then debrief what worked and what could be improved.",
-        },
-        {
-          title: "Skills workshops",
-          text: "Learn practical approaches to preparation, anchoring, BATNA, creating value and closing an agreement.",
-          link: { href: "/workshops/", label: "Explore workshop topics" },
-        },
-        {
-          title: "Networking",
-          text: "Meet motivated people from different universities, companies and industries who share an interest in negotiation.",
-        },
+    {regularSessions && (
+      <section
+        id="how-it-works"
+        aria-labelledby="how-heading"
+        class="club-width club-split border-navy/15 in-data-no-events:border-t"
+      >
+        <div>
+          <h2 id="how-heading" class="club-title">
+            How it works
+          </h2>
+        </div>
+        <div>
+          <p class="text-[clamp(1.2rem,1.6vw,1.55rem)] leading-[1.5] tracking-[-.015em]">
+            Each session opens with a short introduction to one technique. You then negotiate a case
+            in pairs or small teams, each side with its own confidential brief, and the group
+            debriefs what worked and why.
+          </p>
+          <FactList items={facts} columns={2} class="mt-10 md:mt-12" />
+        </div>
+      </section>
+    )}
+
+    <!-- Without "How it works" in between, a rule separates this band from the events band. -->
+    <div
+      id="activities"
+      class:list={[
+        "bg-skyline",
+        !regularSessions && "border-t border-navy/15 in-data-no-events:border-t-0",
       ]}
-    />
-  </Section>
-
-  <Section id="session" title="How a session works">
-    <Steps
-      items={[
-        { label: "Warm-up", text: "Short introduction to the topic and a key concept" },
-        { label: "Negotiate", text: "Live case in small groups with assigned roles" },
-        { label: "Debrief", text: "Feedback, lessons learned and open discussion" },
-        { label: "Connect", text: "Informal exchange after the session" },
-      ]}
-    />
-  </Section>
-
-  <Section id="university" title="For universities and student organisations" band>
-    <div class="mb-7 max-w-[760px]">
-      <p>
-        Negotiation is a valuable skill across academic disciplines and professional careers.
-        Negotiation Club Zurich welcomes conversations with universities, student associations and
-        academic organisations interested in practical negotiation education.
-      </p>
-      <p>
-        We aim to create opportunities for students to move beyond theory and practise
-        communication, problem-solving and reaching agreements in realistic situations.
-      </p>
+    >
+      <section
+        id="session"
+        class="club-width grid items-center gap-8 py-14 md:grid-cols-2 md:gap-[8%] md:py-22"
+      >
+        <SessionGallery first="audience" />
+        <div>
+          <h2 class="club-title">Inside a session</h2>
+          <p class="club-copy">
+            You have received a job offer and want a higher salary. Across the table, another member
+            holds a hiring budget and a deadline. Neither of you has seen the other’s brief.
+          </p>
+          <p class="club-copy">
+            Afterwards, you debrief together. What did each side assume? What was left unasked?
+          </p>
+          <a class="text-link" data-events="some" href={EVENTS_LINK.href}>
+            See upcoming events <Arrow />
+          </a>
+          <a class="text-link" data-events="none" href={WORKSHOPS_LINK.href}>
+            Explore workshops <Arrow />
+          </a>
+        </div>
+      </section>
     </div>
 
-    <CardGrid
-      items={[
-        {
-          title: "Campus workshops",
-          text: "Interactive sessions introducing negotiation concepts through practical exercises and role-play simulations.",
-        },
-        {
-          title: "Student organisation collaborations",
-          text: "Joint events, negotiation challenges and activities that bring students from different disciplines together.",
-        },
-        {
-          title: "Academic collaboration",
-          text: "Opportunities to explore guest sessions, extracurricular learning formats and interdisciplinary events.",
-        },
-      ]}
-    />
+    {team.length > 0 && (
+      <section
+        id="team"
+        aria-labelledby="team-heading"
+        class="club-width py-15 md:py-[clamp(4rem,6vw,7rem)]"
+      >
+        <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
+          <div>
+            <h2 id="team-heading" class="club-title">
+              The team
+            </h2>
+            <p class="club-copy max-w-[46ch]">
+              Students and young professionals from Zurich who organise the club alongside their
+              studies and work.
+            </p>
+          </div>
+          <a href={`${ABOUT_LINK.href}#team`} class="text-link">
+            Meet the team <Arrow />
+          </a>
+        </div>
+        <TeamGrid members={team} bios={false} class="mt-10 md:mt-14" />
+      </section>
+    )}
 
-    <Highlight class="mt-7">
-      <p>
-        <strong>Interested in collaborating?</strong> We would be happy to discuss a format that
-        fits your students, programme or organisation.
-      </p>
-      <Fragment slot="actions">
-        <Button href={contactHref("University partnership")}>
-          Discuss a university partnership
-        </Button>
-        <a href="/universities/" class="ml-4 font-semibold">
-          Learn more
-        </a>
-      </Fragment>
-    </Highlight>
-  </Section>
-
-  <Section id="corporate" title="For companies and organisations">
-    <div class="mb-7 max-w-[760px]">
-      <p>
-        Effective negotiation is essential in business: from managing client relationships and
-        commercial discussions to resolving internal challenges and building stronger teams.
-      </p>
-      <p>
-        Negotiation Club Zurich is interested in connecting with companies that want to support
-        practical negotiation learning and explore interactive workshop opportunities.
-      </p>
+    <div class="bg-skyline">
+      <Partners />
     </div>
 
-    <CardGrid
+    <!-- The band above already separates the questions, so drop their top rule. -->
+    <Faq
+      rule={false}
       items={[
         {
-          title: "Team workshops",
-          text: "Interactive exercises that allow teams to practise negotiation, communication and collaborative problem-solving.",
+          question: "Who can join?",
+          answer: `Anyone interested in negotiation: students, professionals and everyone in between. No prior experience is required${free ? ", and membership is free" : ""}.`,
         },
         {
-          title: "Customised simulations",
-          text: "Explore realistic negotiation scenarios inspired by business situations, commercial relationships and workplace conversations.",
+          question: "When and where do sessions take place?",
+          answer: regularSessions
+            ? `We meet in person ${regularSessions}. We email the room a few days before each session.`
+            : "We meet in person in Zurich, Switzerland. Dates and venues are announced with each event.",
         },
         {
-          title: "Community partnerships",
-          text: "Support events and learning opportunities that connect students, young professionals and experienced practitioners.",
+          question: "Which language are sessions held in?",
+          answer: `${schedule.language}. Case materials, negotiations and debriefs are all in ${schedule.language}.`,
+        },
+        {
+          question: "How can I attend a session?",
+          answer: `${upcoming.length > 0 ? "Choose an event on the events page and register through the join form." : "Join the club through the membership form and we will email you the next date."}${free ? " Sessions are free." : schedule.price ? ` The cost is ${schedule.price}.` : ""}${upcoming.length > 0 ? " We confirm your place by email." : ""}`,
+        },
+        {
+          question: "Can my organisation host a workshop?",
+          answer:
+            "Yes. We collaborate with universities, student organisations and companies. Tell us about your group and what you would like to practise.",
         },
       ]}
     />
-
-    <Highlight class="mt-7">
-      <p>
-        <strong>Looking to explore a partnership?</strong> Tell us about your organisation and what
-        you have in mind. We can discuss possible formats and areas of mutual interest.
-      </p>
-      <Fragment slot="actions">
-        <Button variant="blue" href={contactHref("Corporate partnership")}>
-          Discuss a corporate partnership
-        </Button>
-        <a href="/companies/" class="ml-4 font-semibold">
-          Learn more
-        </a>
-      </Fragment>
-    </Highlight>
-  </Section>
-
-  <Faq
-    band
-    items={[
-      {
-        question: "What is Negotiation Club Zurich?",
-        answer:
-          "Negotiation Club Zurich is an English-speaking community in Zurich where students and professionals can develop practical negotiation skills through interactive sessions, role-play simulations and peer feedback.",
-      },
-      {
-        question: "Who can participate?",
-        answer:
-          "Students, young professionals and anyone interested in improving their negotiation skills are welcome. You do not need previous negotiation experience.",
-      },
-      {
-        question: "Are the sessions held in English?",
-        answer: "Yes. English is the working language of the club.",
-      },
-      {
-        question: "Can a university or company collaborate with the club?",
-        answer:
-          "Yes. We welcome enquiries from universities, student organisations, companies and other organisations interested in negotiation workshops, joint events or other forms of collaboration.",
-      },
-      {
-        question: "How can I get involved?",
-        answer:
-          "Use the contact form to ask about membership, upcoming sessions or partnership opportunities.",
-      },
-    ]}
-  />
-
-  <Section id="join" title="Join us">
-    <p class="mb-6 max-w-[60ch]">
-      New members are welcome at any time. Send us a message to hear about upcoming events and
-      opportunities to get involved.
-    </p>
-    <Button href={contactHref("Becoming a member")}>Contact the club</Button>
-  </Section>
-
+  </div>
   <script is:inline>
-    // The old single-page site linked to /#contact — forward those visitors.
+    // Preserve links to the previous one-page site.
     if (location.hash === "#contact") location.replace("/contact/");
   </script>
 </BaseLayout>
+
+<style>
+  .sunrise img {
+    filter: contrast(1.04) saturate(0.62);
+  }
+
+  /* Soften the sun further without lifting the shadows on the mountain ridge. */
+  .sunrise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 14% 21% at 50% 63%,
+      rgb(255 255 255 / 22%) 47%,
+      transparent
+    );
+    mix-blend-mode: saturation;
+  }
+</style>

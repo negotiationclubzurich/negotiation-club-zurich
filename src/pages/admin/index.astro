@@ -1,0 +1,23 @@
+---
+// A memorable address for the board: forwards to the site's editor in Pages CMS.
+const editor = "https://app.pagescms.org/github/negotiationclubzurich/negotiation-club-zurich";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${editor}`} />
+    <title>Edit the website | Negotiation Club Zurich</title>
+  </head>
+  <body style="font-family: sans-serif; padding: 2rem; color: #08274b">
+    <p>
+      Opening the editor…{" "}
+      <a href={editor} style="color: inherit">
+        Continue to Pages CMS
+      </a>
+    </p>
+  </body>
+</html>

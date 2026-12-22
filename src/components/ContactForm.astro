@@ -1,74 +1,129 @@
 ---
-import { CONTACT_SUBJECTS, FORMSPREE_ENDPOINT } from "../consts";
+import Arrow from "./Arrow.astro";
+import FormStatus from "./FormStatus.astro";
+import { CONTACT_SUBJECTS, FORMSPREE_ENDPOINT, PRIVACY_LINK } from "../consts";
 
-const fieldLabel = "text-ink mb-1 block font-semibold";
+const fieldLabel = "mb-2 block text-sm font-medium text-navy";
 ---
 
-<form action={FORMSPREE_ENDPOINT} method="POST" class="grid max-w-[650px] gap-4">
-  <input type="hidden" name="_subject" value="Website enquiry - Negotiation Club Zurich" />
-
-  <!-- Spam protection honeypot -->
-  <input
-    type="text"
-    name="_gotcha"
-    class="hidden"
-    tabindex="-1"
-    autocomplete="off"
-    aria-hidden="true"
-  />
-
-  <div>
-    <label for="name" class={fieldLabel}>
-      Name
-    </label>
-    <input id="name" type="text" name="name" autocomplete="name" required />
-  </div>
-
-  <div>
-    <label for="email" class={fieldLabel}>
-      Email address
-    </label>
-    <input id="email" type="email" name="email" autocomplete="email" required />
-  </div>
-
-  <div>
-    <label for="subject" class={fieldLabel}>
-      What would you like to discuss?
-    </label>
-    <select id="subject" name="subject" required>
-      <option value="">Please select</option>
-      {CONTACT_SUBJECTS.map((subject) => (
-        <option>{subject}</option>
-      ))}
-    </select>
-  </div>
-
-  <div>
-    <label for="message" class={fieldLabel}>
-      Your message
-    </label>
-    <textarea
-      id="message"
-      name="message"
-      placeholder="Tell us a little about your enquiry..."
-      required
-      class="min-h-40 resize-y"
-    ></textarea>
-  </div>
-
-  <button
-    type="submit"
-    class="font-narrow clip-slant cursor-pointer justify-self-start bg-ink text-page px-7 py-3.5 text-[1.05rem] font-semibold transition-opacity hover:opacity-85"
+<div class="rounded-[4px] border border-navy/12 bg-white">
+  <form
+    id="contact-form"
+    data-formspree
+    action={FORMSPREE_ENDPOINT}
+    method="POST"
+    class="grid gap-x-5 gap-y-6 p-6 sm:grid-cols-2 md:p-9 lg:p-10"
   >
-    Send message
-  </button>
-</form>
+    <input type="hidden" name="_subject" value="Website enquiry - Negotiation Club Zurich" />
+
+    <!-- Spam protection honeypot -->
+    <input
+      type="text"
+      name="_gotcha"
+      class="hidden"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+
+    <fieldset class="sm:col-span-2">
+      <legend class={fieldLabel}>What is it about?</legend>
+      <div class="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
+        {CONTACT_SUBJECTS.map((subject, i) => (
+          <label class="topic">
+            <input type="radio" name="subject" value={subject} required={i === 0} class="sr-only" />
+            {subject}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div>
+      <label for="name" class={fieldLabel}>
+        Name
+      </label>
+      <input id="name" type="text" name="name" autocomplete="name" required />
+    </div>
+
+    <div>
+      <label for="email" class={fieldLabel}>
+        Email
+      </label>
+      <input id="email" type="email" name="email" autocomplete="email" required />
+    </div>
+
+    <div class="sm:col-span-2">
+      <label for="message" class={fieldLabel}>
+        Message
+      </label>
+      <textarea
+        id="message"
+        name="message"
+        rows="6"
+        placeholder="A few lines on what you have in mind"
+        required
+        class="resize-y"
+      ></textarea>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2 sm:col-span-2">
+      <button
+        type="submit"
+        class="club-button cursor-pointer disabled:cursor-wait disabled:opacity-60"
+      >
+        <span data-label>Send message</span>
+        <Arrow class="text-gilt" />
+      </button>
+      <p data-form-error role="alert" class="w-full text-sm text-[#a23a2c] empty:hidden"></p>
+      <p class="w-full text-sm text-[#5b7086]">
+        We use your details only to reply to your message. See our{" "}
+        <a href={PRIVACY_LINK.href}>privacy policy</a>.
+      </p>
+    </div>
+  </form>
+
+  <FormStatus
+    title="Thank you"
+    text="We have received your message and will get back to you by email."
+  />
+</div>
+
+<style>
+  @reference "../styles/global.css";
+
+  .topic {
+    @apply flex cursor-pointer items-center gap-3 rounded-[3px] border border-[#8197aa] px-3.5 py-3 text-[.94rem] leading-snug text-[#344e66] transition-colors duration-200 select-none hover:border-[#5b7086];
+
+    &::before {
+      content: "";
+      @apply size-3.5 shrink-0 rounded-full border border-[#8197aa] transition-[border] duration-200;
+    }
+
+    &:has(:checked) {
+      @apply border-navy bg-[#f6f8fb] text-navy;
+
+      &::before {
+        @apply border-[4.5px] border-navy;
+      }
+    }
+
+    &:has(:focus-visible) {
+      @apply ring-2 ring-[#af833c] ring-offset-2;
+    }
+  }
+</style>
 
 <script>
-  // Preselect the subject when arriving from a link like /contact/?subject=University%20partnership
+  import { enhanceFormspree } from "../scripts/formspree";
+
+  const form = document.querySelector<HTMLFormElement>("#contact-form")!;
+
+  // Preselect the topic when arriving from a link like /contact/?subject=University%20partnership
   const subject = new URLSearchParams(location.search).get("subject");
-  const select = document.querySelector<HTMLSelectElement>("#subject");
-  if (subject && select && [...select.options].some((o) => o.value === subject)) {
-    select.value = subject;
-  }
+  const radio = [...form.querySelectorAll<HTMLInputElement>("input[name=subject]")].find(
+    (r) => r.value === subject,
+  );
+  if (radio) radio.checked = true;
+
+  enhanceFormspree(form);
 </script>

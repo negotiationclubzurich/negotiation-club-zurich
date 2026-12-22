@@ -1,53 +1,228 @@
 ---
-import { Image } from "astro:assets";
-import logo from "../assets/logo.png";
-import { CONTACT_LINK, NAV_LINKS, SITE } from "../consts";
-
+import { EVENTS_LINK, JOIN_LINK, NAV_LINKS } from "../consts";
+import ClubBrand from "./ClubBrand.astro";
+import Arrow from "./Arrow.astro";
 const path = Astro.url.pathname.replace(/\/?$/, "/");
-const isCurrent = (href: string) => path === href;
 ---
 
-<header class="bg-page border-brand sticky top-0 z-10 flex items-center justify-between border-b-4 px-[5vw] py-2.5 max-[900px]:flex-wrap max-[900px]:gap-2.5">
-  <a
-    href="/"
-    aria-label={`${SITE.name} home`}
-    class="text-ink flex items-center gap-3 text-[1.05rem] leading-[1.1] font-extrabold no-underline"
-  >
-    <Image
-      src={logo}
-      alt=""
-      width={44}
-      height={44}
-      densities={[1, 2]}
-      loading="eager"
-      class="size-11 object-contain"
-    />
-    <span class="max-[520px]:hidden">
-      Negotiation
-      <br />
-      Club Zurich
-    </span>
-  </a>
-
-  <nav
-    aria-label="Main navigation"
-    class="font-narrow flex flex-wrap items-center justify-end gap-[5px] font-semibold max-[900px]:w-full max-[900px]:justify-start max-[520px]:gap-[3px]"
-  >
-    {NAV_LINKS.map(({ href, label }) => (
-      <a
-        href={href}
-        aria-current={isCurrent(href) ? "page" : undefined}
-        class="text-ink hover:bg-soft hover:text-brand focus-visible:bg-soft focus-visible:text-brand aria-[current=page]:bg-soft aria-[current=page]:text-brand inline-block px-3.5 py-2.5 no-underline transition-colors max-[520px]:px-2.5 max-[520px]:py-2 max-[520px]:text-[.95rem]"
-      >
-        {label}
-      </a>
-    ))}
-    <a
-      href={CONTACT_LINK.href}
-      aria-current={isCurrent(CONTACT_LINK.href) ? "page" : undefined}
-      class="bg-brand hover:bg-brand-hover clip-slant inline-block px-5 py-[11px] text-white no-underline transition-colors [--slant:12px] max-[520px]:px-[13px] max-[520px]:py-2 max-[520px]:text-[.95rem]"
+<header class="absolute inset-x-0 top-0 z-10 text-navy">
+  <div class="club-width flex h-(--nav-height) items-center justify-between">
+    <ClubBrand />
+    <button
+      id="menu"
+      type="button"
+      aria-controls="navigation"
+      aria-expanded="false"
+      class="group -mr-2.5 cursor-pointer p-2.5 lg:hidden"
+      aria-label="Menu"
     >
-      {CONTACT_LINK.label}
-    </a>
-  </nav>
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.7"
+        aria-hidden="true"
+      >
+        <path class="group-aria-expanded:hidden" d="M1 5h22M1 12h22M1 19h22" />
+        <path class="hidden group-aria-expanded:block" d="m3 3 18 18M21 3 3 21" />
+      </svg>
+    </button>
+    <nav
+      id="navigation"
+      aria-label="Main navigation"
+      class="flex font-medium max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:flex-col max-lg:items-start max-lg:gap-5 max-lg:bg-white max-lg:px-[6%] max-lg:py-7 max-lg:shadow-[0_18px_28px_-16px_rgb(8_39_75/0.22)] lg:items-center lg:gap-[clamp(1.4rem,2.6vw,3.2rem)] lg:text-[.97rem]"
+    >
+      {NAV_LINKS.map(({ href, label }) => (
+        <a
+          href={href}
+          data-events={href === EVENTS_LINK.href ? "some" : undefined}
+          aria-current={path === href ? "page" : undefined}
+          class="nav-link"
+        >
+          {label}
+        </a>
+      ))}
+      <a
+        href={JOIN_LINK.href}
+        aria-current={path === JOIN_LINK.href ? "page" : undefined}
+        class="group flex items-center gap-5 rounded-[4px] bg-navy px-5 py-3 whitespace-nowrap text-white no-underline transition-[background-color,translate] duration-200 ease-club hover:bg-navy-hover active:translate-y-px aria-[current=page]:bg-navy-hover aria-[current=page]:ring-1 aria-[current=page]:ring-gilt/60 aria-[current=page]:ring-inset lg:ml-1 xl:ml-3"
+      >
+        <span class="hidden lg:max-xl:inline">Join</span>
+        <span class="lg:max-xl:hidden">{JOIN_LINK.label}</span>
+        <Arrow class="size-[18px] text-gilt transition-transform duration-300 ease-club group-hover:translate-x-0.5" />
+      </a>
+    </nav>
+  </div>
 </header>
+<style>
+  .nav-link {
+    position: relative;
+    padding-block: 0.4rem;
+    color: color-mix(in srgb, var(--color-navy) 68%, transparent);
+    text-decoration: none;
+    transition: color 200ms;
+  }
+
+  /* A fine gold rule that draws in from the left and leaves to the right. */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: #b58b46;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    color: var(--color-navy);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .nav-link:focus-visible {
+    outline-offset: 6px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link::after {
+      transition: none;
+    }
+  }
+
+  /* Past the hero the bar is fixed and white; inside it, it sits in the page. */
+  header[data-pinned] {
+    position: fixed;
+    background: white;
+    box-shadow: 0 8px 24px -8px rgb(8 39 75 / 16%);
+  }
+
+  @media (width < 64rem) {
+    header:has(#menu[aria-expanded="true"]) {
+      background: white;
+    }
+  }
+
+  @media (width < 64rem) and (scripting: enabled) {
+    #menu[aria-expanded="false"] + nav {
+      display: none;
+    }
+  }
+  @media (width < 64rem) and (scripting: none) {
+    header {
+      background: white;
+      position: static;
+    }
+    header > div {
+      display: block;
+      height: auto;
+      padding-block: 1rem;
+    }
+    button {
+      display: none;
+    }
+    nav {
+      position: static;
+      flex-flow: row wrap;
+      align-items: center;
+      padding: 1rem 0 0;
+      box-shadow: none;
+      border: none;
+    }
+  }
+</style>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>("#menu")!;
+  const header = menu.closest("header")!;
+
+  const isOpen = () => menu.getAttribute("aria-expanded") === "true";
+  const setMenu = (open: boolean) => menu.setAttribute("aria-expanded", String(open));
+
+  // The contact form fills its masthead, so use its heading as the boundary.
+  const hero = document.querySelector("#contact-heading") ?? document.querySelector(".masthead");
+  if (hero) {
+    let pinned = false;
+    let slide: Animation | undefined;
+
+    const unpin = () => {
+      slide?.cancel();
+      slide = undefined;
+      header.style.transform = "";
+      header.removeAttribute("data-pinned");
+    };
+
+    const animate = (to: string) => {
+      const from = getComputedStyle(header).transform;
+      slide?.cancel();
+      slide = header.animate(
+        [{ transform: from === "none" ? "translateY(0)" : from }, { transform: to }],
+        { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+      );
+      return slide;
+    };
+
+    const updateHeader = () => {
+      const below = hero.getBoundingClientRect().bottom <= 0;
+      // The in-page bar is visible again: stop sliding the white one away.
+      const atTop = window.scrollY < header.offsetHeight;
+      if (below === pinned) {
+        if (!pinned && slide && atTop) unpin();
+        return;
+      }
+      pinned = below;
+      setMenu(false);
+      const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (pinned) {
+        header.setAttribute("data-pinned", "");
+        if (motion) {
+          header.style.transform = "translateY(-100%)";
+          animate("translateY(0)").finished.then(
+            () => {
+              header.style.transform = "";
+              slide?.cancel();
+              slide = undefined;
+            },
+            () => {},
+          );
+        }
+      } else if (!motion || atTop) {
+        unpin();
+      } else {
+        animate("translateY(-100%)").finished.then(
+          () => {
+            header.style.transform = "";
+            unpin();
+          },
+          () => {},
+        );
+      }
+    };
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    window.addEventListener("resize", updateHeader);
+    window.addEventListener("pageshow", updateHeader);
+  }
+
+  menu.addEventListener("click", () => setMenu(!isOpen()));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  for (const type of ["click", "focusin"]) {
+    document.addEventListener(type, (event) => {
+      if (isOpen() && !header.contains(event.target as Node)) setMenu(false);
+    });
+  }
+</script>

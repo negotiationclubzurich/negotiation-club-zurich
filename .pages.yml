@@ -1,0 +1,291 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/).
+# Lets club members edit events, the team and club facts in the browser. Every save is a commit
+# to this repository, which GitHub Actions builds and deploys like any other change.
+# Keep the fields in step with the schemas in src/content.config.ts.
+
+# Commits by invited editors carry the Pages CMS app's name. Don't set `commit.identity: user`:
+# this repository is public and that would publish the editors' email addresses.
+settings:
+  content:
+    merge: true
+
+media:
+  - name: team
+    label: Team photos
+    input: src/assets/team
+    # Saved relative to the team file (src/content/team/*.md) so Astro's image() can resolve it.
+    output: ../../assets/team
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 5MB
+
+content:
+  - name: events
+    label: Events
+    type: collection
+    path: src/content/events
+    subfolders: false
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, start, venue, placeholder]
+      primary: title
+      sort: [start, title]
+      search: [title, topic, venue]
+      default:
+        sort: start
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: topic
+        label: Topic
+        type: string
+        required: true
+        description: One line on what the session practises, e.g. "Anchoring and first offers".
+      - name: start
+        label: Starts
+        type: date
+        required: true
+        default: ""
+        options:
+          time: true
+          timezone: Europe/Zurich
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: end
+        label: Ends
+        type: date
+        required: true
+        default: ""
+        options:
+          time: true
+          timezone: Europe/Zurich
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: venue
+        label: Venue
+        type: string
+        required: true
+      - name: address
+        label: Address
+        type: string
+        description: Optional. Street address of the venue.
+      - name: mapUrl
+        label: Map link
+        type: string
+        description: Optional. Full URL starting with https://, e.g. a Google Maps link.
+        pattern:
+          regex: "^(https?://.+)?$"
+          message: Use a full link starting with https://
+      - name: level
+        label: Level
+        type: select
+        default: All levels
+        options:
+          values: [Beginners, All levels, Experienced]
+      - name: price
+        label: Price
+        type: string
+        description: Optional, e.g. "Free" or "CHF 10". Hidden while empty.
+      - name: registrationUrl
+        label: Registration link
+        type: string
+        description: Optional. Leave empty to use the club's own join form.
+        pattern:
+          regex: "^(https?://.+)?$"
+          message: Use a full link starting with https://
+      - name: placeholder
+        label: Sample content
+        type: boolean
+        default: false
+        description: Tick for sample events that still need replacing.
+      - name: body
+        label: Description
+        type: rich-text
+
+  - name: team
+    label: Team
+    type: collection
+    path: src/content/team
+    subfolders: false
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [name, role, order, placeholder]
+      primary: name
+      sort: [order, name]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: role
+        label: Role
+        type: string
+        description: Optional. Hidden while empty.
+      - name: bio
+        label: Short bio
+        type: text
+        description: Optional. One or two sentences.
+      - name: photo
+        label: Photo
+        type: image
+        description: Optional. Portrait, ideally 4:5 and at least 800 px wide.
+        options:
+          media: team
+      - name: linkedin
+        label: LinkedIn profile
+        type: string
+        description: Optional. Full URL starting with https://.
+        pattern:
+          regex: "^(https?://.+)?$"
+          message: Use a full link starting with https://
+      - name: order
+        label: Order
+        type: number
+        default: 99
+        description: Lower numbers are shown first.
+      - name: placeholder
+        label: Sample content
+        type: boolean
+        default: false
+        description: Tick for sample profiles that still need replacing.
+
+  - name: club
+    label: Club facts
+    type: file
+    path: src/data/club.json
+    operations: false
+    fields:
+      - name: _note
+        label: Note
+        type: text
+        readonly: true
+      - name: founded
+        label: Founded
+        type: string
+        required: true
+      - name: placeholder
+        label: Contains sample content
+        type: boolean
+      - name: email
+        label: Club email
+        type: string
+        required: true
+      - name: schedule
+        label: Regular sessions
+        type: object
+        description: Empty fields are hidden on the site.
+        fields:
+          - name: cadence
+            label: Cadence
+            type: string
+          - name: time
+            label: Time
+            type: string
+          - name: venue
+            label: Venue
+            type: string
+          - name: price
+            label: Price
+            type: string
+          - name: language
+            label: Language
+            type: string
+            required: true
+          - name: groupSize
+            label: Group size
+            type: string
+      - name: socials
+        label: Social profiles
+        type: object
+        description: Full URLs. Leave empty to hide a profile.
+        fields:
+          - name: linkedin
+            label: LinkedIn
+            type: string
+            pattern:
+              regex: "^(https?://.+)?$"
+              message: Use a full link starting with https://
+          - name: instagram
+            label: Instagram
+            type: string
+            pattern:
+              regex: "^(https?://.+)?$"
+              message: Use a full link starting with https://
+          - name: whatsapp
+            label: WhatsApp
+            type: string
+            pattern:
+              regex: "^(https?://.+)?$"
+              message: Use a full link starting with https://
+      - name: legal
+        label: Legal details (legal notice and privacy notice)
+        type: object
+        fields:
+          - name: published
+            label: Publish legal pages
+            type: boolean
+            default: false
+            description: While off, both pages show only their heading. Fill in every detail and review the texts first.
+          - name: name
+            label: Club name
+            type: string
+            required: true
+          - name: form
+            label: Legal form
+            type: string
+          - name: street
+            label: Street
+            type: string
+          - name: city
+            label: Postcode and city
+            type: string
+          - name: country
+            label: Country
+            type: string
+            required: true
+          - name: responsible
+            label: Responsible person
+            type: string
+          - name: email
+            label: Email
+            type: string
+            required: true
+      - name: partnerFormats
+        label: Partner formats
+        type: object
+        description: Empty fields are hidden on the site.
+        fields:
+          - name: campus
+            label: University sessions
+            type: object
+            fields:
+              - name: duration
+                label: Duration
+                type: string
+              - name: groupSize
+                label: Group size
+                type: string
+              - name: price
+                label: Price
+                type: string
+          - name: team
+            label: Company workshops
+            type: object
+            fields:
+              - name: duration
+                label: Duration
+                type: string
+              - name: groupSize
+                label: Group size
+                type: string
+              - name: price
+                label: Price
+                type: string
